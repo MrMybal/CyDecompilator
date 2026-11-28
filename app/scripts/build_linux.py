@@ -17,11 +17,18 @@ PYTHON_SHA256 = '17c4978a36c496dc53c08899ef8dad1ad2734f6325f08d6033a1e66419e0af2
 CYINSTALLER_SHA256 = '139e5720dc2ce44e4664db1a3dc7f549908bbeb104bcd263be435118ae92edd6'
 
 
+def runtime_member(member, destination):
+    # CyInstaller requires case-unique paths. Use the host's terminfo database.
+    if member.name == 'python/share/terminfo' or member.name.startswith('python/share/terminfo/'):
+        return None
+    return tarfile.data_filter(member, destination)
+
+
 def prepare_python(stage, archive):
     home = stage / 'runtime/python'
     home.parent.mkdir(parents=True)
     with tarfile.open(archive, 'r:gz') as bundle:
-        bundle.extractall(home.parent, filter='data')
+        bundle.extractall(home.parent, filter=runtime_member)
     for path in list(home.rglob('*')):
         if path.is_symlink():
             target = path.resolve(strict=True)
@@ -34,7 +41,7 @@ def prepare_python(stage, archive):
     versions = [line.split()[0] for line in requirements if '==' in line
                 and not line.lstrip().startswith(('#', 'pywin32=='))]
     python = home / 'bin/python'
-    run([python, '-I', '-m', 'pip', 'install', '--no-cache-dir', '--only-binary=:all:', *versions])
+    run([python, '-I', '-m', 'pip', 'install', '--no-cache-dir', '--no-compile', '--only-binary=:all:', *versions])
     run([python, '-I', '-m', 'pip', 'check'])
     return python
 
