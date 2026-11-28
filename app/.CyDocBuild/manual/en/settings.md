@@ -4,7 +4,7 @@ title: Preferences, updates and licenses
 description: Adjust appearance, languages, providers, application updates and license notices.
 section: Settings and reference
 order: 18
-revision: 2
+revision: 3
 ---
 
 Open [Options](doc:settings) to change interface settings. Language, theme, density and text size are local application preferences. Changing them does not modify analysis results or project source files.
@@ -19,7 +19,9 @@ Themes include Mid grey, Light grey, Amber night, Violet and Navy. Density and t
 
 Generation configurations save supported operation parameters, not private credential secrets. Review the chosen configuration before applying it to a different project. Installation storage settings distinguish the local installation from optional shared caches.
 
-Application updates, engine updates and AI-provider/model settings are separate. Application updating stages and verifies an archive, checks runtime compatibility and retains rollback material. Keep **data/** and **runtime/** when updating application code. A release ZIP may require an existing compatible private runtime; inspect its release notes. Do not overwrite an installation with a mismatched Python/runtime bundle.
+In a CyInstaller-managed installation or portable copy, **Check for updates** opens that copy’s update window. Review the release notes and save your work before accepting an update. The engine downloads the package over HTTPS from the configured GitHub repository and verifies its SHA-256 digest. Engine downloads and AI-provider settings are managed separately.
+
+To switch from an older installation, use the complete installer or extract the new portable archive into its own directory. For a portable move, close both copies and transfer **data/** to the new copy to retain projects and settings.
 
 ## License notices {#license-notices}
 

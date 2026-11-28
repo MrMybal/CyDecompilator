@@ -9,6 +9,7 @@ import pytest
 APP = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(APP))
 import cyui
+import cyui_modules
 import ui_common
 from imgui_bundle import imgui
 
@@ -55,5 +56,11 @@ def test_upstream_cyui_is_shipped_with_license_and_matching_source_hash():
     assert {entry[0] for entry in cyui.THEMES} == set(ui_common.THEME_KEYS)
     for name, digest in metadata['files'].items():
         assert hashlib.sha256((APP / name).read_bytes()).hexdigest() == digest, name
-    assert metadata['revision'] == 'ff023e646c6a3038b3dfbfd53f6d2b4a2f5955e3'
+    assert metadata['revision'] == '1e9ed1f5fb6981fb54644184766c44a3cb93691e'
+    assert metadata['version'] == cyui_modules.__version__ == '1.3.0'
+    assert Path(cyui_modules.__file__).resolve().parent == APP/'cyui_modules'
+    # Match Core's __file__-relative lookup, so it uses the bundled face rather than a system fallback.
+    font_directory = Path(cyui.load_fonts.__code__.co_filename).parent/'cyui_modules/fonts'
+    assert (font_directory/'JetBrainsMono-Regular.ttf').is_file()
+    assert 'SIL OPEN FONT LICENSE' in (font_directory/'OFL.txt').read_text('utf-8')
     assert not {'Audio', 'Gallery', 'Web', 'WebCEF', 'Plots'} & set(metadata['modules'])

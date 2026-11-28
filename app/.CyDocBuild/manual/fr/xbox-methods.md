@@ -2,10 +2,10 @@
 id: xbox-methods
 title: Rendu, commandes et cadence Xbox
 description: Diagnostiquer les commandes, le rendu, la cadence et la compatibilité d’un projet natif.
-section: Parcours consoles
+section: Consoles et Unreal
 parent: xbox
 order: 17
-sourceRevision: 2
+sourceRevision: 3
 ---
 
 Consulter ce guide après préparation ou rattachement d’un [projet Xbox natif](doc:xbox).

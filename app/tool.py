@@ -21,7 +21,7 @@ if str(APP) not in sys.path:
 
 from cydec import components, service  # noqa: E402
 from cydec.engines.base import EngineContext  # noqa: E402
-from cydec.paths import ensure_tree  # noqa: E402
+from cydec.paths import DATA, ensure_tree  # noqa: E402
 
 
 def engine_context(context, options=None):
@@ -66,7 +66,7 @@ def create_runtime(data_dir, **options):
     ensure_tree()
     options.setdefault('event_limit', EVENT_LIMIT)
     runtime = Runtime(load_manifest(APP / 'CyTool.json'), data_dir, **options)
-    runtime.configure_inputs(ROOT / 'data/inputs', max_bytes=1024**4,
+    runtime.configure_inputs(DATA / 'inputs', max_bytes=1024**4,
                              fields={'open_file': ['path'], 'porting_open': ['file'], 'xbox_open':['file']})
 
     def handler(function):
@@ -316,7 +316,7 @@ def create_runtime(data_dir, **options):
     registrations.update({
         'update_state': lambda c, p: updates.state(),
         'update_configure': lambda c, p: updates.configure(p.get('repository'), p.get('automaticCheck')),
-        'update_check': lambda c, p: updates.check(),
+        'update_check': lambda c, p: updates.check(engine_context(c)),
         'update_download': lambda c, p: updates.download(engine_context(c), p.get('version', '')),
         'update_apply': lambda c, p: updates.apply(engine_context(c), runtime, c.job_id),
         'update_rollback': lambda c, p: updates.rollback(engine_context(c), runtime, c.job_id),
@@ -338,5 +338,5 @@ def create_runtime(data_dir, **options):
 if __name__ == '__main__':
     argv = sys.argv[1:]
     if not any(a=='--data-dir' or a.startswith('--data-dir=') for a in argv):
-        argv = ['--data-dir', str(ROOT / 'data/jobs'), *argv]
+        argv = ['--data-dir', str(DATA / 'jobs'), *argv]
     raise SystemExit(run_cli(create_runtime, argv))

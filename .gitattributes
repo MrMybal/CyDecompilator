@@ -15,6 +15,8 @@
 app/vendor/cyui.py -text whitespace=cr-at-eol
 app/cyui_modules/*.py -text
 app/vendor/CYUI_LICENSE.txt -text
+app/vendor/cyui_modules/fonts/* -text
+app/vendor/cyui_modules/fonts/OFL.txt -whitespace
 
 # Unified diff context whitespace is significant; keep source-patch bytes stable.
 app/engine-patches/*.patch text eol=lf -whitespace

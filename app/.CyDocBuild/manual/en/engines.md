@@ -5,7 +5,9 @@ description: Select an engine for the detected format and install its optional c
 section: Get started
 parent: start
 order: 2
-revision: 2
+revision: 3
+previous: installation
+next: workspace#open-and-analyze
 ---
 
 Open [Engines](doc:engines) to inspect component status, install an optional engine or configure an existing compatible executable. Downloads use official sources and available integrity metadata; engines stay separate from the application's private Python. Engine installation may require a network connection even though this manual does not.

@@ -21,6 +21,7 @@ from imgui_bundle import portable_file_dialogs as pfd  # noqa: E402
 
 from ui_common import configure_generation, imgui, label, preferences, run, tr  # noqa: E402
 from tool import create_runtime  # noqa: E402
+from cydec.paths import DATA, RUNTIME  # noqa: E402
 import cyui
 from cyui_modules import inspector
 from ui_views import ConversationView, DocumentView, SourceView, stable_id
@@ -81,7 +82,7 @@ def prepare_assets():
     import shutil
     import imgui_bundle
     bundled = Path(imgui_bundle.__file__).resolve().parent / 'assets'
-    target = ROOT / 'runtime' / 'ui-assets'
+    target = RUNTIME / 'ui-assets'
     stamp = '%s|%s' % (getattr(imgui_bundle, '__version__', ''),
                        max((f.stat().st_mtime_ns for f in APP_ASSETS.rglob('*') if f.is_file()), default=0))
     try:
@@ -350,20 +351,17 @@ class App:
         self.analysis_options = {'maxDecompile': 2000, 'functionTimeout': 60}
         self.batch_limit = 20
         self.export_folder = ''
-        self.update_state = None
         self.extraction = None
         self.extract_filter = ''
         self.symbol_draft = None
-        self.update_repository = None
-        self.update_report = None
         self.force_tab = next((a.split('=', 1)[1] for a in sys.argv if a.startswith('--ui-test-tab=')), '')
         self.refresh_projects()
         self.refresh_components(False)
         self.refresh_ai(True)
         from cydec.paths import read_json
-        self.ui_state_path = ROOT / 'data/settings/workspace.json'
+        self.ui_state_path = DATA / 'settings/workspace.json'
         if any(a.startswith('--ui-test-') for a in sys.argv) or '--smoke-test' in sys.argv:
-            self.ui_state_path = ROOT / 'data/reports/ui-test-workspace.json'
+            self.ui_state_path = DATA / 'reports/ui-test-workspace.json'
         state = read_json(self.ui_state_path, {})
         last = state.get('lastProject') if isinstance(state, dict) else None
         if last and any(p['projectId'] == last for p in self.projects):
@@ -1513,81 +1511,15 @@ class App:
         imgui.text_colored(color('textDim'), tr('PDBs are cached in data/symbols and checked against the binary (GUID and age).'))
 
     def updates_section(self):
+        from cydec import updates
+
         cyui.section_title(tr('Application updates'))
-        if self.update_state is None and not self.jobs.busy('update_state'):
-            self.refresh_updates()
-        state = self.update_state or {}
-        settings = state.get('settings', {})
-        imgui.text_colored(color('textDim'), '%s %s' % (tr('Installed version:'), state.get('current', '?')))
-        imgui.set_next_item_width(cyui.dp(320))
-        if self.update_repository is None:
-            self.update_repository = settings.get('applicationRepository', '')
-        _, self.update_repository = imgui.input_text_with_hint(label('GitHub repository'), 'owner/name', self.update_repository)
-        imgui.same_line()
-        changed, automatic = imgui.checkbox(label('Check at start-up'), bool(settings.get('automaticCheck')))
-        if imgui.button(label('Save repository')) or changed:
-            self.jobs.submit('update_configure', {'repository': self.update_repository, 'automaticCheck': automatic},
-                             tag='update', done=lambda out: self.refresh_updates())
-        # Private repository: a read-only GitHub token, sealed like the AI keys (never a job parameter).
-        from cydec.ai import credentials
-        token_status = state.get('token') or {}
-        imgui.text_colored(color('success') if token_status.get('configured') else color('textDim'), '%s: %s' % (
-            tr('GitHub token (private repository)'),
-            tr('configured') if token_status.get('configured') else tr('none')))
-        imgui.set_next_item_width(cyui.dp(320))
-        if not hasattr(self, 'github_token'):
-            self.github_token = ''
-        _, self.github_token = imgui.input_text_with_hint('##github-token', tr('paste a token to store it'),
-                                                          self.github_token, imgui.InputTextFlags_.password)
-        imgui.same_line()
-        if imgui.button(label('Store token')) and self.github_token.strip():
+        imgui.text_colored(color('textDim'), '%s %s' % (tr('Installed version:'), updates.current_version()))
+        if imgui.button(label('Check for updates')):
             try:
-                credentials.store('github', self.github_token)
-                self.status_message = tr('Token stored.')
+                updates.open_update_window()
             except Exception as exc:
                 self.jobs.message = str(exc)
-            self.github_token = ''
-            self.refresh_updates()
-        imgui.same_line()
-        if imgui.button(label('Remove token')):
-            credentials.clear('github')
-            self.refresh_updates()
-        imgui.same_line()
-        busy = self.jobs.busy('update')
-        imgui.begin_disabled(busy)
-        if imgui.button(label('Check for updates')):
-            self.jobs.submit('update_check', {}, tag='update', done=lambda out: setattr(self, 'update_report', out))
-        imgui.same_line()
-        if imgui.button(label('Download and verify')):
-            self.jobs.submit('update_download', {}, tag='update', timeout=None,
-                             done=lambda out: (self.refresh_updates(), setattr(self, 'status_message', tr('Update staged and verified.'))))
-        imgui.same_line()
-        imgui.begin_disabled(not state.get('staged'))
-        if imgui.button(label('Apply update')):
-            self.jobs.submit('update_apply', {}, tag='update',
-                             done=lambda out: setattr(self, 'status_message', tr('Applied. Restart CyDecompilator to run the new version.')))
-        imgui.end_disabled()
-        imgui.same_line()
-        imgui.begin_disabled(not state.get('lastApplied', {}).get('backup'))
-        if imgui.button(label('Restore previous version')):
-            self.jobs.submit('update_rollback', {}, tag='update',
-                             done=lambda out: setattr(self, 'status_message', tr('Restored. Restart CyDecompilator.')))
-        imgui.end_disabled()
-        imgui.end_disabled()
-        self.jobs.progress_widget('update')
-        report = self.update_report
-        if report:
-            if report.get('updateAvailable'):
-                imgui.text_colored(color('success'), '%s %s' % (tr('Update available:'), report.get('available')))
-            elif report.get('available'):
-                imgui.text_colored(color('textDim'), '%s %s' % (tr('Latest release:'), report.get('available')))
-            if report.get('notes'):
-                imgui.text_wrapped(tr(report['notes']))
-        imgui.text_colored(color('textDim'), tr('Updates are staged in runtime/updates and verified before activation. data/ is never replaced; '
-                                    'the previous app/ is kept in runtime/backups.'))
-
-    def refresh_updates(self):
-        self.jobs.submit('update_state', {}, tag='update_state', done=lambda out: setattr(self, 'update_state', out))
 
     # ------------------------------------------------------------------ AI settings tab
 
@@ -1720,16 +1652,21 @@ def main():
     if test_size:
         width, height = map(int, test_size.lower().split('x'))
         runner.app_window_params.window_geometry.size = (max(800,width), max(600,height))
-    (ROOT / 'data/settings').mkdir(parents=True, exist_ok=True)
+    (DATA / 'settings').mkdir(parents=True, exist_ok=True)
     testing_layout = any(a.startswith('--ui-test-') for a in sys.argv) or '--smoke-test' in sys.argv
-    runner.ini_filename = str(ROOT / ('data/reports/ui-test-imgui.ini' if testing_layout else 'data/settings/imgui.ini'))
+    runner.ini_filename = str(DATA / ('reports/ui-test-imgui.ini' if testing_layout else 'settings/imgui.ini'))
     runner.imgui_window_params.default_imgui_window_type = hello_imgui.DefaultImGuiWindowType.no_default_window
     def launch_option(name,default=None):
         for index,value in enumerate(sys.argv[1:],1):
             if value.startswith(name+'='):return value.split('=',1)[1]
             if value==name and index+1<len(sys.argv):return sys.argv[index+1]
         return default
-    with create_runtime(Path(launch_option('--data-dir',str(ROOT/'data/jobs')))) as runtime:
+    from cydec import updates
+    previous_version = launch_option('--cy-updated-from', '')
+    confirm_startup = not testing_layout and updates.startup_confirmation_enabled()
+    if confirm_startup and updates.offer_startup_rollback():
+        return
+    with create_runtime(Path(launch_option('--data-dir',str(DATA/'jobs')))) as runtime:
         from tool import declared_permissions
         from cydec.ai import credentials
         import hashlib
@@ -1740,6 +1677,8 @@ def main():
             local=runtime.create_client('ImGui',declared_permissions(runtime));credentials.store(credential_id,local['token']);actor=runtime.authenticate(local['token'])
         session = runtime.create_session(actor, temporary=False)['sessionId']
         app = App(runtime, actor, session)
+        if re.fullmatch(r'v?\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?', previous_version):
+            app.status_message = f"{tr('Installed version:')} {updates.current_version()} (← {previous_version})"
         frames = [0]
         idle_frames = [0]
 
@@ -1756,6 +1695,11 @@ def main():
         def gui():
             frames[0] += 1
             app.draw()
+            if confirm_startup and frames[0] == 2:
+                try:
+                    updates.engine_result('confirm')
+                except Exception as exc:
+                    app.jobs.message = str(exc)
             app.ide.exit_modal(runner)
             if test_sdk_prompt and frames[0]==5:
                 app.sdk_chat.text=test_sdk_prompt;app.sdk_chat.send()

@@ -4,7 +4,7 @@ from pathlib import Path
 import json
 import sys
 
-ROOT = Path(__file__).resolve().parents[1]
+from cydec.paths import STATE_ROOT
 _storage = None
 _draft = None
 _message = ''
@@ -16,7 +16,7 @@ _executor = None
 def configure():
     global _message
     from cydec.mcp.shared_installation import InstallationStorage
-    storage = InstallationStorage(ROOT)
+    storage = InstallationStorage(STATE_ROOT)
     try: storage.apply_environment()
     except Exception as exc:
         # Keep Options available so a removed Toolkit or malformed setting can be repaired.
@@ -27,7 +27,7 @@ def configure():
 def panel(native, tr, label):
     global _storage, _draft, _message, _cuda_path, _future, _executor
     from cydec.mcp.shared_installation import InstallationStorage
-    if _storage is None: _storage = InstallationStorage(ROOT)
+    if _storage is None: _storage = InstallationStorage(STATE_ROOT)
     native.separator()
     native.text(tr('Installation storage'))
     try:
@@ -86,7 +86,7 @@ def cli():
     config = sub.add_parser('configure'); config.add_argument('--mode',choices=['local','shared'],required=True); config.add_argument('--shared-root')
     register = sub.add_parser('register-cuda'); register.add_argument('path')
     select = sub.add_parser('select-cuda'); select.add_argument('key',help='Registered key, or default')
-    args = parser.parse_args(); storage = InstallationStorage(ROOT)
+    args = parser.parse_args(); storage = InstallationStorage(STATE_ROOT)
     try:
         if args.action == 'status': result = storage.status()
         elif args.action == 'configure': result = storage.configure(download_mode=args.mode,shared_root=args.shared_root)

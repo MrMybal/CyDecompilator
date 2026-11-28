@@ -5,7 +5,9 @@ description: Keep a complete installation and check the runtime and task prerequ
 section: Get started
 parent: start
 order: 1
-revision: 3
+revision: 5
+previous: start
+next: engines#pick-an-engine
 ---
 
 ## Keep the complete installation together {#keep-the-complete-installation-together}
@@ -13,8 +15,8 @@ revision: 3
 Windows x64 provides two complete packages, both including Python and required libraries. No system Python installation is needed.
 
 - **Installer:** run the setup EXE, choose its language and destination, then launch from the Start menu. The default location is writable by your current user and needs no administrator rights. The desktop shortcut is optional.
-- **Portable ZIP:** extract the whole archive to a writable directory, then start **CyDecompilator.exe**. Keep **app/** and **runtime/** beside the executable.
-- **Application-update ZIP:** this smaller archive is for an existing compatible installation; keep its **runtime/** and **data/** directories. The built-in updater selects this archive rather than the complete portable package.
+- **Portable ZIP:** extract the whole archive to a writable directory, then start **CyDecompilator.exe**. Keep **app/**, **runtime/** and **_cyinstall/** beside the executable.
+- **Updates:** use [Check for updates](doc:settings#configuration-and-updates) from the installed or portable copy. For the first move from the legacy updater, use a full package.
 
 Linux x64 remains experimental and uses **CyDecompilator.sh** with a Linux-created runtime. Windows bundles cannot run on Linux. Optional analysis engines and build toolchains are installed separately from the Engines page.
 

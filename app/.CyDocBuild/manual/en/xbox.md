@@ -5,7 +5,7 @@ description: Prepare Xbox inputs and create, compile, attach or launch native Xb
 section: Console and Unreal workflows
 parent: consoles
 order: 16
-revision: 2
+revision: 3
 ---
 
 Open **Xbox porting** in the sidebar to prepare an input or reuse a native project. It handles XBE/XEX, extracted folders and supported XDVDFS ISO/ZIP inputs. Original Xbox input currently supports inspection/preparation, not a general native recompiler. Xbox 360 uses the separately installed **ReXGlue** SDK for supported PowerPC-to-C++ reconstruction.
@@ -19,7 +19,7 @@ Open **Xbox porting** in the sidebar to prepare an input or reuse a native proje
 5. Launch the output explicitly and inspect its job log. The launcher verifies the relevant executable identities; compilation alone leaves game compatibility unverified.
 
 ```diagram
-{"type": "flow", "title": "Console input to a tested desktop output", "nodes": [{"id": "step-0", "label": "1. Preserve resources", "x": 20, "y": 20, "width": 320}, {"id": "step-1", "label": "2. Select backend", "x": 370, "y": 20, "width": 320}, {"id": "step-2", "label": "3. Convert or generate", "x": 720, "y": 20, "width": 320}, {"id": "step-3", "label": "4. Record identities", "x": 720, "y": 135, "width": 320}, {"id": "step-4", "label": "5. Asserted run", "x": 370, "y": 135, "width": 320}, {"id": "step-5", "label": "6. Assess compatibility", "x": 20, "y": 135, "width": 320}], "edges": [{"from": "step-0", "to": "step-1"}, {"from": "step-1", "to": "step-2"}, {"from": "step-2", "to": "step-3"}, {"from": "step-3", "to": "step-4"}, {"from": "step-4", "to": "step-5"}]}
+{"type":"flow","title":"Console input to a tested desktop output","description":"Each stage has its own output and evidence, from input preparation to observed execution.","nodes":[{"id":"step-0","label":"1. Preserve resources","x":20,"y":20,"width":320},{"id":"step-1","label":"2. Select backend","x":370,"y":20,"width":320},{"id":"step-2","label":"3. Convert or generate","x":720,"y":20,"width":320},{"id":"step-3","label":"4. Record identities","x":720,"y":135,"width":320},{"id":"step-4","label":"5. Asserted run","x":370,"y":135,"width":320},{"id":"step-5","label":"6. Assess compatibility","x":20,"y":135,"width":320}],"edges":[{"from":"step-0","to":"step-1"},{"from":"step-1","to":"step-2"},{"from":"step-2","to":"step-3"},{"from":"step-3","to":"step-4"},{"from":"step-4","to":"step-5"}]}
 ```
 
 1. **Preserve resources** — Inspect complete, readable input.

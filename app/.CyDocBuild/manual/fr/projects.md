@@ -4,7 +4,9 @@ title: Projets sources modifiables
 description: Créer ou rattacher un projet source, modifier les fichiers et compiler.
 section: Modifier et reconstruire
 order: 6
-sourceRevision: 2
+sourceRevision: 3
+previous: workspace
+next: reconstruction#prepare-the-run
 ---
 
 Ouvrez l’[IDE de projet](doc:projects) après avoir sélectionné un projet d’analyse. **Créer un projet source** génère un espace modifiable pris en charge ; ouvrir/rattacher un dossier source existant est une action distincte. Un dossier rattaché reste une source utilisateur persistante : ce n’est pas un répertoire temporaire de tâche.

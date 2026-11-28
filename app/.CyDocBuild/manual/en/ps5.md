@@ -5,13 +5,13 @@ description: Prepare readable inputs, configure AnyPS5/UltraPack and test conver
 section: Console and Unreal workflows
 parent: consoles
 order: 15
-revision: 2
+revision: 3
 ---
 
 Open [PS5 porting](doc:ps5). CyDecompilator handles preserved inputs, analysis, conversion jobs, receipts and test scenarios. Optional **AnyPS5** supplies executable conversion and console API/GPU compatibility; **UltraPack** supplies supported container extraction. These are separate backends, not an original graphics engine automatically rewritten as native PC source.
 
 ```diagram
-{"type": "flow", "title": "Console input to a tested desktop output", "nodes": [{"id": "step-0", "label": "1. Preserve resources", "x": 20, "y": 20, "width": 320}, {"id": "step-1", "label": "2. Select backend", "x": 370, "y": 20, "width": 320}, {"id": "step-2", "label": "3. Convert or generate", "x": 720, "y": 20, "width": 320}, {"id": "step-3", "label": "4. Record identities", "x": 720, "y": 135, "width": 320}, {"id": "step-4", "label": "5. Asserted run", "x": 370, "y": 135, "width": 320}, {"id": "step-5", "label": "6. Assess compatibility", "x": 20, "y": 135, "width": 320}], "edges": [{"from": "step-0", "to": "step-1"}, {"from": "step-1", "to": "step-2"}, {"from": "step-2", "to": "step-3"}, {"from": "step-3", "to": "step-4"}, {"from": "step-4", "to": "step-5"}]}
+{"type":"flow","title":"Console input to a tested desktop output","description":"Check the input and the available artifacts at each stage of the portability workflow.","nodes":[{"id":"step-0","label":"1. Preserve resources","x":20,"y":20,"width":320},{"id":"step-1","label":"2. Select backend","x":370,"y":20,"width":320},{"id":"step-2","label":"3. Convert or generate","x":720,"y":20,"width":320},{"id":"step-3","label":"4. Record identities","x":720,"y":135,"width":320},{"id":"step-4","label":"5. Asserted run","x":370,"y":135,"width":320},{"id":"step-5","label":"6. Assess compatibility","x":20,"y":135,"width":320}],"edges":[{"from":"step-0","to":"step-1"},{"from":"step-1","to":"step-2"},{"from":"step-2","to":"step-3"},{"from":"step-3","to":"step-4"},{"from":"step-4","to":"step-5"}]}
 ```
 
 1. **Preserve resources** — Inspect complete, readable input.

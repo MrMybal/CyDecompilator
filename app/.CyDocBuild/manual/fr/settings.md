@@ -4,7 +4,7 @@ title: Préférences, mises à jour et licences
 description: Régler l’apparence, les langues, les fournisseurs, les mises à jour et les licences.
 section: Réglages et repères
 order: 18
-sourceRevision: 2
+sourceRevision: 3
 ---
 
 Ouvrez [Options](doc:settings) pour régler l’interface. Langue, thème, densité et taille du texte sont des préférences locales. Les changer ne modifie ni résultats d’analyse ni sources des projets.
@@ -19,7 +19,9 @@ Les thèmes sont Mid grey, Light grey, Amber night, Violet et Navy. Densité et 
 
 Les configurations de génération enregistrent les paramètres pris en charge, pas les secrets d’authentification. Vérifiez une configuration avant de l’appliquer à un autre projet. Les réglages de stockage distinguent installation locale et caches partagés optionnels.
 
-Mises à jour de l’application, des moteurs et réglages des fournisseurs/modèles IA sont distincts. La mise à jour prépare et vérifie une archive, contrôle la compatibilité du runtime et conserve de quoi revenir en arrière. Conservez **data/** et **runtime/** lors d’une mise à jour du code. Une archive peut exiger un runtime privé compatible déjà installé ; consultez ses notes. N’écrasez pas une installation avec un ensemble Python/runtime incompatible.
+Dans une installation ou une copie portable gérée par CyInstaller, **Rechercher des mises à jour** ouvre la fenêtre de mise à jour de cette copie. Consultez les notes de version et enregistrez votre travail avant d’accepter. Le moteur télécharge le paquet par HTTPS depuis le dépôt GitHub configuré et vérifie son empreinte SHA-256. Les téléchargements de moteurs et les réglages IA se gèrent séparément.
+
+Pour passer d’une ancienne installation à CyInstaller, utilisez l’installateur complet ou extrayez la nouvelle archive portable dans son propre dossier. Pour migrer une copie portable, fermez les deux copies puis transférez **data/** dans la nouvelle pour conserver projets et réglages.
 
 ## Notices de licence {#license-notices}
 

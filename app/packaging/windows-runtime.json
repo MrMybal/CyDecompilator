@@ -14,13 +14,13 @@
     "size": 14336568
   },
   "sdk": {
-    "version": "0.7.2",
+    "version": "0.7.5",
     "repository": "https://github.com/MrMybal/CyMCPSDK",
-    "revision": "e562c731a146d599e3404718ea8414bb5b96b66d",
+    "revision": "35d2d4fd85982d3d0ba278594e85fa37f325b4f2",
     "name": "CyMCPSDK",
     "license": "MIT",
     "sourceArchive": "CyMCPSDK-source.zip",
-    "sha256": "8d2b491263b1eab9a7622ddb480947503059b08b9c4fc28d5c42ee88cafe9f56",
+    "sha256": "fbf990276a6ec41ec903b8121cd22152929a80588e50ed9b0cf0ef59e77dcdb9",
     "modules": [
       "Core",
       "Platform",

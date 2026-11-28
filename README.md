@@ -12,8 +12,8 @@
     </td>
     <td width="300" align="right" valign="top">
       <p><sub>Application license</sub><br><a href="LICENSE"><strong>GPL-3.0-only</strong></a></p>
-      <p><sub>Version</sub><br><a href="CHANGELOG.en.md"><strong>1.5.4</strong></a><br><strong>IN DEVELOPMENT</strong></p>
-      <p><a href="https://github.com/MrMybal/CyDecompilator/releases/download/v1.5.4/CyDecompilator-1.5.4-windows-x64-setup.exe"><strong>Download installer</strong></a><br><sub>Windows x64 · Python included</sub><br><a href="https://github.com/MrMybal/CyDecompilator/releases/download/v1.5.4/CyDecompilator-1.5.4-windows-x64-portable.zip">Portable ZIP</a></p>
+      <p><sub>Version</sub><br><a href="CHANGELOG.en.md"><strong>1.5.5</strong></a><br><strong>IN DEVELOPMENT</strong></p>
+      <p><a href="https://github.com/MrMybal/CyDecompilator/releases/download/v1.5.5/CyDecompilator-1.5.5-win-x64-setup.exe"><strong>Download installer</strong></a><br><sub>Windows x64 · Python included</sub><br><a href="https://github.com/MrMybal/CyDecompilator/releases/download/v1.5.5/CyDecompilator-1.5.5-win-x64-portable.zip">Portable ZIP</a></p>
     </td>
   </tr>
 </table>
@@ -22,9 +22,9 @@
 
 A desktop workspace for reverse engineers and developers: understand compiled applications, edit recovered sources and test changes. Inspect native binaries, .NET, Java, Android, Python bytecode, JavaScript/Electron and shaders, with optional AI assistance and MCP automation.
 
-> **IN DEVELOPMENT · 1.5.4**
+> **IN DEVELOPMENT · 1.5.5**
 >
-> Version 1.5.4 integrates CyMCPSDK 0.7.2 and defaults local MCP to Free: address-only access to every exposed operation. Other access profiles remain selectable. Upgrading from 1.5.2 requires the complete installer or portable package because the runtime ABI changed. See the [SDK guide](app/Docs/CyMCPSDK.md).
+> Version 1.5.5 integrates CyMCPSDK 0.7.5 and defaults local MCP to Free: address-only access to every exposed operation. Other access profiles remain selectable. Upgrading from 1.5.2 requires the complete installer or portable package because the runtime ABI changed. See the [SDK guide](app/Docs/CyMCPSDK.md).
 >
 > Windows x64 is supported; Linux x64 is experimental. The installer and portable ZIP include Python and the required runtime libraries. Read the [version notes and documented limitations](CHANGELOG.en.md).
 
@@ -369,7 +369,7 @@ The interface defaults to English. In the **Options** sidebar page, select *Lang
 Français, Deutsch, Español, Italiano, Português, Русский, 简体中文, 日本語 or 한국어.
 Changes take effect immediately, without restarting. The AI assistant responds in the selected language.
 
-The interface uses **modular CyUI 1.2**: shared code/diff views, filtered logs and diagnostics,
+The interface uses **modular CyUI 1.3.0**: shared code/diff views, filtered logs and diagnostics,
 Markdown AI reports, a Ctrl+Shift+P command palette and zoomable captured screens.
 [Integration and limits](app/Docs/CyUIMigration.md). It retains permanent sidebar navigation,
 toolbars with tooltips, resizable explorer and code panes, and a task status bar.
@@ -379,7 +379,9 @@ Existing theme preferences migrate automatically. In smaller windows, AI remains
 from its dedicated sidebar page, and function details move into a tab beside the code.
 
 **[Documentation](https://mrmybal.github.io/CyDecompilator/manual/Documentation.html#/en/start)** — open the
-same CyDoc reader online, with navigation, search, images, diagrams and language selection.
+same CyDoc 0.2.0 reader online, with section-level search, a reading mode and enlargeable diagrams.
+Follow the [first analysis](https://mrmybal.github.io/CyDecompilator/manual/Documentation.html#/en/start/first-useful-result)
+or find a [fix by symptom](https://mrmybal.github.io/CyDecompilator/manual/Documentation.html#/en/troubleshooting/locate-the-failure).
 
 Open **Documentation** in the sidebar, or press **F1** for help about the current page.
 The bundled **CyDoc** reader opens in your browser through a local `file://` URL,
@@ -400,21 +402,21 @@ Linux x64 remains experimental and needs its own Linux-created runtime; these Wi
 
 ### Installer
 
-1. [Download the Windows installer](https://github.com/MrMybal/CyDecompilator/releases/download/v1.5.4/CyDecompilator-1.5.4-windows-x64-setup.exe).
+1. [Download the Windows installer](https://github.com/MrMybal/CyDecompilator/releases/download/v1.5.5/CyDecompilator-1.5.5-win-x64-setup.exe).
 2. Run setup, choose English or French and the installation folder. The default current-user installation needs no administrator rights; a desktop shortcut is optional.
 3. Start **CyDecompilator** from the Start menu. Uninstall preserves projects, settings and downloaded engines created after installation.
 
 ### Portable
 
-1. [Download the complete portable ZIP](https://github.com/MrMybal/CyDecompilator/releases/download/v1.5.4/CyDecompilator-1.5.4-windows-x64-portable.zip).
+1. [Download the complete portable ZIP](https://github.com/MrMybal/CyDecompilator/releases/download/v1.5.5/CyDecompilator-1.5.5-win-x64-portable.zip).
 2. Extract the whole archive to a writable folder. Keep `app/` and `runtime/` beside `CyDecompilator.exe`.
 3. Start `CyDecompilator.exe`. User data stays in `data/` within the portable folder. Close the application before moving the folder.
 
-Optional engines and C/C++/.NET/Java/Node build tools are installed separately from **Engines** or through their official installers. Consult the [release notes and SHA-256 files](https://github.com/MrMybal/CyDecompilator/releases/tag/v1.5.4).
+Optional engines and C/C++/.NET/Java/Node build tools are installed separately from **Engines** or through their official installers. Consult the [release notes and SHA-256 files](https://github.com/MrMybal/CyDecompilator/releases/tag/v1.5.5).
 
 ### Updates and local files
 
-The smaller `CyDecompilator-1.5.4.zip` is an **application-only update**, for an existing compatible runtime. In **Engines → Application updates**, download, verify, apply or roll back an update. The updater chooses this archive independently of the order of full packages in the release and preserves `data/` and the existing runtime.
+In **Engines → Application updates**, open the CyInstaller update window for this copy. CyInstaller retrieves releases from GitHub over HTTPS and verifies the package SHA-256. For the first migration from the old updater, use the full installer or extract the new portable to a separate folder and transfer your `data/` directory.
 
 `data/projects/` stores analyses, comments and cached code; `data/settings/` stores preferences and credentials; `data/logs/` stores logs. `runtime/` holds Python, downloaded engines and staged updates.
 
@@ -469,8 +471,8 @@ Reading the exported manual needs none of those build tools. See the [developer 
 
 | Library · source | License · terms | Use / scope |
 | --- | --- | --- |
-| [CyMCPSDK 0.7.2](https://github.com/MrMybal/CyMCPSDK) | [MIT](app/native/vendor/CyMCPSDK-MIT.txt) | Compiled native operation registry, MCP client/server and Conversation service; [integration and revision](app/Docs/CyMCPSDK.md). |
-| [CyUI 1.2.0](https://github.com/MrMybal/CyUI) | [MIT](app/vendor/CYUI_LICENSE.txt) | Selected bundled Python UI modules; private source repository, [pinned provenance](app/vendor/cyui-source.json). |
+| [CyMCPSDK 0.7.5](https://github.com/MrMybal/CyMCPSDK) | [MIT](app/native/vendor/CyMCPSDK-MIT.txt) | Compiled native operation registry, MCP client/server and Conversation service; [integration and revision](app/Docs/CyMCPSDK.md). |
+| [CyUI 1.3.0](https://github.com/MrMybal/CyUI) | [MIT](app/vendor/CYUI_LICENSE.txt) | Selected bundled Python UI modules; private source repository, [pinned provenance](app/vendor/cyui-source.json). |
 | [Dear ImGui / imgui-bundle 1.92.900](https://github.com/pthom/imgui_bundle) | [MIT + component notices](https://github.com/pthom/imgui_bundle/blob/main/LICENSE) | Native UI/editor runtime; retain component/font notices, including Inconsolata SIL OFL 1.1. |
 | [Capstone 5.0.9](https://github.com/capstone-engine/capstone) | [BSD-3-Clause](https://www.capstone-engine.org/License.html) | Runtime disassembly and C lifting. |
 | [pefile 2024.8.26](https://github.com/erocarrera/pefile) | [MIT](https://github.com/erocarrera/pefile/blob/master/LICENSE) | Runtime PE parsing. |
@@ -479,7 +481,7 @@ Reading the exported manual needs none of those build tools. See the [developer 
 | [HTTPX 0.28.1](https://github.com/encode/httpx) | [BSD-3-Clause](https://github.com/encode/httpx/blob/0.28.1/LICENSE.md) | Runtime HTTP clients. |
 | [pywin32 312](https://github.com/mhammond/pywin32) | [PSF + component notices](https://github.com/mhammond/pywin32#license) | Windows-only runtime integration. |
 | [CPython](https://github.com/python/cpython) | [PSF + component notices](https://github.com/python/cpython/blob/3.11/LICENSE) | Self-contained runtime bundled in complete Windows packages. |
-| [CyDoc 0.1.0](https://github.com/MrMybal/CyDoc) | [MIT](app/Documentation/DocData/CyDoc-LICENSE.txt) | Bundled reader + image module; private source, [pinned provenance](app/.CyDocBuild/vendor/cydoc-source.json). No mesh/Three.js dependency. |
+| [CyDoc 0.2.0](https://github.com/MrMybal/CyDoc) | [MIT](app/Documentation/DocData/CyDoc-LICENSE.txt) | Offline reader and image module. [Pinned provenance](app/.CyDocBuild/vendor/cydoc-source.json). |
 
 <details>
 <summary>Optional engines, helpers and build dependencies</summary>

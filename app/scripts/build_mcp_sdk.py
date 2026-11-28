@@ -8,12 +8,40 @@ import shutil
 import subprocess
 import zipfile
 import re
+import urllib.request
 
 ROOT=Path(__file__).resolve().parents[2]
 APP=ROOT/'app'
 
 def git(source,*args):
     return subprocess.check_output(['git','-c','safe.directory='+source.as_posix(),'-C',str(source),*args],text=True).strip()
+
+def build_curl(cmake,sdk_checkout,jobs,generator):
+    """Build the pinned HTTP dependency with the same static CRT as the bridge."""
+    pin=json.loads((APP/'native/curl-source.json').read_text('utf-8'))
+    work=ROOT/'runtime/build/cymcpsdk/curl'
+    archive=work/pin['archive']
+    work.mkdir(parents=True,exist_ok=True)
+    if not archive.is_file():
+        local=sdk_checkout/'.tools/curl'/pin['archive']
+        if local.is_file():shutil.copy2(local,archive)
+        else:
+            with urllib.request.urlopen(pin['url'],timeout=120) as response:archive.write_bytes(response.read())
+    if hashlib.sha256(archive.read_bytes()).hexdigest()!=pin['sha256']:raise RuntimeError('curl source archive hash mismatch.')
+    source=work/('curl-'+pin['version'])
+    with zipfile.ZipFile(archive) as package:package.extractall(work)
+    build=work/'build';prefix=work/'install'
+    subprocess.run([cmake,'-S',str(source),'-B',str(build),*generator,
+        '-DCMAKE_BUILD_TYPE=Release','-DCMAKE_INSTALL_PREFIX='+str(prefix),
+        '-DBUILD_SHARED_LIBS=OFF','-DBUILD_STATIC_LIBS=ON','-DCURL_STATIC_CRT=ON',
+        '-DBUILD_CURL_EXE=OFF','-DBUILD_TESTING=OFF','-DBUILD_EXAMPLES=OFF',
+        '-DBUILD_LIBCURL_DOCS=OFF','-DENABLE_CURL_MANUAL=OFF',
+        '-DCURL_USE_SCHANNEL=ON','-DCURL_USE_OPENSSL=OFF','-DCURL_ZLIB=OFF',
+        '-DCURL_BROTLI=OFF','-DCURL_ZSTD=OFF','-DCURL_USE_LIBPSL=OFF',
+        '-DUSE_NGHTTP2=OFF','-DUSE_LIBIDN2=OFF','-DCURL_USE_LIBSSH2=OFF'],check=True)
+    subprocess.run([cmake,'--build',str(build),'--config','Release','--target','install','--parallel',str(jobs)],check=True)
+    shutil.copy2(source/'COPYING',APP/'native/vendor/curl-LICENSE.txt')
+    return prefix,{**pin,'linkage':'static','crt':'static'}
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
@@ -22,8 +50,9 @@ def main():
     parser.add_argument('--jobs',type=int,default=3)
     parser.add_argument('--archive-source',action='store_true')
     parser.add_argument('--bundled',action='store_true',help='Build the hash-verified SDK source archive pinned by this application.')
+    parser.add_argument('--curl-root',type=Path,help='Use an existing libcurl development prefix instead of building the pinned Windows dependency.')
     args=parser.parse_args()
-    source=args.source.resolve()
+    source=args.source.resolve();sdk_checkout=source
     if args.bundled or not source.is_dir():
         archive=APP/'native/vendor/CyMCPSDK-source.zip'
         source=ROOT/'runtime/build/cymcpsdk/sources'
@@ -60,7 +89,15 @@ def main():
     compiled_source,extensions=overlay.prepare(source,ROOT/'runtime/build/cymcpsdk/sdk-source')
     build=ROOT/'runtime/build/cymcpsdk/native'
     configuration=[cmake,'-S',str(APP/'native'),'-B',str(build),'-DCYDEC_SDK_SOURCE='+str(compiled_source),'-DCYDEC_SDK_REVISION='+revision,'-DCMAKE_BUILD_TYPE=Release']
-    if os.name=='nt': configuration+=['-G','Visual Studio 17 2022','-A','x64']
+    generator=['-G','Visual Studio 17 2022','-A','x64'] if os.name=='nt' else []
+    configuration+=generator
+    dependencies={}
+    if args.curl_root:
+        configuration+=['-DCURL_ROOT='+str(args.curl_root.resolve())]
+        dependencies['curl']={'source':'host prefix','path':str(args.curl_root.resolve())}
+    elif os.name=='nt':
+        curl_root,dependencies['curl']=build_curl(cmake,sdk_checkout,args.jobs,generator)
+        configuration+=['-DCURL_ROOT='+str(curl_root)]
     subprocess.run(configuration,check=True)
     subprocess.run([cmake,'--build',str(build),'--config','Release','--target','cydec_mcp','--parallel',str(args.jobs)],check=True)
     binary=next(build.rglob('cydec_mcp.dll' if os.name=='nt' else 'libcydec_mcp.so'))
@@ -86,7 +123,8 @@ def main():
         metadata['archiveSha256']=hashlib.sha256((vendor/'CyMCPSDK-source.zip').read_bytes()).hexdigest()
         provenance_path.write_text(json.dumps(metadata,indent=2)+'\n','utf-8')
         for src,dst in [('LICENSE','CyMCPSDK-MIT.txt'),('THIRD_PARTY_NOTICES.md','CyMCPSDK-NOTICES.md'),('third_party/nlohmann/LICENSE.MIT','nlohmann-MIT.txt'),('third_party/httplib/LICENSE','httplib-MIT.txt'),('third_party/picosha2/LICENSE','picosha2-MIT.txt')]:shutil.copy2(source/src,vendor/dst)
-    receipt={**metadata,'hostExtensions':extensions,'binary':binary.name,'sha256':hashlib.sha256(target.read_bytes()).hexdigest(),'hostSources':{p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in (APP/'native/bridge.cpp',APP/'native/CMakeLists.txt',APP/'native/sdk_overlay.py')}}
+    host_sources=(APP/'native/bridge.cpp',APP/'native/CMakeLists.txt',APP/'native/sdk_overlay.py',APP/'native/curl-source.json',Path(__file__))
+    receipt={**metadata,'dependencies':dependencies,'hostExtensions':extensions,'binary':binary.name,'sha256':hashlib.sha256(target.read_bytes()).hexdigest(),'hostSources':{p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in host_sources}}
     (args.output/'build.json').write_text(json.dumps(receipt,indent=2)+'\n','utf-8')
     print(json.dumps({'version':metadata['version'],'revision':revision,'binary':str(target),'bytes':target.stat().st_size}))
 if __name__=='__main__': main()

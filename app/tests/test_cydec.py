@@ -400,39 +400,32 @@ def test_cdec_arm64_equivalence_emulated(tmp_path):
         assert len(report['equivalent']) == 30
 
 
-def test_updates_repository_token_and_staged_tree(tmp_path, monkeypatch):
+def test_updates_use_copy_local_cyinstaller_and_verify_legacy_tree(tmp_path, monkeypatch):
     """Application updates: official repository by default, token sent only as a header,
     a release tree (app/ + release.json) passes verification."""
     import shutil
-    import urllib.request
-    from cydec import paths, updates
-    from cydec.ai import credentials
+    from cydec import paths, process, updates
     monkeypatch.setattr(paths, 'SETTINGS', tmp_path / 'settings')
-    monkeypatch.setattr(credentials, 'STORE', tmp_path / 'settings' / 'credentials.json')
     assert updates.settings()['applicationRepository'] == 'MrMybal/CyDecompilator'
-    monkeypatch.setenv('GITHUB_TOKEN', 'test-token-value')
-    seen = {}
+    root = tmp_path / 'moved-copy'
+    engine_dir = root / '_cyinstall'
+    engine_dir.mkdir(parents=True)
+    monkeypatch.setattr(paths, 'ROOT', root)
+    engine = engine_dir / ('cyinstall.exe' if updates.os.name == 'nt' else 'cyinstall')
+    engine.touch()
+    paths.write_json(engine_dir / 'cyinstaller.json', {'app': {'id': paths.TOOL_ID}})
+    paths.write_json(engine_dir / 'portable.json', {'app_id': paths.TOOL_ID, 'portable_format': 1})
+    paths.write_json(engine_dir / 'app-install.json', {'app_id': paths.TOOL_ID, 'portable': True, 'install_dir': '.'})
 
-    class Response:
-        def __enter__(self):
-            return self
+    def fake_run(command, *, context, cwd):
+        assert command == [engine, '--json', 'check']
+        assert cwd == engine_dir
+        return 100, json.dumps({'type': 'result', 'status': 'update_available', 'latest_version': '99.0.0'}), ''
 
-        def __exit__(self, *args):
-            return False
-
-        def read(self, *args):
-            return b'{"tag_name": "v99.0.0", "assets": [{"name": "CyDecompilator-99.0.0.zip", "size": 10}]}'
-
-    def fake_urlopen(request, timeout=0):
-        seen['url'] = request.full_url
-        seen['auth'] = request.get_header('Authorization')
-        return Response()
-    monkeypatch.setattr(urllib.request, 'urlopen', fake_urlopen)
+    monkeypatch.setattr(process, 'run', fake_run)
     row = updates.check()
-    assert seen['url'].endswith('/repos/MrMybal/CyDecompilator/releases/latest')
-    assert seen['auth'] == 'Bearer test-token-value'
-    assert row['updateAvailable'] and row['available'] == 'v99.0.0'
-    assert 'test-token-value' not in json.dumps(updates.state())
+    assert row['updateAvailable'] and row['available'] == '99.0.0'
+    assert updates.state()['managed']
     staged = tmp_path / 'stage' / 'CyDecompilator' / 'app'
     shutil.copytree(APP, staged, ignore=shutil.ignore_patterns('__pycache__', '*.pyc', 'fixtures', 'tests'))
     (staged / 'release.json').write_text(json.dumps({'runtimeAbi': updates.RUNTIME_ABI}), encoding='utf-8')

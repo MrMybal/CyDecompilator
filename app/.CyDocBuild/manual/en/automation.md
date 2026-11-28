@@ -62,6 +62,8 @@ See [AI](doc:ai), [projects](doc:projects) and [observations](doc:observations) 
 
 **Free is the default local MCP profile.** Start **CyDecompilator.exe --mcp-port=8766** and connect your MCP client to **http://127.0.0.1:8766/mcp**. The address alone grants access to all exposed operations, including changes, without a token or additional confirmation. Argument validation remains active. The endpoint uses the same runtime, jobs and projects as the open window. Port 0 selects an available local port; copy the active address from **AI assistant settings → CyMCPSDK options and external tools**.
 
+The existing HTTP listener publishes **/.well-known/cymcp** without a token, including in protected profiles. With CyMCPSDK 0.7.5, this public announcement contains only the application name, MCP server version, **/mcp** path and whether the active profile requires a token. CyMCPHub scans local ports and verifies this identity; protected MCP operations still require authentication.
+
 Choose a profile in that panel, save and restart. Existing configurations without a profile migrate to Free; explicit choices are preserved.
 
 | Profile | Token | Operation access |

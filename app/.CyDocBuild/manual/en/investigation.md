@@ -4,7 +4,9 @@ title: Connect a feature to code and evidence
 description: Connect a visible feature to source locations, calls and observed evidence.
 section: Investigate behavior
 order: 11
-revision: 2
+revision: 3
+previous:
+next: observations
 ---
 
 Open [Investigation](doc:investigation) to connect a visible feature with candidate files, functions, resources, routes or calls. A static match is a candidate; an execution observation is separate evidence. The dossier records target hashes and source line/address locations so conclusions can be reviewed.
@@ -24,7 +26,7 @@ Source maps can be incomplete, stale or absent. An IPC channel name does not pro
 Select an analyzed native project and the function of interest. Supported Ghidra-backed dossiers expose types, instructions and high-pcode/value-use evidence. Match instruction locations to the intended module and preserve address-base information. A matching numeric address in another module is insufficient attribution. See [native analysis](doc:native) for exports, strings and calling conventions.
 
 ```diagram
-{"type": "flow", "title": "From scenario to conclusion", "nodes": [{"id": "step-0", "label": "1. Choose versions", "x": 20, "y": 20, "width": 320}, {"id": "step-1", "label": "2. Define actions", "x": 370, "y": 20, "width": 320}, {"id": "step-2", "label": "3. Run separately", "x": 720, "y": 20, "width": 320}, {"id": "step-3", "label": "4. Capture evidence", "x": 720, "y": 135, "width": 320}, {"id": "step-4", "label": "5. Compare", "x": 370, "y": 135, "width": 320}, {"id": "step-5", "label": "6. Scope the claim", "x": 20, "y": 135, "width": 320}], "edges": [{"from": "step-0", "to": "step-1"}, {"from": "step-1", "to": "step-2"}, {"from": "step-2", "to": "step-3"}, {"from": "step-3", "to": "step-4"}, {"from": "step-4", "to": "step-5"}]}
+{"type":"flow","title":"From scenario to conclusion","description":"Trace a feature from a visible clue to code and then verify the finding with a recorded observation.","nodes":[{"id":"step-0","label":"1. Choose versions","x":20,"y":20,"width":320},{"id":"step-1","label":"2. Define actions","x":370,"y":20,"width":320},{"id":"step-2","label":"3. Run separately","x":720,"y":20,"width":320},{"id":"step-3","label":"4. Capture evidence","x":720,"y":135,"width":320},{"id":"step-4","label":"5. Compare","x":370,"y":135,"width":320},{"id":"step-5","label":"6. Scope the claim","x":20,"y":135,"width":320}],"edges":[{"from":"step-0","to":"step-1"},{"from":"step-1","to":"step-2"},{"from":"step-2","to":"step-3"},{"from":"step-3","to":"step-4"},{"from":"step-4","to":"step-5"}]}
 ```
 
 1. **Choose versions** — Record identities and prerequisites.

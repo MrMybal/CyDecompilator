@@ -5,12 +5,18 @@ description: Localiser les erreurs, interpréter les états et reprendre sans pe
 section: Réglages et repères
 parent: settings
 order: 20
-sourceRevision: 2
+sourceRevision: 3
+previous:
+next:
 ---
 
-Ouvrez le [journal de l’application](doc:troubleshooting) et la sortie de la tâche concernée. Relevez opération, entrée/projet, moteur, révision source, état final et erreur. Lisez la première erreur exploitable autant que le résumé final ; les messages suivants peuvent découler d’une dépendance manquante initiale.
+Dans l’application, ouvrez **Journal de l’application** et la sortie de la tâche concernée. Notez l’entrée, le moteur, l’état final et la première erreur précise. Si l’application ne démarre pas, commencez par le [journal du lanceur](doc:installation#when-launch-fails).
 
 ## Localiser l’échec {#locate-the-failure}
+
+```steps
+{"items":[{"title":"Le moteur est absent","body":"Dans [Moteurs](doc:engines), vérifiez l’exécutable et le runtime requis, puis installez ou sélectionnez une version compatible.","result":"Le moteur est disponible dans [l’espace de travail](doc:workspace#open-and-analyze)."},{"title":"La liste de fonctions est vide","body":"Vérifiez le format détecté et le diagnostic de la tâche. Essayez un petit fichier du même format dont la prise en charge est connue.","result":"Si l’exemple fonctionne, concentrez le diagnostic sur le fichier d’origine."}]}
+```
 
 | Symptôme | Vérification suivante |
 |---|---|

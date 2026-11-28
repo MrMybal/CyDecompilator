@@ -518,3 +518,12 @@ Send a streamed turn through CyMCPSDK Conversation. The assistant can call the r
 Use the bounded Rust regular-expression engine.	Utiliser le moteur Rust d’expressions régulières bornées.
 User request.	Demande de l’utilisateur.
 User-configured server identifier.	Identifiant du serveur configuré par l’utilisateur.
+Show the installed version and whether CyInstaller manages this copy.	Afficher la version installée et indiquer si CyInstaller gère cette copie.
+Configure automatic CyInstaller checks. The release repository is fixed by the installation.	Configurer les vérifications automatiques de CyInstaller. Le dépôt de publication est fixé par l’installation.
+Repository declared by the installer.	Dépôt déclaré par l’installateur.
+Ask CyInstaller to check the configured GitHub release repository.	Demander à CyInstaller de consulter le dépôt GitHub configuré.
+Download and verify the next package with the local CyInstaller engine.	Télécharger et vérifier le prochain paquet avec le moteur CyInstaller local.
+Open the local CyInstaller window to review and apply an update.	Ouvrir la fenêtre CyInstaller locale pour examiner et appliquer une mise à jour.
+The update window was opened.	La fenêtre de mise à jour a été ouverte.
+Start CyInstaller to restore the previous version.	Lancer CyInstaller pour restaurer la version précédente.
+The rollback process was started.	Le processus de restauration a été lancé.

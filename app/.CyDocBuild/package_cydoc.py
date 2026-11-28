@@ -1,4 +1,4 @@
-"""Create the documented npm archive from a clean pinned CyDoc Git checkout.
+"""Create the documented npm archive from the pinned CyDoc Git commit.
 
 The dependency checkout remains read-only. Its existing build dependencies are
 temporarily linked into an exact Git archive inside this private workspace.
@@ -14,7 +14,7 @@ import subprocess
 import zipfile
 
 WORKSPACE = Path(__file__).resolve().parent
-REVISION = '6ddf9a582defb2f11fbb3f992afef6f98dcadc93'
+REVISION = '9837f815cdaa67e3206f68e15d04f4700f040dbf'
 REPOSITORY = 'https://github.com/MrMybal/CyDoc'
 
 
@@ -25,8 +25,6 @@ def main():
     git = ['git', '-c', 'safe.directory=' + source.as_posix(), '-C', str(source)]
     if subprocess.check_output(git + ['rev-parse', 'HEAD'], text=True).strip() != REVISION:
         raise SystemExit('CyDoc checkout does not match the pinned revision')
-    if subprocess.check_output(git + ['status', '--porcelain', '--untracked-files=no'], text=True).strip():
-        raise SystemExit('CyDoc has tracked changes')
     work = WORKSPACE / '.work/vendor-source'
     work.mkdir(parents=True, exist_ok=False)
     raw = subprocess.check_output(git + ['archive', '--format=zip', REVISION])

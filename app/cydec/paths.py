@@ -11,8 +11,27 @@ from pathlib import Path
 
 APP = Path(__file__).resolve().parents[1]
 ROOT = APP.parent
-DATA = ROOT / 'data'
-RUNTIME = ROOT / 'runtime'
+TOOL_ID = 'cy.tool.decompilator'
+
+
+def installation_state_root():
+    if os.name != 'posix':
+        return ROOT
+    try:
+        receipt = json.loads((ROOT / '_cyinstall/app-install.json').read_text(encoding='utf-8'))
+    except (OSError, ValueError):
+        return ROOT
+    if receipt.get('app_id') != TOOL_ID or receipt.get('package', {}).get('type') != 'deb':
+        return ROOT
+    home = Path(os.environ.get('XDG_DATA_HOME') or Path.home() / '.local/share')
+    if not home.is_absolute():
+        home = Path.home() / '.local/share'
+    return home / 'CyDecompilator'
+
+
+STATE_ROOT = installation_state_root()
+DATA = STATE_ROOT / 'data'
+RUNTIME = STATE_ROOT / 'runtime'
 
 PROJECTS = DATA / 'projects'
 SETTINGS = DATA / 'settings'
@@ -22,8 +41,6 @@ REPORTS = DATA / 'reports'
 EXPORTS = DATA / 'exports'
 ENGINES = RUNTIME / 'engines'
 DOWNLOADS = RUNTIME / 'downloads'
-
-TOOL_ID = 'cy.tool.decompilator'
 
 
 def read_json(path, default=None):

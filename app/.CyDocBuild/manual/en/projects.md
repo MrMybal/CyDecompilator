@@ -4,7 +4,9 @@ title: Editable source projects
 description: Create or attach a source project, edit files and run build commands.
 section: Edit and rebuild
 order: 6
-revision: 2
+revision: 3
+previous: workspace
+next: reconstruction#prepare-the-run
 ---
 
 Open [Project IDE](doc:projects) after selecting an analysis project. **Create source project** creates a supported editable workspace; opening/attaching an existing source folder is a separate action. An attached folder remains persistent user source: it must not be treated as a temporary job directory.

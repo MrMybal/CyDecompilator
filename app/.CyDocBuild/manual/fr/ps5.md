@@ -5,13 +5,13 @@ description: Préparer des entrées lisibles, configurer AnyPS5/UltraPack et tes
 section: Consoles et Unreal
 parent: consoles
 order: 15
-sourceRevision: 2
+sourceRevision: 3
 ---
 
 Ouvrez [Portage PS5](doc:ps5). CyDecompilator gère entrées préservées, analyse, tâches de conversion, reçus et scénarios. **AnyPS5**, optionnel, fournit conversion d’exécutable et compatibilité API/GPU console ; **UltraPack** fournit l’extraction compatible. Ce sont des backends séparés, pas une réécriture automatique du moteur graphique original en sources PC natives.
 
 ```diagram
-{"type": "flow", "title": "De l’entrée console à une sortie testée", "nodes": [{"id": "step-0", "label": "1. Préserver les ressources", "x": 20, "y": 20, "width": 320}, {"id": "step-1", "label": "2. Choisir le backend", "x": 370, "y": 20, "width": 320}, {"id": "step-2", "label": "3. Convertir ou générer", "x": 720, "y": 20, "width": 320}, {"id": "step-3", "label": "4. Consigner les identités", "x": 720, "y": 135, "width": 320}, {"id": "step-4", "label": "5. Exécuter avec assertions", "x": 370, "y": 135, "width": 320}, {"id": "step-5", "label": "6. Évaluer la compatibilité", "x": 20, "y": 135, "width": 320}], "edges": [{"from": "step-0", "to": "step-1"}, {"from": "step-1", "to": "step-2"}, {"from": "step-2", "to": "step-3"}, {"from": "step-3", "to": "step-4"}, {"from": "step-4", "to": "step-5"}]}
+{"type":"flow","title":"De l’entrée console à une sortie testée","description":"Vérifiez l’entrée et les artefacts disponibles à chaque étape du portage.","nodes":[{"id":"step-0","label":"1. Préserver les ressources","x":20,"y":20,"width":320},{"id":"step-1","label":"2. Choisir le backend","x":370,"y":20,"width":320},{"id":"step-2","label":"3. Convertir ou générer","x":720,"y":20,"width":320},{"id":"step-3","label":"4. Consigner les identités","x":720,"y":135,"width":320},{"id":"step-4","label":"5. Exécuter avec assertions","x":370,"y":135,"width":320},{"id":"step-5","label":"6. Évaluer la compatibilité","x":20,"y":135,"width":320}],"edges":[{"from":"step-0","to":"step-1"},{"from":"step-1","to":"step-2"},{"from":"step-2","to":"step-3"},{"from":"step-3","to":"step-4"},{"from":"step-4","to":"step-5"}]}
 ```
 
 1. **Préserver les ressources** — Examiner une entrée complète lisible.

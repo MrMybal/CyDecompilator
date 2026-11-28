@@ -5,13 +5,13 @@ description: Prepare a native or .NET function replacement and write a separate 
 section: Edit and rebuild
 parent: projects
 order: 9
-revision: 2
+revision: 3
 ---
 
 The **Function patch** page produces a modified copy after compiling and checking a replacement. It does not edit arbitrary functions in place while an application is running. Keep the original, source version and patch receipt together so a result remains traceable.
 
 ```diagram
-{"type": "flow", "title": "Change one function", "nodes": [{"id": "step-0", "label": "1. Select target", "x": 20, "y": 20, "width": 320}, {"id": "step-1", "label": "2. Edit source", "x": 370, "y": 20, "width": 320}, {"id": "step-2", "label": "3. Compile a plan", "x": 720, "y": 20, "width": 320}, {"id": "step-3", "label": "4. Review warnings", "x": 720, "y": 135, "width": 320}, {"id": "step-4", "label": "5. Create a copy", "x": 370, "y": 135, "width": 320}, {"id": "step-5", "label": "6. Validate behavior", "x": 20, "y": 135, "width": 320}], "edges": [{"from": "step-0", "to": "step-1"}, {"from": "step-1", "to": "step-2"}, {"from": "step-2", "to": "step-3"}, {"from": "step-3", "to": "step-4"}, {"from": "step-4", "to": "step-5"}]}
+{"type":"flow","title":"Change one function","description":"Keep the input and validate the result on a separate application copy.","nodes":[{"id":"step-0","label":"1. Select target","x":20,"y":20,"width":320},{"id":"step-1","label":"2. Edit source","x":370,"y":20,"width":320},{"id":"step-2","label":"3. Compile a plan","x":720,"y":20,"width":320},{"id":"step-3","label":"4. Review warnings","x":720,"y":135,"width":320},{"id":"step-4","label":"5. Create a copy","x":370,"y":135,"width":320},{"id":"step-5","label":"6. Validate behavior","x":20,"y":135,"width":320}],"edges":[{"from":"step-0","to":"step-1"},{"from":"step-1","to":"step-2"},{"from":"step-2","to":"step-3"},{"from":"step-3","to":"step-4"},{"from":"step-4","to":"step-5"}]}
 ```
 
 1. **Select target** — Confirm method and input identity.

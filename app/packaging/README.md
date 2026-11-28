@@ -2,7 +2,7 @@
 
 The complete Windows x64 installer and portable ZIP share one freshly built payload.
 Python 3.11.18 comes from the pinned python-build-standalone Windows distribution;
-the required runtime wheels are locked by version and SHA-256. CyMCPSDK 0.7.2 is compiled from the pinned local or bundled source archive; the selected native modules and notices are included under `app/native/`. No former Python SDK wheel is installed.
+the required runtime wheels are locked by version and SHA-256. CyMCPSDK 0.7.5 is compiled from the pinned local or bundled source archive; the selected native modules and notices are included under `app/native/`. Windows builds also compile pinned libcurl with Schannel and a static CRT (see `native/curl-source.json`). No former Python SDK wheel is installed.
 No development venv, settings, optional engines or external module working tree is copied.
 
 From the repository root, using Python 3.11+, Node.js 22+, Git, Visual Studio C++ tools
@@ -15,6 +15,11 @@ runtime/python/Scripts/python.exe app/scripts/build_windows.py --iscc "C:/Tools/
 
 The normal build requires committed inputs. Stage new packaging sources and use
 `--allow-working-tree` only to validate a local candidate before committing.
+`--cyinstaller-engine <cyinstall-win-x64.zip>` selects CyInstaller packaging using
+the pinned v0.1.0 Windows x64 archive. The builder validates its published SHA-256
+before extracting the executables, then passes the complete Windows application tree
+to CyInstaller. Candidates from a working tree stay under
+`runtime/build/windows-packaging/cyinstaller-candidate/`.
 `--portable-only` omits the installer. Artifacts and `.sha256` sidecars are written
 to `dist/`; the owned staging tree, wheel cache and verification reports stay under
 `runtime/build/windows-packaging/`. The builder requires at least 2 GiB free space.

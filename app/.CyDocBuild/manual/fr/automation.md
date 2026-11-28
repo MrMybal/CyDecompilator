@@ -62,6 +62,8 @@ Consultez l’[IA](doc:ai), les [projets](doc:projects) et les [observations](do
 
 **Free est le profil MCP local par défaut.** Lancer **CyDecompilator.exe --mcp-port=8766**, puis connecter le client MCP à **http://127.0.0.1:8766/mcp**. L’adresse seule donne accès à toutes les opérations exposées, modifications comprises, sans jeton ni confirmation supplémentaire. La validation des arguments reste active. Le point d’accès utilise les mêmes tâches, projets et moteur que la fenêtre ouverte. Le port 0 choisit un port local disponible ; copier l’adresse active dans **Réglages de l’assistant IA → Options CyMCPSDK et outils externes**.
 
+Le serveur HTTP existant publie **/.well-known/cymcp** sans jeton, y compris dans les profils protégés. Avec CyMCPSDK 0.7.5, cette annonce publique contient uniquement le nom de l’application, la version du serveur MCP, le chemin **/mcp** et la nécessité d’un jeton pour le profil actif. CyMCPHub scanne les ports locaux et vérifie cette identité ; les opérations MCP protégées exigent toujours une authentification.
+
 Choisir un profil dans ce panneau, enregistrer et redémarrer. Les configurations sans profil migrent vers Free ; les choix explicites sont conservés.
 
 | Profil | Jeton | Accès aux opérations |

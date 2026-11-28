@@ -2,10 +2,10 @@
 id: xbox-methods
 title: Xbox rendering, input and timing
 description: Diagnose a native project's controls, rendering, cadence and compatibility.
-section: Console workflows
+section: Console and Unreal workflows
 parent: xbox
 order: 17
-revision: 2
+revision: 3
 ---
 
 Use this guide after preparing or attaching a [native Xbox project](doc:xbox).

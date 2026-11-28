@@ -4,7 +4,9 @@ title: Relier une fonctionnalité au code et aux preuves
 description: Relier une fonctionnalité visible aux sources, appels et observations.
 section: Examiner les comportements
 order: 11
-sourceRevision: 2
+sourceRevision: 3
+previous:
+next: observations
 ---
 
 Ouvrez [Investigation](doc:investigation) pour relier une fonctionnalité visible à des fichiers, fonctions, ressources, routes ou appels candidats. Une correspondance statique reste un candidat ; une observation d’exécution est une preuve distincte. Le dossier conserve empreintes de la cible et positions source/adresses pour permettre la vérification des conclusions.
@@ -24,7 +26,7 @@ Une source map peut être incomplète, périmée ou absente. Le nom d’un canal
 Choisissez un projet natif analysé et la fonction concernée. Les dossiers Ghidra compatibles exposent types, instructions et preuves high-pcode/utilisation des valeurs. Rattachez chaque instruction au bon module et conservez les bases d’adresse. Une même adresse numérique dans un autre module ne suffit pas à attribuer un appel. Consultez l’[analyse native](doc:native) pour exports, chaînes et conventions d’appel.
 
 ```diagram
-{"type": "flow", "title": "Du scénario à la conclusion", "nodes": [{"id": "step-0", "label": "1. Choisir les versions", "x": 20, "y": 20, "width": 320}, {"id": "step-1", "label": "2. Définir les actions", "x": 370, "y": 20, "width": 320}, {"id": "step-2", "label": "3. Exécuter séparément", "x": 720, "y": 20, "width": 320}, {"id": "step-3", "label": "4. Capturer les preuves", "x": 720, "y": 135, "width": 320}, {"id": "step-4", "label": "5. Comparer", "x": 370, "y": 135, "width": 320}, {"id": "step-5", "label": "6. Préciser la conclusion", "x": 20, "y": 135, "width": 320}], "edges": [{"from": "step-0", "to": "step-1"}, {"from": "step-1", "to": "step-2"}, {"from": "step-2", "to": "step-3"}, {"from": "step-3", "to": "step-4"}, {"from": "step-4", "to": "step-5"}]}
+{"type":"flow","title":"Du scénario à la conclusion","description":"Partez d’un indice visible pour remonter jusqu’au code, puis vérifiez votre conclusion avec une observation enregistrée.","nodes":[{"id":"step-0","label":"1. Choisir les versions","x":20,"y":20,"width":320},{"id":"step-1","label":"2. Définir les actions","x":370,"y":20,"width":320},{"id":"step-2","label":"3. Exécuter séparément","x":720,"y":20,"width":320},{"id":"step-3","label":"4. Capturer les preuves","x":720,"y":135,"width":320},{"id":"step-4","label":"5. Comparer","x":370,"y":135,"width":320},{"id":"step-5","label":"6. Préciser la conclusion","x":20,"y":135,"width":320}],"edges":[{"from":"step-0","to":"step-1"},{"from":"step-1","to":"step-2"},{"from":"step-2","to":"step-3"},{"from":"step-3","to":"step-4"},{"from":"step-4","to":"step-5"}]}
 ```
 
 1. **Choisir les versions** — Consigner identités et prérequis.

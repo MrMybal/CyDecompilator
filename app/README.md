@@ -2,7 +2,7 @@
 
 # CyDecompilator — developer guide
 
-AI-assisted multi-engine decompiler using native CyMCPSDK 0.7.2 with durable Python jobs (Python 3.11, Dear ImGui).
+AI-assisted multi-engine decompiler using native CyMCPSDK 0.7.5 with durable Python jobs (Python 3.11, Dear ImGui).
 Native SDK integration: [CyMCPSDK](Docs/CyMCPSDK.md).
 
 An external AI can operate the application through the SDK CLI, without an embedded
@@ -16,7 +16,7 @@ User guides: [English](../README.md) (default on GitHub) · [Français](../READM
 **[Website](https://mrmybal.github.io/CyDecompilator/?lang=en)** · [Downloads](https://github.com/MrMybal/CyDecompilator/releases)
 
 **[Documentation](https://mrmybal.github.io/CyDecompilator/manual/Documentation.html#/en/start)** — the complete
-CyDoc HTML reader, also shipped offline with the application.
+CyDoc 0.2.0 HTML reader, also shipped offline with the application.
 
 ## Native interface (CyUI)
 
@@ -32,8 +32,8 @@ French is retained, and old chapter/heading inputs use a compatibility map.
 See [authoring and packaging](.CyDocBuild/README.md) and `tests/test_documentation.py`.
 No engine/job/permission contract is added; the existing UI already opens system URLs.
 
-The window ships **CyUI 1.2's modular Python port for imgui_bundle**, pinned to
-`ff023e646c6a3038b3dfbfd53f6d2b4a2f5955e3`. `vendor/cyui.py` contains Core;
+The window ships **CyUI 1.3.0's modular Python port for imgui_bundle**, pinned to
+`1e9ed1f5fb6981fb54644184766c44a3cb93691e`. `vendor/cyui.py` contains Core;
 `cyui_modules/` contains only the selected optional families and their dependency
 closure, unchanged from upstream. MIT licensing and per-file SHA256 hashes are in
 `vendor/CYUI_LICENSE.txt` and `vendor/cyui-source.json`. No sibling checkout is needed.

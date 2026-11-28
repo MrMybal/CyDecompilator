@@ -84,6 +84,16 @@ try {
   assert.equal(await evaluate(`document.querySelector('#app').dataset.theme`),'nord');
   await wait(`document.querySelector('article img')?.complete && document.querySelector('article img')?.naturalWidth>0`);
   assert(await evaluate(`document.querySelector('article svg')!==null`),'Static SVG workflow is missing');
+  assert(await evaluate(`document.querySelector('.diagram-description')?.textContent.includes('preserved input')`));
+  await evaluate(`document.querySelector('.diagram-expand').click()`);
+  await wait(`document.querySelector('.diagram-dialog[open] svg')!==null`);
+  await key('Escape');
+  await wait(`!document.querySelector('.diagram-dialog').open && document.activeElement.classList.contains('diagram-expand')`);
+  await evaluate(`document.querySelector('[data-reading-mode]').click()`);
+  assert(await evaluate(`getComputedStyle(document.querySelector('.sidebar')).display==='none'`));
+  await evaluate(`document.querySelector('[data-reading-mode]').click()`);
+  assert(await evaluate(`document.querySelector('.page-pagination a[href="#/en/installation"]')!==null`));
+  checks.push('described diagram, keyboard dismissal and focus restoration, reading mode and guided next link');
   await screenshot('overview-en');checks.push('offline file URL, nord theme, screenshot and static SVG');
 
   await navigate('#/en/workspace/follow-the-code');
@@ -100,6 +110,8 @@ try {
   await evaluate(`const field=document.querySelector('[data-header-search]');field.focus();field.value='reconstruction_run';field.dispatchEvent(new Event('input',{bubbles:true}));`);
   await wait(`document.querySelectorAll('.search-result').length>0`);
   await key('Escape');
+  await wait(`!document.querySelector('.search-dialog').open`);
+  await sleep(100);
   await evaluate(`document.querySelector('.brand').focus()`);
   await wait(`document.querySelector('.reader-tooltip:not([hidden])')!==null`);
   assert(await evaluate(`document.querySelector('.reader-tooltip').textContent.includes('CyDecompilator')`));
@@ -107,15 +119,15 @@ try {
   checks.push('330px nested sidebar, top global search and keyboard-focus full-title tooltip');
 
   await key('k','KeyK',2);
-  await wait(`document.querySelector('dialog').open && document.activeElement.type==='search'`);
+  await wait(`document.querySelector('.search-dialog').open && document.activeElement.type==='search'`);
   await evaluate(`const search=document.querySelector('.search-form input');search.value='reconstruction_run';search.dispatchEvent(new Event('input',{bubbles:true}));`);
   await wait(`document.querySelectorAll('.search-result').length>0`);
   assert(await evaluate(`[...document.querySelectorAll('.search-result')].some(a=>a.textContent.includes('reconstruction'))`));
   // Chromium first clears a nonempty type=search input with Escape; the next
   // Escape closes its native dialog. Exercise that actual browser behavior.
   await key('Escape');
-  if(await evaluate(`document.querySelector('dialog').open`)) await key('Escape');
-  await wait(`!document.querySelector('dialog').open`);
+  if(await evaluate(`document.querySelector('.search-dialog').open`)) await key('Escape');
+  await wait(`!document.querySelector('.search-dialog').open`);
   checks.push('Ctrl+K keyboard search, results and native Escape dismissal');
 
   await navigate('#/fr/start?media=workspace-screenshot&note=function-list');
@@ -149,7 +161,7 @@ try {
   checks.push('browser history restores reading position');
 
   await navigate('#/en/operation-api');
-  assert(await evaluate(`document.querySelector('article').textContent.includes('95')`));
+  assert(await evaluate(`document.querySelector('article').textContent.includes('operations, organized by task')`));
   await navigate('#/en/op-reconstruction-run/contract');
   assert(await evaluate(`document.querySelector('article').textContent.includes('inputSchema')`));
   await navigate('#/fr/help-route-api/parameters');
@@ -168,6 +180,7 @@ try {
   await call('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
   await call('Emulation.setTouchEmulationEnabled',{enabled:true});
   await navigate('#/fr/start');
+  assert(await evaluate(`document.querySelector('.mobile-toc').getBoundingClientRect().width>0`));
   await evaluate(`document.querySelector('[data-menu]').click()`);
   assert.equal(await evaluate(`document.querySelector('[data-menu]').getAttribute('aria-expanded')`),'true');
   await evaluate(`document.querySelector('[data-menu]').click()`);

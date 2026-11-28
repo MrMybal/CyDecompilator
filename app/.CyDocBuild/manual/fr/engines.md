@@ -5,7 +5,9 @@ description: Choisir un moteur adapté au format et installer ses composants fac
 section: Bien démarrer
 parent: start
 order: 2
-sourceRevision: 2
+sourceRevision: 3
+previous: installation
+next: workspace#open-and-analyze
 ---
 
 Ouvrez [Moteurs](doc:engines) pour examiner les composants, installer un moteur optionnel ou configurer un exécutable compatible déjà présent. Les téléchargements utilisent les sources officielles et les métadonnées d’intégrité disponibles ; les moteurs restent séparés du Python privé de l’application. Leur installation peut nécessiter Internet, contrairement à ce manuel.

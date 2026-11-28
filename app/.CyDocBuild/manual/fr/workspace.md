@@ -4,7 +4,9 @@ title: Espace de travail : inspection et navigation
 description: Analyser un fichier, suivre les fonctions, renommer les symboles et examiner l’exécutable.
 section: Analyser le code
 order: 3
-sourceRevision: 2
+sourceRevision: 3
+previous: engines
+next: projects
 ---
 
 Ouvrez l’[espace de travail](doc:workspace) pour inspecter un binaire. Un projet d’analyse conserve l’identité de l’entrée, les résultats des moteurs, les annotations et les caches de sources séparément de l’application originale.

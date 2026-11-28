@@ -5,13 +5,15 @@ description: Enregistrer et comparer sorties, fichiers, activité réseau et sc�
 section: Examiner les comportements
 parent: investigation
 order: 12
-sourceRevision: 2
+sourceRevision: 3
+previous: investigation
+next:
 ---
 
 Dans **Investigation → Comportement des versions**, configurez deux versions et le même scénario reproductible. Définissez arguments, entrée standard, fichiers initiaux, délais et pilote d’observation. Lancez uniquement l’application à tester ; les observations concernent les processus lancés et leurs enfants pris en charge.
 
 ```diagram
-{"type": "flow", "title": "Du scénario à la conclusion", "nodes": [{"id": "step-0", "label": "1. Choisir les versions", "x": 20, "y": 20, "width": 320}, {"id": "step-1", "label": "2. Définir les actions", "x": 370, "y": 20, "width": 320}, {"id": "step-2", "label": "3. Exécuter séparément", "x": 720, "y": 20, "width": 320}, {"id": "step-3", "label": "4. Capturer les preuves", "x": 720, "y": 135, "width": 320}, {"id": "step-4", "label": "5. Comparer", "x": 370, "y": 135, "width": 320}, {"id": "step-5", "label": "6. Préciser la conclusion", "x": 20, "y": 135, "width": 320}], "edges": [{"from": "step-0", "to": "step-1"}, {"from": "step-1", "to": "step-2"}, {"from": "step-2", "to": "step-3"}, {"from": "step-3", "to": "step-4"}, {"from": "step-4", "to": "step-5"}]}
+{"type":"flow","title":"Du scénario à la conclusion","description":"Utilisez le même scénario pour comparer les observations des deux exécutions.","nodes":[{"id":"step-0","label":"1. Choisir les versions","x":20,"y":20,"width":320},{"id":"step-1","label":"2. Définir les actions","x":370,"y":20,"width":320},{"id":"step-2","label":"3. Exécuter séparément","x":720,"y":20,"width":320},{"id":"step-3","label":"4. Capturer les preuves","x":720,"y":135,"width":320},{"id":"step-4","label":"5. Comparer","x":370,"y":135,"width":320},{"id":"step-5","label":"6. Préciser la conclusion","x":20,"y":135,"width":320}],"edges":[{"from":"step-0","to":"step-1"},{"from":"step-1","to":"step-2"},{"from":"step-2","to":"step-3"},{"from":"step-3","to":"step-4"},{"from":"step-4","to":"step-5"}]}
 ```
 
 1. **Choisir les versions** — Consigner identités et prérequis.

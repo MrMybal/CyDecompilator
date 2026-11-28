@@ -6,11 +6,11 @@ Status values: **Tested** (exercised on this machine, with the proof named), **I
 
 ## Modular desktop interface
 
-The native **Documentation** page opens a bundled CyDoc `file://` reader: 22 complete
-EN/FR chapters, three screenshots, seven SVG workflows, full-text search, sections,
-reading history/positions and image zoom/enlargement inside the window. Public
-operation schemas and annotated help-link APIs complete 130 pages in each language.
-The reader has nested navigation, header search and full-title/description tooltips.
+The native **Documentation** page opens the bundled CyDoc 0.2.0 reader through
+`file://`. The 22 EN/FR chapters cover guided tasks, troubleshooting, annotated
+screenshots and SVG workflows with text descriptions and in-window enlargement.
+Public operation schemas and help-link APIs bring the total to 138 pages per language.
+The reader offers nested navigation, section-level search and a reading mode.
 The distributable entry point is `Documentation/Documentation.html`; authoring and
 build tools remain in `.CyDocBuild/`, outside release archives. AI guidance is a
 separate `DocAI.md` sidecar, outside the human reader's navigation and search.
@@ -21,7 +21,7 @@ listings, build notes and historical reports are not included in the human reade
 `tests/test_documentation.py` checks routing, public APIs, translations and distribution;
 `tests/documentation_browser.mjs` exercises the real offline browser export.
 
-CyUI 1.2 is pinned and shipped selectively: Core, Code/CodeEditor, Diff, Commands,
+CyUI 1.3.0 is pinned and shipped selectively: Core, Code/CodeEditor, Diff, Commands,
 Diagnostics, DocumentViews, Inspector and Images, with Canvas as a dependency.
 Actual ImGui frame tests cover all five themes, both densities, DPI 1/1.5,
 keyboard command selection/cancellation, JSON Undo, native source Undo/Redo,
@@ -199,7 +199,7 @@ See [Investigation.md](Investigation.md) for setup and limits.
 | Agentic Q&A with tools | `ai_ask` | Tested with Claude Code: 4 tool calls, answer produced |
 | Autonomous project work with verified completion | `ai_agent/status`, AI panel | Tested: `test_autonomous_agent.py`, actual Node compiler recovery/scenario comparisons, native DLL replacement/harness assertions, scoped authenticated child jobs, cancellation, checkpoints, source freshness and editor freezing; real configured Claude Code repaired and validated three Node scenarios. Model prose cannot mark an unverified task completed. Account administration and unrelated projects remain outside the selected task. |
 | Batch naming | `ai_batch_rename` | Implemented |
-| Providers | CyMCPSDK 0.7.2 provider registry; native CLI/API and local-service profiles | HTTP streaming/tool/cancellation fixtures passed with the updated SDK. Earlier Codex business-tool calls passed; Claude Code's native MCP route previously returned AuthenticationRequired on this machine. Live cloud-provider authentication was not repeated for this update. Other transport/model combinations require their own validation; see the SDK guide. |
+| Providers | CyMCPSDK 0.7.5 provider registry; native CLI/API and local-service profiles | HTTP streaming/tool/cancellation fixtures passed with the updated SDK. Earlier Codex business-tool calls passed; Claude Code's native MCP route previously returned AuthenticationRequired on this machine. Live cloud-provider authentication was not repeated for this update. Other transport/model combinations require their own validation; see the SDK guide. |
 | Compile checks | Python, Java (javac), HLSL (D3DCompile), C/C++ (MSVC via vswhere, clang, gcc), C# (dotnet SDK), Rust, Go | Python/HLSL/Java/C/C++ Tested; others Implemented |
 
 ## Interfaces
@@ -225,4 +225,4 @@ See [Investigation.md](Investigation.md) for setup and limits.
 
 ## Native SDK integration
 
-See [CyMCPSDK](CyMCPSDK.md) for the exact 0.7.2 source revision, selected modules, durable compatibility, independent optimizations, provider and transport limits, and local validation.
+See [CyMCPSDK](CyMCPSDK.md) for the exact 0.7.5 source revision, selected modules, durable compatibility, independent optimizations, provider and transport limits, and local validation.

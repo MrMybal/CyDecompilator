@@ -6,6 +6,7 @@ from pathlib import Path
 import threading
 import time
 from .errors import CyToolError
+from ..paths import DATA
 
 ROOT=Path(__file__).resolve().parents[3]
 CALLBACK=ctypes.CFUNCTYPE(ctypes.c_void_p,ctypes.c_char_p)
@@ -38,7 +39,7 @@ class Native:
         self.buffers={};self.buffer_lock=threading.Lock();self.callback=callback
         self._callback=CALLBACK(self._host)
         self.options={**DEFAULTS,**(options or {})}
-        directory=Path(directory or ROOT/'data/mcp').resolve();directory.mkdir(parents=True,exist_ok=True)
+        directory=Path(directory or DATA/'mcp').resolve();directory.mkdir(parents=True,exist_ok=True)
         spool=Path(self.options.get('spoolRoot') or directory/'spool').expanduser().resolve()
         self.options.update(spoolDirectory=str(spool),metricsFile=str(directory/'metrics.jsonl'))
         if not self.options['cache']: self.options['cacheTtlMs']=0

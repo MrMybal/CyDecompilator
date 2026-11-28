@@ -5,13 +5,15 @@ description: Record and compare output, file changes, network activity and graph
 section: Investigate behavior
 parent: investigation
 order: 12
-revision: 2
+revision: 3
+previous: investigation
+next:
 ---
 
 In **Investigation → Version behavior**, configure two versions and the same repeatable scenario. Set launch arguments, stdin, initial files, deadlines and the observation driver. Start only the application you intend to test; recorded behavior comes from launched processes and supported child processes.
 
 ```diagram
-{"type": "flow", "title": "From scenario to conclusion", "nodes": [{"id": "step-0", "label": "1. Choose versions", "x": 20, "y": 20, "width": 320}, {"id": "step-1", "label": "2. Define actions", "x": 370, "y": 20, "width": 320}, {"id": "step-2", "label": "3. Run separately", "x": 720, "y": 20, "width": 320}, {"id": "step-3", "label": "4. Capture evidence", "x": 720, "y": 135, "width": 320}, {"id": "step-4", "label": "5. Compare", "x": 370, "y": 135, "width": 320}, {"id": "step-5", "label": "6. Scope the claim", "x": 20, "y": 135, "width": 320}], "edges": [{"from": "step-0", "to": "step-1"}, {"from": "step-1", "to": "step-2"}, {"from": "step-2", "to": "step-3"}, {"from": "step-3", "to": "step-4"}, {"from": "step-4", "to": "step-5"}]}
+{"type":"flow","title":"From scenario to conclusion","description":"Use the same scenario to compare the observations from both runs.","nodes":[{"id":"step-0","label":"1. Choose versions","x":20,"y":20,"width":320},{"id":"step-1","label":"2. Define actions","x":370,"y":20,"width":320},{"id":"step-2","label":"3. Run separately","x":720,"y":20,"width":320},{"id":"step-3","label":"4. Capture evidence","x":720,"y":135,"width":320},{"id":"step-4","label":"5. Compare","x":370,"y":135,"width":320},{"id":"step-5","label":"6. Scope the claim","x":20,"y":135,"width":320}],"edges":[{"from":"step-0","to":"step-1"},{"from":"step-1","to":"step-2"},{"from":"step-2","to":"step-3"},{"from":"step-3","to":"step-4"},{"from":"step-4","to":"step-5"}]}
 ```
 
 1. **Choose versions** — Record identities and prerequisites.

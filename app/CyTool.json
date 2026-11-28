@@ -4,7 +4,7 @@
   "id": "cy.tool.decompilator",
   "name": "CyDecompilator",
   "displayName": "CyDecompilator",
-  "version": "1.5.4",
+  "version": "1.5.5",
   "description": "AI assisted multi-engine decompiler: native code (Ghidra, own x86/x64 C decompiler, built-in disassembler), .NET (ILSpy), Java (Vineflower), Android (JADX), Python bytecode and shaders (own DXBC/SPIR-V/DXIL engine), with an assistant that explains, renames and converts pseudo-code into real code.",
   "vendor": "Cyberalien",
   "author": "Cyberalien",
@@ -5983,7 +5983,7 @@
     {
       "id": "update_state",
       "name": "Update state",
-      "description": "Installed version, configured repository, staged update and kept versions.",
+      "description": "Show the installed version and whether CyInstaller manages this copy.",
       "inputSchema": {
         "type": "object",
         "properties": {},
@@ -6013,13 +6013,13 @@
     {
       "id": "update_configure",
       "name": "Configure updates",
-      "description": "Set the GitHub repository (owner/name) that publishes CyDecompilator releases, and automatic checks.",
+      "description": "Configure automatic CyInstaller checks. The release repository is fixed by the installation.",
       "inputSchema": {
         "type": "object",
         "properties": {
           "repository": {
             "type": "string",
-            "description": "owner/name, or empty to clear."
+            "description": "Repository declared by the installer."
           },
           "automaticCheck": {
             "type": "boolean",
@@ -6043,7 +6043,9 @@
         "ramBytes": 67108864
       },
       "supportedBackends": [],
-      "permissions": [],
+      "permissions": [
+        "processSpawn"
+      ],
       "exclusiveGroups": [
         "install"
       ],
@@ -6054,7 +6056,7 @@
     {
       "id": "update_check",
       "name": "Check for updates",
-      "description": "Ask GitHub for the latest application release.",
+      "description": "Ask CyInstaller to check the configured GitHub release repository.",
       "inputSchema": {
         "type": "object",
         "properties": {},
@@ -6088,7 +6090,7 @@
     {
       "id": "update_download",
       "name": "Download update",
-      "description": "Download a release into runtime/updates and verify it (identity, runtime ABI, digest, compilation).",
+      "description": "Download and verify the next package with the local CyInstaller engine.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -6130,7 +6132,7 @@
     {
       "id": "update_apply",
       "name": "Apply update",
-      "description": "Activate the staged update (keeps the current app/ in runtime/backups; data/ is untouched). Restart afterwards.",
+      "description": "Open the local CyInstaller window to review and apply an update.",
       "inputSchema": {
         "type": "object",
         "properties": {},
@@ -6140,18 +6142,20 @@
       "outputSchema": {
         "type": "object",
         "properties": {
-          "applied": {
+          "updateWindowOpened": {
             "type": "boolean",
-            "description": "Applied."
+            "description": "The update window was opened."
           }
         },
         "additionalProperties": true
       },
       "resourceRequirements": {
-        "ramBytes": 67108864
+        "ramBytes": 67108864,
+        "networkRequired": true
       },
       "supportedBackends": [],
       "permissions": [
+        "network",
         "processSpawn"
       ],
       "exclusiveGroups": [
@@ -6164,7 +6168,7 @@
     {
       "id": "update_rollback",
       "name": "Restore previous version",
-      "description": "Restore the app/ kept by the last update.",
+      "description": "Start CyInstaller to restore the previous version.",
       "inputSchema": {
         "type": "object",
         "properties": {},
@@ -6174,18 +6178,22 @@
       "outputSchema": {
         "type": "object",
         "properties": {
-          "restored": {
+          "rollbackStarted": {
             "type": "boolean",
-            "description": "Restored."
+            "description": "The rollback process was started."
           }
         },
         "additionalProperties": true
       },
       "resourceRequirements": {
-        "ramBytes": 67108864
+        "ramBytes": 67108864,
+        "networkRequired": true
       },
       "supportedBackends": [],
-      "permissions": [],
+      "permissions": [
+        "network",
+        "processSpawn"
+      ],
       "exclusiveGroups": [
         "install"
       ],

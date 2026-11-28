@@ -5,7 +5,7 @@ description: Préparer les entrées Xbox et créer, compiler, rattacher ou lance
 section: Consoles et Unreal
 parent: consoles
 order: 16
-sourceRevision: 2
+sourceRevision: 3
 ---
 
 Ouvrez **Portage Xbox** dans la barre latérale pour préparer une entrée ou réutiliser un projet natif. Il traite XBE/XEX, dossiers extraits et images XDVDFS ISO/ZIP compatibles. La Xbox originale dispose actuellement de l’inspection/préparation, pas d’un recompileur natif général. La Xbox 360 utilise le SDK **ReXGlue** installé séparément pour les reconstructions PowerPC vers C++ compatibles.
@@ -19,7 +19,7 @@ Ouvrez **Portage Xbox** dans la barre latérale pour préparer une entrée ou r�
 5. Lancez explicitement la sortie et consultez le journal de tâche. Le lanceur vérifie les identités d’exécutables pertinentes ; compiler ne valide pas la compatibilité du jeu.
 
 ```diagram
-{"type": "flow", "title": "De l’entrée console à une sortie testée", "nodes": [{"id": "step-0", "label": "1. Préserver les ressources", "x": 20, "y": 20, "width": 320}, {"id": "step-1", "label": "2. Choisir le backend", "x": 370, "y": 20, "width": 320}, {"id": "step-2", "label": "3. Convertir ou générer", "x": 720, "y": 20, "width": 320}, {"id": "step-3", "label": "4. Consigner les identités", "x": 720, "y": 135, "width": 320}, {"id": "step-4", "label": "5. Exécuter avec assertions", "x": 370, "y": 135, "width": 320}, {"id": "step-5", "label": "6. Évaluer la compatibilité", "x": 20, "y": 135, "width": 320}], "edges": [{"from": "step-0", "to": "step-1"}, {"from": "step-1", "to": "step-2"}, {"from": "step-2", "to": "step-3"}, {"from": "step-3", "to": "step-4"}, {"from": "step-4", "to": "step-5"}]}
+{"type":"flow","title":"De l’entrée console à une sortie testée","description":"Chaque étape produit ses propres résultats et preuves, de la préparation de l’entrée à l’exécution observée.","nodes":[{"id":"step-0","label":"1. Préserver les ressources","x":20,"y":20,"width":320},{"id":"step-1","label":"2. Choisir le backend","x":370,"y":20,"width":320},{"id":"step-2","label":"3. Convertir ou générer","x":720,"y":20,"width":320},{"id":"step-3","label":"4. Consigner les identités","x":720,"y":135,"width":320},{"id":"step-4","label":"5. Exécuter avec assertions","x":370,"y":135,"width":320},{"id":"step-5","label":"6. Évaluer la compatibilité","x":20,"y":135,"width":320}],"edges":[{"from":"step-0","to":"step-1"},{"from":"step-1","to":"step-2"},{"from":"step-2","to":"step-3"},{"from":"step-3","to":"step-4"},{"from":"step-4","to":"step-5"}]}
 ```
 
 1. **Préserver les ressources** — Examiner une entrée complète lisible.

@@ -5,7 +5,7 @@ description: Distinguish originals, generated projects, caches and recoverable b
 section: Settings and reference
 parent: settings
 order: 19
-revision: 2
+revision: 3
 ---
 
 Large applications and console inputs can consume far more disk space than the CyDecompilator code. Inspect free space before extraction, conversion or repeated test copies. Cancelling a job does not imply that every persistent output or partial download has been removed.
@@ -24,7 +24,7 @@ Large applications and console inputs can consume far more disk space than the C
 | dist/ | Prepared distribution archives | Separate from running projects |
 
 ```diagram
-{"type": "flow", "title": "Preserve each useful stage", "nodes": [{"id": "step-0", "label": "1. Original input", "x": 20, "y": 20, "width": 320}, {"id": "step-1", "label": "2. Analysis project", "x": 370, "y": 20, "width": 320}, {"id": "step-2", "label": "3. Editable sources", "x": 720, "y": 20, "width": 320}, {"id": "step-3", "label": "4. Git snapshot", "x": 720, "y": 135, "width": 320}, {"id": "step-4", "label": "5. Tested output", "x": 370, "y": 135, "width": 320}, {"id": "step-5", "label": "6. Review cleanup", "x": 20, "y": 135, "width": 320}], "edges": [{"from": "step-0", "to": "step-1"}, {"from": "step-1", "to": "step-2"}, {"from": "step-2", "to": "step-3"}, {"from": "step-3", "to": "step-4"}, {"from": "step-4", "to": "step-5"}]}
+{"type":"flow","title":"Preserve each useful stage","description":"The installation and the workspace data have separate roles when updating or backing up the application.","nodes":[{"id":"step-0","label":"1. Original input","x":20,"y":20,"width":320},{"id":"step-1","label":"2. Analysis project","x":370,"y":20,"width":320},{"id":"step-2","label":"3. Editable sources","x":720,"y":20,"width":320},{"id":"step-3","label":"4. Git snapshot","x":720,"y":135,"width":320},{"id":"step-4","label":"5. Tested output","x":370,"y":135,"width":320},{"id":"step-5","label":"6. Review cleanup","x":20,"y":135,"width":320}],"edges":[{"from":"step-0","to":"step-1"},{"from":"step-1","to":"step-2"},{"from":"step-2","to":"step-3"},{"from":"step-3","to":"step-4"},{"from":"step-4","to":"step-5"}]}
 ```
 
 1. **Original input** — Keep the independent original.

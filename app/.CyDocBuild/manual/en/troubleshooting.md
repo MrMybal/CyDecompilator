@@ -5,12 +5,18 @@ description: Locate failures, interpret result states and recover without losing
 section: Settings and reference
 parent: settings
 order: 20
-revision: 2
+revision: 3
+previous:
+next:
 ---
 
-Open [Application log](doc:troubleshooting) and the relevant task output. Record the operation, selected input/project, engine, source revision, final state and error. Read the first actionable error as well as the final summary; later compiler messages can be consequences of an earlier missing dependency.
+In the application, open **Application log** and the relevant task output. Note the input, engine, final state and first specific error. If the application cannot start, begin with the [launcher log](doc:installation#when-launch-fails).
 
 ## Locate the failure {#locate-the-failure}
+
+```steps
+{"items":[{"title":"Engine is missing","body":"In [Engines](doc:engines), check the executable and runtime requirements, then install or select a compatible version.","result":"The engine is available in the [Workspace](doc:workspace#open-and-analyze)."},{"title":"The function list is empty","body":"Check the detected format and task diagnostics. Try a small, known-supported input of the same format.","result":"If the small input works, focus your diagnosis on the original file."}]}
+```
 
 | Symptom | Next check |
 |---|---|

@@ -1,6 +1,7 @@
 """Complete operation access for standalone users; no UI imports in the runtime."""
 import json
 from pathlib import Path
+from cydec.paths import DATA
 import sys
 from concurrent.futures import ThreadPoolExecutor
 
@@ -88,7 +89,7 @@ class Panel:
             _,state['path']=ui.input_text(label('Configuration path'),state['path'])
             if ui.button(label('Save exact configuration')):
                 from generation_config import recipe,save
-                path=Path(state['path']) if state['path'] else ROOT/'data/configurations'/(operation['id']+'-advanced.json')
+                path=Path(state['path']) if state['path'] else DATA/'configurations'/(operation['id']+'-advanced.json')
                 save(path,recipe(self.runtime.descriptor,operation['id'],self.payload(),backend=state['backend'],model=state['model'],ui_state={'invocation':{k:state[k] for k in ('priority','queue','execution')}}))
                 state['path']=str(path);self.message=str(path)
             ui.same_line()

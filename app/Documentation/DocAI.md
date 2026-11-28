@@ -5,7 +5,7 @@ This file is for assistants working on the application's documentation. The huma
 ```json
 {
   "application": "CyDecompilator",
-  "version": "1.5.4",
+  "version": "1.5.5",
   "entry": "Documentation.html",
   "manifest": "DocData/manifest.json",
   "defaultLocale": "en",
@@ -64,7 +64,7 @@ to execute an operation or install a component.
 
 ## Native SDK discovery
 
-The runtime uses CyMCPSDK 0.7.2. Full discovery retains op_<operation> asynchronous jobs and adds direct business tools. Compact discovery exposes cy_tools_search, cy_tools_describe and cy_tools_call; complete schemas remain accessible. Native resources and chunk reads preserve private large results. Expiration must never cause an action to be repeated; use durable job results through cy_read_result. For an open GUI use its loopback /mcp endpoint (Free by default, address only; explicit controlled/token profiles are preserved) rather than starting another scheduler on the same database. The CLI preserves its commands and supports --connect for /v1. SDK business chat, external allowlists and independent options are documented in the human automation/AI chapters.
+The runtime uses CyMCPSDK 0.7.5, source revision 35d2d4fd85982d3d0ba278594e85fa37f325b4f2. Full discovery retains op_<operation> asynchronous jobs and adds direct business tools. Compact discovery exposes cy_tools_search, cy_tools_describe and cy_tools_call; complete schemas remain accessible. Native resources and chunk reads preserve private large results. Expiration must never cause an action to be repeated; use durable job results through cy_read_result. For an open GUI use its loopback /mcp endpoint (Free by default, address only; explicit controlled/token profiles are preserved) rather than starting another scheduler on the same database. The existing listener publishes public identity only at /.well-known/cymcp, without authentication even in protected profiles. CyMCPHub owns port scanning and verifies this identity with probe_local_mcp; authentication still protects the MCP operations of token profiles. The CLI preserves its commands and supports --connect for /v1. SDK business chat, external allowlists and independent options are documented in the human automation/AI chapters.
 
 
 ## External CLI agents
@@ -5992,7 +5992,7 @@ An external AI can use CyDecompilatorCLI.exe --auto directly, without MCP or a m
   {
     "id": "update_state",
     "name": "Update state",
-    "description": "Installed version, configured repository, staged update and kept versions.",
+    "description": "Show the installed version and whether CyInstaller manages this copy.",
     "inputSchema": {
       "type": "object",
       "properties": {},
@@ -6022,13 +6022,13 @@ An external AI can use CyDecompilatorCLI.exe --auto directly, without MCP or a m
   {
     "id": "update_configure",
     "name": "Configure updates",
-    "description": "Set the GitHub repository (owner/name) that publishes CyDecompilator releases, and automatic checks.",
+    "description": "Configure automatic CyInstaller checks. The release repository is fixed by the installation.",
     "inputSchema": {
       "type": "object",
       "properties": {
         "repository": {
           "type": "string",
-          "description": "owner/name, or empty to clear."
+          "description": "Repository declared by the installer."
         },
         "automaticCheck": {
           "type": "boolean",
@@ -6052,7 +6052,9 @@ An external AI can use CyDecompilatorCLI.exe --auto directly, without MCP or a m
       "ramBytes": 67108864
     },
     "supportedBackends": [],
-    "permissions": [],
+    "permissions": [
+      "processSpawn"
+    ],
     "exclusiveGroups": [
       "install"
     ],
@@ -6063,7 +6065,7 @@ An external AI can use CyDecompilatorCLI.exe --auto directly, without MCP or a m
   {
     "id": "update_check",
     "name": "Check for updates",
-    "description": "Ask GitHub for the latest application release.",
+    "description": "Ask CyInstaller to check the configured GitHub release repository.",
     "inputSchema": {
       "type": "object",
       "properties": {},
@@ -6097,7 +6099,7 @@ An external AI can use CyDecompilatorCLI.exe --auto directly, without MCP or a m
   {
     "id": "update_download",
     "name": "Download update",
-    "description": "Download a release into runtime/updates and verify it (identity, runtime ABI, digest, compilation).",
+    "description": "Download and verify the next package with the local CyInstaller engine.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -6139,7 +6141,7 @@ An external AI can use CyDecompilatorCLI.exe --auto directly, without MCP or a m
   {
     "id": "update_apply",
     "name": "Apply update",
-    "description": "Activate the staged update (keeps the current app/ in runtime/backups; data/ is untouched). Restart afterwards.",
+    "description": "Open the local CyInstaller window to review and apply an update.",
     "inputSchema": {
       "type": "object",
       "properties": {},
@@ -6149,18 +6151,20 @@ An external AI can use CyDecompilatorCLI.exe --auto directly, without MCP or a m
     "outputSchema": {
       "type": "object",
       "properties": {
-        "applied": {
+        "updateWindowOpened": {
           "type": "boolean",
-          "description": "Applied."
+          "description": "The update window was opened."
         }
       },
       "additionalProperties": true
     },
     "resourceRequirements": {
-      "ramBytes": 67108864
+      "ramBytes": 67108864,
+      "networkRequired": true
     },
     "supportedBackends": [],
     "permissions": [
+      "network",
       "processSpawn"
     ],
     "exclusiveGroups": [
@@ -6173,7 +6177,7 @@ An external AI can use CyDecompilatorCLI.exe --auto directly, without MCP or a m
   {
     "id": "update_rollback",
     "name": "Restore previous version",
-    "description": "Restore the app/ kept by the last update.",
+    "description": "Start CyInstaller to restore the previous version.",
     "inputSchema": {
       "type": "object",
       "properties": {},
@@ -6183,18 +6187,22 @@ An external AI can use CyDecompilatorCLI.exe --auto directly, without MCP or a m
     "outputSchema": {
       "type": "object",
       "properties": {
-        "restored": {
+        "rollbackStarted": {
           "type": "boolean",
-          "description": "Restored."
+          "description": "The rollback process was started."
         }
       },
       "additionalProperties": true
     },
     "resourceRequirements": {
-      "ramBytes": 67108864
+      "ramBytes": 67108864,
+      "networkRequired": true
     },
     "supportedBackends": [],
-    "permissions": [],
+    "permissions": [
+      "network",
+      "processSpawn"
+    ],
     "exclusiveGroups": [
       "install"
     ],

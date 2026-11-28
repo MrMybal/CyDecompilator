@@ -35,11 +35,11 @@ extracts only the annotated public help methods. No implementation bodies or sou
 trees enter the export. Agent contracts go into the separate `DocAI.md` sidecar.
 
 Use only local media under `assets/`. The selected **image** module supports the
-existing screenshots and annotations. Seven static SVG flows do not need graph.
-No gallery, video, GIF, mesh or graph is needed, and Three.js is not installed.
+existing screenshots and annotations. The authored workflows use static SVG diagrams
+with descriptions and in-window enlargement provided by the core reader.
 
 CyDoc's current stock reader, styles and image module are exported unchanged. The
-small application host template adds the existing logo and a compatibility adapter
+small application host template sets the application favicon and loads a compatibility adapter
 for former chapter paths and translated heading slugs. Native routes use the same
 catalogue. `Documentation.html` directly contains the reader, without a server or
 iframe. `index.html` and the former `app/help/index.html` preserve old bookmarks.
@@ -63,9 +63,9 @@ copied into the human manual. Previous reference routes point to current task pa
 ## Refresh CyDoc
 
 The vendored local npm archive uses CyDoc revision
-`6ddf9a582defb2f11fbb3f992afef6f98dcadc93` (package version 0.1.0).
+`9837f815cdaa67e3206f68e15d04f4700f040dbf` (package version 0.2.0).
 `vendor/cydoc-source.json` records provenance and the required archive digest.
 Read upstream `ai/README.md`, `UPDATE.md`, `INTEGRATION.md`, `AUTHORING.md`, `API.md`
-before changing the pin. `package_cydoc.py <clean-checkout>` uses the documented
+before changing the pin. `package_cydoc.py <checkout-at-pinned-commit>` uses the documented
 `npm pack` distribution workflow in a private Git archive, without editing upstream.
 Refresh the npm lock, rebuild and exercise the offline reader afterwards.

@@ -5,6 +5,11 @@
 CyDecompilator est **en développement**. Windows x64 est pris en charge ; Linux x64 est expérimental.
 Les paquets Windows complets incluent leur runtime ; la petite mise à jour applicative demande un runtime compatible existant. Le numéro de version ne garantit ni reconstruction complète ni compatibilité console.
 
+## 1.5.5 — 29 novembre 2026
+
+- Adoption de CyInstaller 0.1.0 pour les mises à jour en mode GitHub avec vérification SHA-256.
+- Manuel bilingue CyDoc 0.2.0 avec parcours guidés, recherche par section et schémas agrandissables.
+
 ## 1.5.4 — 20 novembre 2026
 
 - Mise à jour de CyMCPSDK compilé localement vers la version 0.7.2, révision `e562c73`, compatible avec `34d4bca`.

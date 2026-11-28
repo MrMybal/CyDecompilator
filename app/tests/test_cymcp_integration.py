@@ -119,7 +119,7 @@ def test_live_instance_cli_and_mcp_share_rights(instance,tmp_path):
     server=make_server(runtime,0);thread=threading.Thread(target=server.serve_forever,daemon=True);thread.start()
     try:
         url='http://127.0.0.1:'+str(server.server_port)+'/v1';client=HTTPClient(url,token)
-        assert client.call('SDKInfo')['version']=='0.7.2'
+        assert client.call('SDKInfo')['version']=='0.7.5'
         params=tmp_path/'read.json';params.write_text('{}','utf-8')
         env={**os.environ,'CYMCP_TOKEN':token}
         proc=subprocess.run([sys.executable,str(APP/'tool.py'),'--connect',url,'invoke','list_projects','--params-file',str(params)],env=env,capture_output=True,text=True,encoding='utf-8',timeout=15)

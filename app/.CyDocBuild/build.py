@@ -8,6 +8,7 @@ from pathlib import Path
 import re
 import shutil
 import subprocess
+import tempfile
 from urllib.parse import unquote
 
 DOCS = Path(__file__).resolve().parent
@@ -292,10 +293,18 @@ def build(setup=False):
     staging = GENERATED / 'install'
     reset_child(staging, GENERATED)
     shutil.copytree(site, staging, dirs_exist_ok=True)
-    if DESTINATION.exists():
-        reset_child(DESTINATION, APP)
-        DESTINATION.rmdir()
-    staging.rename(DESTINATION)
+    with tempfile.TemporaryDirectory(prefix='previous-export-', dir=GENERATED) as temp:
+        previous = Path(temp) / 'Documentation'
+        if DESTINATION.exists():
+            if DESTINATION.is_symlink() or DESTINATION.resolve().parent != APP.resolve():
+                raise ValueError('Refusing a linked documentation destination')
+            DESTINATION.rename(previous)
+        try:
+            staging.rename(DESTINATION)
+        except OSError:
+            if previous.is_dir():
+                previous.rename(DESTINATION)
+            raise
     write_json(DOCS / 'build-info.json', {'schemaVersion': 2, 'cydoc': dependency, 'inputs': input_hashes(),
         'outputs': {p.relative_to(DESTINATION).as_posix(): digest(p) for p in sorted(DESTINATION.rglob('*')) if p.is_file()}})
     # Compatibility for previous native file bookmarks; no old reader/data is shipped.

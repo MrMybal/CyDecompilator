@@ -4,7 +4,7 @@ title: AI assistance and autonomous workflows
 description: Configure an assistant and give an autonomous workflow a precise, testable objective.
 section: AI and automation
 order: 13
-revision: 3
+revision: 4
 ---
 
 Open [AI assistant settings](doc:ai) to configure a supported signed-in CLI or HTTP provider, model and limits. A CLI connection uses its existing account; an HTTP provider may require its own key and billing. Keys belong in the application's credential mechanism, never source files, scenario JSON, screenshots or job parameters. Local providers still need their own running service/model.
@@ -21,7 +21,7 @@ Open [AI assistant settings](doc:ai) to configure a supported signed-in CLI or H
 The Workspace side panel and dedicated [AI page](doc:ai) expose these modes. Select a project/function before a focused action. Conversion produces editable source with a separate compiler-check state; it does not by itself patch the executable.
 
 ```diagram
-{"type": "flow", "title": "An autonomous task still needs proof", "nodes": [{"id": "step-0", "label": "1. Define the task", "x": 20, "y": 20, "width": 320}, {"id": "step-1", "label": "2. Inspect evidence", "x": 370, "y": 20, "width": 320}, {"id": "step-2", "label": "3. Plan bounded work", "x": 720, "y": 20, "width": 320}, {"id": "step-3", "label": "4. Back up and edit", "x": 720, "y": 135, "width": 320}, {"id": "step-4", "label": "5. Build and verify", "x": 370, "y": 135, "width": 320}, {"id": "step-5", "label": "6. Report or resume", "x": 20, "y": 135, "width": 320}], "edges": [{"from": "step-0", "to": "step-1"}, {"from": "step-1", "to": "step-2"}, {"from": "step-2", "to": "step-3"}, {"from": "step-3", "to": "step-4"}, {"from": "step-4", "to": "step-5"}]}
+{"type":"flow","title":"An autonomous task still needs proof","description":"Follow the agent’s checkpoints to see what it has inspected, changed and verified.","nodes":[{"id":"step-0","label":"1. Define the task","x":20,"y":20,"width":320},{"id":"step-1","label":"2. Inspect evidence","x":370,"y":20,"width":320},{"id":"step-2","label":"3. Plan bounded work","x":720,"y":20,"width":320},{"id":"step-3","label":"4. Back up and edit","x":720,"y":135,"width":320},{"id":"step-4","label":"5. Build and verify","x":370,"y":135,"width":320},{"id":"step-5","label":"6. Report or resume","x":20,"y":135,"width":320}],"edges":[{"from":"step-0","to":"step-1"},{"from":"step-1","to":"step-2"},{"from":"step-2","to":"step-3"},{"from":"step-3","to":"step-4"},{"from":"step-4","to":"step-5"}]}
 ```
 
 1. **Define the task** — Specify scope and expected behavior.

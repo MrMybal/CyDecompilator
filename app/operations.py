@@ -1,10 +1,8 @@
 """Single source of the operation contracts. build_manifest.py writes CyTool.json from it.
-
 Each entry: id, name, description, input properties, required inputs, output properties,
 permissions, exclusive groups, RAM estimate. Every option an engine or task accepts is
 declared here, so MCP, CLI, HTTP and the window see the same contract.
 """
-
 S = lambda description, **extra: dict({'type': 'string', 'description': description}, **extra)  # noqa: E731
 B = lambda description, default=None: dict({'type': 'boolean', 'description': description},  # noqa: E731
                                            **({'default': default} if default is not None else {}))
@@ -646,23 +644,25 @@ OPERATIONS = [
          inputs={'projectId': PROJECT, 'conversationId': S('Conversation id.')},
          required=['projectId', 'conversationId'], outputs={'turns': ARR('Turns.')}),
     # ------------------------------------------------------------------ application updates
-    dict(id='update_state', name='Update state', description='Installed version, configured repository, staged update and kept versions.',
+    dict(id='update_state', name='Update state', description='Show the installed version and whether CyInstaller manages this copy.',
          inputs={}, outputs={'current': S('Installed version.')}),
     dict(id='update_configure', name='Configure updates',
-         description='Set the GitHub repository (owner/name) that publishes CyDecompilator releases, and automatic checks.',
-         inputs={'repository': S('owner/name, or empty to clear.'), 'automaticCheck': B('Check at start-up.')},
-         groups=['install'], outputs={'applicationRepository': S('Configured repository.')}),
-    dict(id='update_check', name='Check for updates', description='Ask GitHub for the latest application release.',
+         description='Configure automatic CyInstaller checks. The release repository is fixed by the installation.',
+         inputs={'repository': S('Repository declared by the installer.'), 'automaticCheck': B('Check at start-up.')},
+         groups=['install'], permissions=['processSpawn'], outputs={'applicationRepository': S('Configured repository.')}),
+    dict(id='update_check', name='Check for updates', description='Ask CyInstaller to check the configured GitHub release repository.',
          inputs={}, network=True, permissions=['network', 'processSpawn'], outputs={'updateAvailable': B('A newer release exists.')}),
     dict(id='update_download', name='Download update',
-         description='Download a release into runtime/updates and verify it (identity, runtime ABI, digest, compilation).',
+         description='Download and verify the next package with the local CyInstaller engine.',
          inputs={'version': S('Release tag; empty = latest.', default='')}, groups=['install'], network=True,
          permissions=['network', 'processSpawn'], ram=512 * 1024 ** 2, outputs={'staged': B('Staged and verified.')}),
     dict(id='update_apply', name='Apply update',
-         description='Activate the staged update (keeps the current app/ in runtime/backups; data/ is untouched). Restart afterwards.',
-         inputs={}, groups=['install'], permissions=['processSpawn'], outputs={'applied': B('Applied.')}),
-    dict(id='update_rollback', name='Restore previous version', description='Restore the app/ kept by the last update.',
-         inputs={}, groups=['install'], outputs={'restored': B('Restored.')}),
+         description='Open the local CyInstaller window to review and apply an update.',
+         inputs={}, groups=['install'], network=True, permissions=['network', 'processSpawn'],
+         outputs={'updateWindowOpened': B('The update window was opened.')}),
+    dict(id='update_rollback', name='Restore previous version', description='Start CyInstaller to restore the previous version.',
+         inputs={}, groups=['install'], network=True, permissions=['network', 'processSpawn'],
+         outputs={'rollbackStarted': B('The rollback process was started.')}),
 ]
 
 # The same contracts are registered in the native SDK for UI jobs, CLI and MCP.

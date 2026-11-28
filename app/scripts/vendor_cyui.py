@@ -6,9 +6,11 @@ from pathlib import Path
 import subprocess
 
 
-REVISION = 'ff023e646c6a3038b3dfbfd53f6d2b4a2f5955e3'
+REVISION = '1e9ed1f5fb6981fb54644184766c44a3cb93691e'
 MODULES = ('__init__', 'common', 'locale', '_locale_catalog', 'filters', 'code',
-           'diff', 'commands', 'diagnostics', 'documents', 'inspector', 'canvas', 'images')
+           'diff', 'commands', 'diagnostics', 'documents', 'inspector', 'canvas', 'images',
+           '_markdown', '_document_ui', 'inspector_data', 'property_editor',
+           'collection_editor', 'numeric', 'command_registry')
 APP = Path(__file__).resolve().parents[1]
 
 
@@ -18,6 +20,9 @@ def vendor(checkout):
     files = {'python/cyui.py': 'vendor/cyui.py', 'LICENSE': 'vendor/CYUI_LICENSE.txt'}
     files.update({'python/cyui_modules/' + name + '.py': 'cyui_modules/' + name + '.py'
                   for name in MODULES})
+    # Core lives under vendor/, so retain its upstream relative font lookup there.
+    files.update({'python/cyui_modules/fonts/' + name: 'vendor/cyui_modules/fonts/' + name
+                  for name in ('JetBrainsMono-Regular.ttf', 'OFL.txt')})
     hashes = {}
     for source, destination in files.items():
         data = subprocess.check_output(git + ['show', REVISION + ':' + source])
@@ -25,7 +30,7 @@ def vendor(checkout):
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(data)
         hashes[destination] = hashlib.sha256(data).hexdigest()
-    metadata = {'library': 'CyUI', 'version': '1.2.0',
+    metadata = {'library': 'CyUI', 'version': '1.3.0',
                 'repository': 'https://github.com/MrMybal/CyUI', 'revision': REVISION,
                 'source': 'python/cyui.py', 'sha256': hashes['vendor/cyui.py'],
                 'license': 'MIT', 'licenseUrl': 'https://github.com/MrMybal/CyUI/blob/' + REVISION + '/LICENSE',

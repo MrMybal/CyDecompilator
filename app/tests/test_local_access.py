@@ -43,6 +43,9 @@ def test_native_http_access_matrix_and_argument_validation(profile,tmp_path,monk
         required,controlled=ACCESS_PROFILES[profile]
         with LiveServer(runtime,0,advertise=True,require_token=False) as live:
             url='http://127.0.0.1:'+str(live.server.server_port)
+            before=set(runtime._jobs)
+            _discovery(runtime.native,url,required)
+            assert set(runtime._jobs)==before # Discovery never invokes a business tool.
             client=HTTPClient(url+'/v1')
             if required:
                 with pytest.raises(CyToolError,match='401'):client.call('ListOperations')
@@ -79,9 +82,68 @@ def test_native_http_access_matrix_and_argument_validation(profile,tmp_path,monk
                         assert not removed.get('isError'),removed
             # SDK loopback Host/Origin protections apply in Free as well.
             for headers in ({'Host':'evil.example'},{'Origin':'https://evil.example'}):
-                request=urllib.request.Request(url+'/v1',data=b'{}',headers={'Content-Type':'application/json',**headers})
-                with pytest.raises(urllib.error.HTTPError) as error:urllib.request.urlopen(request,timeout=2)
-                assert error.value.code==403
+                for path in ('/v1','/.well-known/cymcp'):
+                    request=urllib.request.Request(url+path,data=b'{}' if path=='/v1' else None,headers={'Content-Type':'application/json',**headers})
+                    with pytest.raises(urllib.error.HTTPError) as error:urllib.request.urlopen(request,timeout=2)
+                    assert error.value.code==403
+
+
+def _discovery(native,url,required):
+    expected={'protocol':'mcp','name':'CyDecompilator','version':'0.7.5','path':'/mcp','requiresToken':required}
+    # Public identity is equally available with no credential and with an invalid one.
+    for headers in ({},{'Authorization':'Bearer invalid-token'}):
+        request=urllib.request.Request(url+'/.well-known/cymcp',headers=headers)
+        with urllib.request.urlopen(request,timeout=2) as response:
+            assert response.headers['Cache-Control']=='no-store'
+            assert json.load(response)==expected
+    found=native.call('probeLocalMcp',url=url+'/mcp',timeoutMs=3000)
+    assert found['status']==('authentication_required' if required else 'active'),found
+    assert found['name']=='CyDecompilator' and found['version']=='0.7.5'
+    assert found['advertised'] is required
+
+
+@pytest.mark.parametrize('profile',['free','local_controlled'])
+def test_mcp_profile_does_not_remove_v1_authentication(profile,tmp_path,monkeypatch):
+    monkeypatch.setattr(service,'store',ProjectStore(tmp_path/'projects'))
+    settings=tmp_path/'settings/mcp.json';settings.parent.mkdir()
+    settings.write_text(json.dumps({'accessProfile':profile,'compactDiscovery':False}),'utf-8')
+    with create_runtime(tmp_path/'jobs') as runtime:
+        identity=runtime.create_client('v1-user',[])
+        with LiveServer(runtime,0,require_token=True) as live:
+            url='http://127.0.0.1:'+str(live.server.server_port)
+            _discovery(runtime.native,url,False)
+            with pytest.raises(CyToolError,match='401'):HTTPClient(url+'/v1').call('ListOperations')
+            assert HTTPClient(url+'/v1',identity['token']).call('ListOperations')
+            with _native(tmp_path/'peer') as native:
+                native.call('remoteConnect',id='free-mcp',config={'url':url+'/mcp'})
+                result=native.call('remoteCall',id='free-mcp',name='list_projects',arguments={})
+                assert not result.get('isError'),result
+            # MCP must not accept /v1's application envelope through the separate handler.
+            request=urllib.request.Request(url+'/mcp',data=b'{"method":"ListOperations"}',headers={'Content-Type':'application/json'})
+            with pytest.raises(urllib.error.HTTPError) as error:urllib.request.urlopen(request,timeout=2)
+            assert error.value.code==400
+
+
+@pytest.mark.parametrize('profile',['free','protected_access'])
+def test_cymcphub_port_discovery(profile,tmp_path,monkeypatch):
+    """Optional real Hub integration: leave enumeration and probing to its executable."""
+    hub=os.environ.get('CYDEC_TEST_MCP_HUB') or shutil.which('CyMCPHubMcp')
+    if not hub:pytest.skip('Set CYDEC_TEST_MCP_HUB to a local CyMCPHubMcp executable')
+    monkeypatch.setattr(service,'store',ProjectStore(tmp_path/'projects'))
+    settings=tmp_path/'settings/mcp.json';settings.parent.mkdir()
+    settings.write_text(json.dumps({'accessProfile':profile}),'utf-8')
+    with create_runtime(tmp_path/'jobs') as runtime:
+        with LiveServer(runtime,0) as live:
+            endpoint='http://127.0.0.1:'+str(live.server.server_port)+'/mcp'
+            result=subprocess.run([hub,'--workspace',str(tmp_path),'--list'],capture_output=True,text=True,encoding='utf-8',timeout=90)
+            assert result.returncode==0,result.stderr
+            inventory=json.loads(result.stdout)
+            assert inventory['inventory']['portScanEnabled'] and inventory['inventory']['portInventoryAvailable']
+            detected=[row for row in inventory['servers'] if row.get('connection',{}).get('url')==endpoint]
+            assert detected,'CyMCPHub did not detect the live application port'
+            assert any(row.get('source')=='Local TCP' and row.get('serverName')=='CyDecompilator'
+                and row.get('serverVersion')=='0.7.5' and row['status']==('verified' if profile=='free' else 'authentication_required')
+                for row in detected),detected
 
 
 @pytest.mark.skipif(os.name!='nt' or not (ROOT/'CyDecompilator.exe').is_file(),reason='Windows native application required')
@@ -115,7 +177,8 @@ def test_native_desktop_address_only_and_protected(profile,tmp_path,monkeypatch)
                     result=native.call('remoteCall',id='desktop',name=name,arguments=arguments)
                     assert not result.get('isError'),result
                     return json.loads(result['content'][0]['text'])
-                assert call('cy_sdk_info',{})['revision']=='e562c731a146d599e3404718ea8414bb5b96b66d'
+                assert call('cy_sdk_info',{})['revision']=='35d2d4fd85982d3d0ba278594e85fa37f325b4f2'
+                _discovery(native,endpoint.removesuffix('/mcp'),bool(token))
                 if not token:
                     opened=call('open_file',{'path':str(source),'engine':'shader'});project=opened['projectId']
                     assert call('set_notes',{'projectId':project,'text':'Real desktop Free MCP mutation'})['notes']=='Real desktop Free MCP mutation'

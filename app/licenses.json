@@ -29,10 +29,16 @@
   },
   {
     "kind": "Component",
-    "name": "CyUI",
+    "name": "CyUI 1.3.0",
     "license": "MIT",
-    "url": "https://github.com/MrMybal/CyUI/blob/ff023e646c6a3038b3dfbfd53f6d2b4a2f5955e3/LICENSE",
-    "notes": "Selected unmodified Python Core and optional modules, pinned to ff023e646c6a3038b3dfbfd53f6d2b4a2f5955e3. The source repository currently requires GitHub access. The MIT notice is included in app/vendor/CYUI_LICENSE.txt. Per-file SHA256 and dependency selection: app/vendor/cyui-source.json. Existing imgui-bundle supplies the single ImGui instance and retained native source-editor binding."
+    "url": "https://github.com/MrMybal/CyUI/blob/1e9ed1f5fb6981fb54644184766c44a3cb93691e/LICENSE",
+    "notes": "Selected unmodified Python Core and optional modules, pinned to 1e9ed1f5fb6981fb54644184766c44a3cb93691e. The source repository currently requires GitHub access. The MIT notice is included in app/vendor/CYUI_LICENSE.txt. Per-file SHA256 and dependency selection: app/vendor/cyui-source.json. Existing imgui-bundle supplies the single ImGui instance and retained native source-editor binding."
+  },
+  {
+    "kind": "Component",
+    "name": "JetBrains Mono (CyUI code font)",
+    "license": "SIL OFL 1.1",
+    "url": "app/vendor/cyui_modules/fonts/OFL.txt"
   },
   {
     "kind": "Engine",
@@ -143,15 +149,21 @@
     "kind": "Component",
     "name": "CyDoc",
     "license": "MIT",
-    "url": "https://github.com/MrMybal/CyDoc/blob/6ddf9a582defb2f11fbb3f992afef6f98dcadc93/LICENSE",
+    "url": "https://github.com/MrMybal/CyDoc/blob/9837f815cdaa67e3206f68e15d04f4700f040dbf/LICENSE",
     "notes": "Bundled offline reader and image module. MIT notice: app/Documentation/DocData/CyDoc-LICENSE.txt. Pinned source package: app/.CyDocBuild/vendor/cydoc-source.json. Build tools are not reader runtime dependencies."
   },
   {
     "kind": "Component",
-    "name": "CyMCPSDK 0.7.2",
+    "name": "CyMCPSDK 0.7.5",
     "license": "MIT",
-    "url": "https://github.com/MrMybal/CyMCPSDK/blob/e562c731a146d599e3404718ea8414bb5b96b66d/LICENSE",
+    "url": "https://github.com/MrMybal/CyMCPSDK/blob/35d2d4fd85982d3d0ba278594e85fa37f325b4f2/LICENSE",
     "notes": "Compiled native Core, Platform, Http, MCP and AI modules. Source archive, exact hashes and MIT/transitive notices are in app/native/. The Python host owns durable jobs and adapts the existing CyUI interface to the SDK Conversation service."
+  },
+  {
+    "kind": "Component",
+    "name": "libcurl 8.23.0",
+    "license": "curl",
+    "url": "app/native/vendor/curl-LICENSE.txt"
   },
   {
     "kind": "Component",

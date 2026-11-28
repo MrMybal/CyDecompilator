@@ -2,6 +2,9 @@
 jsonschema==4.26.0
 psutil==7.2.2
 imgui-bundle==1.92.900
+# CyUI 1.3 DocumentViews: match the upstream parser dependency ranges.
+markdown-it-py==4.0.0
+linkify-it-py==2.0.3
 numpy>=2.0
 capstone==5.0.9
 pefile==2024.8.26

@@ -5,13 +5,13 @@ description: Préparer le remplacement d’une fonction native ou .NET et écrir
 section: Modifier et reconstruire
 parent: projects
 order: 9
-sourceRevision: 2
+sourceRevision: 3
 ---
 
 La page **Modification de fonction** produit une copie modifiée après compilation et contrôle du remplacement. Elle ne modifie pas arbitrairement une fonction en mémoire pendant l’exécution. Conservez original, version des sources et reçu de modification pour garder un résultat traçable.
 
 ```diagram
-{"type": "flow", "title": "Changer une fonction", "nodes": [{"id": "step-0", "label": "1. Choisir la cible", "x": 20, "y": 20, "width": 320}, {"id": "step-1", "label": "2. Modifier les sources", "x": 370, "y": 20, "width": 320}, {"id": "step-2", "label": "3. Compiler un plan", "x": 720, "y": 20, "width": 320}, {"id": "step-3", "label": "4. Lire les avertissements", "x": 720, "y": 135, "width": 320}, {"id": "step-4", "label": "5. Créer une copie", "x": 370, "y": 135, "width": 320}, {"id": "step-5", "label": "6. Valider le comportement", "x": 20, "y": 135, "width": 320}], "edges": [{"from": "step-0", "to": "step-1"}, {"from": "step-1", "to": "step-2"}, {"from": "step-2", "to": "step-3"}, {"from": "step-3", "to": "step-4"}, {"from": "step-4", "to": "step-5"}]}
+{"type":"flow","title":"Changer une fonction","description":"Conservez l’entrée et validez le résultat sur une copie distincte de l’application.","nodes":[{"id":"step-0","label":"1. Choisir la cible","x":20,"y":20,"width":320},{"id":"step-1","label":"2. Modifier les sources","x":370,"y":20,"width":320},{"id":"step-2","label":"3. Compiler un plan","x":720,"y":20,"width":320},{"id":"step-3","label":"4. Lire les avertissements","x":720,"y":135,"width":320},{"id":"step-4","label":"5. Créer une copie","x":370,"y":135,"width":320},{"id":"step-5","label":"6. Valider le comportement","x":20,"y":135,"width":320}],"edges":[{"from":"step-0","to":"step-1"},{"from":"step-1","to":"step-2"},{"from":"step-2","to":"step-3"},{"from":"step-3","to":"step-4"},{"from":"step-4","to":"step-5"}]}
 ```
 
 1. **Choisir la cible** — Confirmer méthode et identité.

@@ -53,6 +53,13 @@ struct Bridge {
     std::unique_ptr<LocalHttpServer> http;
     std::unique_ptr<FileSearch> file_search;
 
+    LocalAccessSettings access_settings() const {
+        const auto profile=options.value("accessProfile",std::string("free"));
+        return local_access_settings(profile=="free" ? LocalAccessProfile::free :
+            profile=="local_controlled" ? LocalAccessProfile::local_controlled :
+            profile=="token_only" ? LocalAccessProfile::token_only : LocalAccessProfile::protected_access);
+    }
+
     Json callback(const std::string& type, const Json& payload, const CallContext& c={}) {
         Json request={{"type",type},{"payload",payload},{"principal",c.principal},{"requestId",c.request_id},{"scope",c.transport_scope}};
         const auto cancellation_id=type=="invoke"?"host-"+random_token(16):std::string();
@@ -78,10 +85,7 @@ struct Bridge {
         auto policy=Policy([this](const CallContext& c,const std::string& name,const Json& a){
             return this->callback("authorize",{{"name",name},{"arguments",a}},c).value("allowed",false)?Decision::allow:Decision::deny;
         });
-        const auto profile=options.value("accessProfile",std::string("free"));
-        const auto access=local_access_settings(profile=="free" ? LocalAccessProfile::free :
-            profile=="local_controlled" ? LocalAccessProfile::local_controlled :
-            profile=="token_only" ? LocalAccessProfile::token_only : LocalAccessProfile::protected_access);
+        const auto access=access_settings();
         registry=std::make_shared<Registry>(access.control_operations ? policy : Policy::allow_all());
         ResourceOptions ro;
         ro.chunk_bytes=options.value("chunkBytes",32768);
@@ -145,6 +149,13 @@ struct Bridge {
     Json dispatch(const Json& p) {
         std::string command=p.at("command");
         if(command=="info")return {{"version",version},{"revision",CYDEC_SDK_REVISION},{"modules",{"Core","Platform","Http","MCP","AI"}},{"chatUI",false}};
+        if(command=="probeLocalMcp") {
+            const auto found=probe_local_mcp(p.at("url"),{},std::chrono::milliseconds(p.value("timeoutMs",800)));
+            return {{"status",found.status==LocalMcpStatus::active ? "active" :
+                found.status==LocalMcpStatus::authentication_required ? "authentication_required" : "unverified"},
+                {"name",found.name},{"version",found.version},{"protocol",found.protocol},
+                {"summary",found.summary},{"advertised",found.advertised}};
+        }
         if(command=="validate"){validate(p.at("value"),p.at("schema"));return p.at("value");}
         if(command=="register") {
             const auto& s=p.at("operation");Operation o;
@@ -171,11 +182,16 @@ struct Bridge {
                     return (discovery=="compact" || (discovery.empty() && options.value("compactDiscovery",true)) ? compact : full)->handle(request,c);
                 return callback("httpRequest",request,c);
             };
+            LocalMcpEndpoint mcp;
+            mcp.name="CyDecompilator";
+            mcp.version=version; // Same server version as McpServer's serverInfo.
+            mcp.requires_token=[this]{return access_settings().require_token;};
+            mcp.handler=endpoint; // Separate MCP dispatch preserves /v1's transport policy.
             if(p.at("requireToken").get<bool>())
                 http=std::make_unique<LocalHttpServer>(TokenAuthenticator([this](std::string_view token){
                     return callback("httpAuthenticate",{{"token",std::string(token)}}).at("principal").get<std::string>();
-                }),endpoint,8);
-            else http=std::make_unique<LocalHttpServer>(LocalHttpServer::UnauthenticatedLoopback{},endpoint,8);
+                }),endpoint,8,provider_message_limit,mcp);
+            else http=std::make_unique<LocalHttpServer>(LocalHttpServer::UnauthenticatedLoopback{},endpoint,8,provider_message_limit,mcp);
             try {return {{"port",http->start(p.value("port",0))}};}
             catch(...) {http.reset();throw;}
         }

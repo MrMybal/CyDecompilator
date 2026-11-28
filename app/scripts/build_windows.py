@@ -22,6 +22,7 @@ CONFIG = APP / 'packaging/windows-runtime.json'
 LOCK = APP / 'packaging/windows-requirements.lock'
 WORK = ROOT / 'runtime/build/windows-packaging'
 DIST = ROOT / 'dist'
+CYINSTALLER_WIN_X64_SHA256 = 'd7101dea81fcc572ceb12033638ec3a2367d02dc5f28fe80424b25193e2ae43d'
 
 
 def digest(path):
@@ -198,12 +199,34 @@ def compile_installer(stage,version,iscc):
     return result
 
 
+def build_cyinstaller_release(stage, version, archive, output_root):
+    if digest(archive) != CYINSTALLER_WIN_X64_SHA256:
+        raise ValueError('CyInstaller v0.1.0 Windows x64 archive SHA-256 mismatch')
+    engine = WORK / 'cyinstaller-0.1.0'
+    reset_owned(engine, WORK)
+    with zipfile.ZipFile(archive) as package:
+        for name in ('cyinstall.exe', 'cyinstall-ui.exe'):
+            (engine / name).write_bytes(package.read(name))
+    output = output_root / version / 'win-x64'
+    output.mkdir(parents=True, exist_ok=False)
+    manifest = ROOT / '.cyinstaller/cyinstaller.json'
+    cli = engine / 'cyinstall.exe'
+    run([cli, 'manifest', 'validate', manifest])
+    run([cli, 'release', '--manifest', manifest, '--changelog', ROOT / 'CHANGELOG.md',
+         '--app-dir', stage, '--version', version, '--platform', 'win-x64', '--out', output])
+    print(output)
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--iscc',type=Path,default=WORK/'inno/ISCC.exe')
     parser.add_argument('--allow-working-tree',action='store_true')
     parser.add_argument('--reuse-payload',action='store_true',help='Rearchive an already validated payload')
     parser.add_argument('--portable-only',action='store_true')
+    parser.add_argument('--payload-only', action='store_true',
+                        help='Build the verified Windows application tree for CyInstaller')
+    parser.add_argument('--cyinstaller-engine', type=Path,
+                        help='Build CyInstaller packages using the pinned Windows x64 engine archive')
     args=parser.parse_args()
     if args.reuse_payload:
         stage=WORK/'payload'; metadata=json.loads((stage/'app/release.json').read_text('utf-8'));version=metadata['version']
@@ -212,6 +235,13 @@ def main():
             raise SystemExit('Refusing to reuse a payload from other or uncommitted sources.')
     else:
         stage,version,metadata=build_payload(args.allow_working_tree)
+    if args.payload_only:
+        print(stage)
+        return
+    if args.cyinstaller_engine:
+        output_root = WORK / 'cyinstaller-candidate' if metadata.get('workingTreeCandidate') else DIST / 'cyinstaller'
+        build_cyinstaller_release(stage, version, args.cyinstaller_engine, output_root)
+        return
     artifacts=[archive_payload(stage,version)]
     if not args.portable_only:
         artifacts.append(compile_installer(stage,version,args.iscc))

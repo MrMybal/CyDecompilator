@@ -16,8 +16,9 @@ import webbrowser
 APP = Path(__file__).resolve().parent
 ROOT = APP.parent
 from standalone_log import install as install_standalone_log
-journal = install_standalone_log(ROOT)
-PREFERENCES = ROOT / 'data/settings/ui-preferences.json'
+from cydec.paths import DATA, STATE_ROOT
+journal = install_standalone_log(STATE_ROOT)
+PREFERENCES = DATA / 'settings/ui-preferences.json'
 DEFAULTS = {'language': 'en', 'theme': 'navy', 'density': 'compact', 'font_scale': 1.0, 'autosave_generation': False}
 THEME_KEYS = ('mid-grey', 'light-grey', 'amber-night', 'violet', 'navy')
 THEME_LABELS = ('Mid grey', 'Light grey', 'Amber night', 'Violet', 'Navy')
@@ -214,7 +215,7 @@ def bind_runtime(callback):
                                 backend=job.get('backendId',kwargs.get('backend_id','')),model=job.get('modelId',kwargs.get('model_id','')),
                                 ui_state={'form':form_state(),'widgets':_widget_values,'variables':variable_state()},job_id=job['jobId'])
                 if preferences.values.get('autosave_generation'):
-                    path=ROOT/'data/configurations/autosave'/ (job['jobId']+'.json')
+                    path=DATA/'configurations/autosave'/ (job['jobId']+'.json')
                     save(path,_last_recipe); _configuration_message=tr('Configuration saved: ')+str(path)
             except Exception as exc: _configuration_message=tr('Configuration save failed: ')+str(exc)
         return job
@@ -237,14 +238,14 @@ def configuration_panel():
     if native.button(label('Save configuration')):
         try:
             name=re.sub(r'[^A-Za-z0-9_.-]+','_',_configuration_name).strip('.') or 'configuration'
-            path=ROOT/'data/configurations'/(name+'-'+uuid.uuid4().hex[:8]+'.json')
+            path=DATA/'configurations'/(name+'-'+uuid.uuid4().hex[:8]+'.json')
             save(path,current_recipe()); _configuration_path=str(path); _configuration_message=tr('Configuration saved: ')+str(path)
         except Exception as exc: _configuration_message=tr('Configuration save failed: ')+str(exc)
     native.same_line()
     if native.button(label('Browse configuration')):
         from imgui_bundle import portable_file_dialogs as pfd
         global _config_dialog
-        _config_dialog=pfd.open_file(tr('Load configuration'),str(ROOT/'data/configurations'),['JSON','*.json'])
+        _config_dialog=pfd.open_file(tr('Load configuration'),str(DATA/'configurations'),['JSON','*.json'])
     if '_config_dialog' in globals() and _config_dialog and _config_dialog.ready():
         files=_config_dialog.result()
         if files: _configuration_path=files[0]
@@ -554,7 +555,7 @@ def run(runner, *, shell_navigation=False):
                 options_tab(); native.end_tab_bar()
         if '--ui-test-config' in sys.argv and frames==5:
             from generation_config import save
-            value=current_recipe(); path=ROOT/'data/reports/configuration-roundtrip.json'
+            value=current_recipe(); path=DATA/'reports/configuration-roundtrip.json'
             save(path,value)
             original_form=json.loads(json.dumps(form_state()))
             if 'seed' in form_state(): form_state()['seed']=123456789
@@ -580,22 +581,22 @@ def run(runner, *, shell_navigation=False):
         if _advanced_panel is not None:_advanced_panel.close()
     if _advanced_panel.test:
         from standalone_log import save_screenshot
-        reports=ROOT/'data/reports';reports.mkdir(parents=True,exist_ok=True)
+        reports=DATA/'reports';reports.mkdir(parents=True,exist_ok=True)
         save_screenshot(reports/('advanced-'+preferences.values['language']+'.png'),hello_imgui.final_app_window_screenshot())
         (reports/'advanced-test.json').write_text(json.dumps({'frames':_advanced_panel.frames,'runtime':_runtime is not None,'error':_advanced_panel.message}),'utf-8')
     if journal.test:
         from standalone_log import save_screenshot
-        reports=ROOT/'data/reports';reports.mkdir(parents=True,exist_ok=True)
+        reports=DATA/'reports';reports.mkdir(parents=True,exist_ok=True)
         save_screenshot(reports/('logs-'+preferences.values['language']+'.png'),hello_imgui.final_app_window_screenshot())
         (reports/'logs-test.json').write_text(json.dumps({'frames':journal.frames,'clipboard':True,'log':str(journal.path)}),'utf-8')
     if _mesh_panel is not None and _mesh_panel.test:
         from PIL import Image
         screenshot=hello_imgui.final_app_window_screenshot()
         if screenshot.size:
-            reports=ROOT/'data/reports';reports.mkdir(parents=True,exist_ok=True)
+            reports=DATA/'reports';reports.mkdir(parents=True,exist_ok=True)
             Image.fromarray(screenshot).save(reports/('mesh-viewer-'+preferences.values['language']+'.png'))
     if '--ui-test-options' in sys.argv:
-        reports=ROOT/'data/reports'; reports.mkdir(parents=True,exist_ok=True)
+        reports=DATA/'reports'; reports.mkdir(parents=True,exist_ok=True)
         try:
             from PIL import Image
             screenshot=hello_imgui.final_app_window_screenshot()

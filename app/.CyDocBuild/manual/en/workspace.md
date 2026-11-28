@@ -4,7 +4,9 @@ title: Workspace: inspect and navigate
 description: Analyze a file, follow functions, rename symbols and inspect executable details.
 section: Analyze code
 order: 3
-revision: 2
+revision: 3
+previous: engines
+next: projects
 ---
 
 Open [Workspace](doc:workspace) for binary inspection. An analysis project stores the input identity, engine results, annotations and source caches separately from the original application.

@@ -2,9 +2,9 @@
 id: consoles
 title: Entrées consoles et projets natifs
 description: Choisir un parcours console et comprendre ses prérequis et ses limites.
-section: Parcours consoles
+section: Consoles et Unreal
 order: 15
-sourceRevision: 2
+sourceRevision: 3
 ---
 
 Partir de fichiers complets et lisibles que vous pouvez analyser. Conserver l’original

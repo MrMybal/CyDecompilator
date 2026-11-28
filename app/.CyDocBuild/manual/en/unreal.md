@@ -5,7 +5,7 @@ description: Consult reconstruction rules and campaign profiles before implement
 section: Console and Unreal workflows
 parent: consoles
 order: 17
-revision: 2
+revision: 3
 ---
 
 Open [Unreal reconstruction](doc:unreal) to consult the bundled methodology and campaign-profile catalogue. This page provides reconstruction knowledge and source identities. It does not automatically convert a console game into a working Unreal project or embed the Unreal Editor inside CyDecompilator.
@@ -24,7 +24,7 @@ The catalogue covers reconstruction concerns such as geometry/UVs, materials, an
 Define one observable feature, identify its input resources and functions, record the relevant original behavior, then implement and test the proposed replacement in an appropriate source project. Compare representative rendering, controls, timing and outputs. Keep unsupported behavior explicit instead of treating rules as implementation proof.
 
 ```diagram
-{"type": "flow", "title": "Reconstruct with evidence", "nodes": [{"id": "step-0", "label": "1. Original behavior", "x": 20, "y": 20, "width": 320}, {"id": "step-1", "label": "2. Editable project", "x": 370, "y": 20, "width": 320}, {"id": "step-2", "label": "3. Resolve blockers", "x": 720, "y": 20, "width": 320}, {"id": "step-3", "label": "4. Build and repair", "x": 720, "y": 135, "width": 320}, {"id": "step-4", "label": "5. Replay tests", "x": 370, "y": 135, "width": 320}, {"id": "step-5", "label": "6. Review result", "x": 20, "y": 135, "width": 320}], "edges": [{"from": "step-0", "to": "step-1"}, {"from": "step-1", "to": "step-2"}, {"from": "step-2", "to": "step-3"}, {"from": "step-3", "to": "step-4"}, {"from": "step-4", "to": "step-5"}]}
+{"type":"flow","title":"Reconstruct with evidence","description":"Follow the path from available assets to a project you can inspect in Unreal.","nodes":[{"id":"step-0","label":"1. Original behavior","x":20,"y":20,"width":320},{"id":"step-1","label":"2. Editable project","x":370,"y":20,"width":320},{"id":"step-2","label":"3. Resolve blockers","x":720,"y":20,"width":320},{"id":"step-3","label":"4. Build and repair","x":720,"y":135,"width":320},{"id":"step-4","label":"5. Replay tests","x":370,"y":135,"width":320},{"id":"step-5","label":"6. Review result","x":20,"y":135,"width":320}],"edges":[{"from":"step-0","to":"step-1"},{"from":"step-1","to":"step-2"},{"from":"step-2","to":"step-3"},{"from":"step-3","to":"step-4"},{"from":"step-4","to":"step-5"}]}
 ```
 
 1. **Original behavior** — Define a repeatable scenario.

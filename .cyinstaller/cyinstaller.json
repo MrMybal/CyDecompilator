@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "app": {
+    "id": "cy.tool.decompilator",
+    "name": "CyDecompilator",
+    "file_name": "CyDecompilator",
+    "publisher": "Cyberalien",
+    "description": {
+      "en": "Inspect compiled applications and reconstruct editable source projects.",
+      "fr": "Inspecter des applications compilées et reconstruire des projets sources modifiables."
+    }
+  },
+  "source": {
+    "github": "MrMybal/CyDecompilator"
+  },
+  "platforms": {
+    "windows": {
+      "archs": ["x64"],
+      "main_executable": "CyDecompilator.exe"
+    },
+    "linux": {
+      "archs": ["x64"],
+      "main_executable": "CyDecompilator.sh"
+    }
+  },
+  "install": {
+    "scopes": ["user"],
+    "default_scope": "user",
+    "allow_custom_dir": true
+  },
+  "files": {
+    "mutable": [
+      "data", "data/**",
+      "runtime/engines", "runtime/engines/**",
+      "runtime/downloads", "runtime/downloads/**"
+    ]
+  },
+  "integration": {
+    "shortcuts": [
+      {
+        "location": "start_menu",
+        "name": "CyDecompilator",
+        "target": "{install_dir}/{app.main_executable}"
+      }
+    ]
+  },
+  "processes": {
+    "close_strategy": "ask",
+    "graceful_timeout_s": 30
+  },
+  "update": {
+    "channels": ["stable"],
+    "default_channel": "stable",
+    "confirm_startup": false
+  },
+  "portable": {
+    "windows": true,
+    "linux": true,
+    "config": "data/settings",
+    "data": "data",
+    "cache": "runtime/downloads",
+    "logs": "data/jobs",
+    "preserve": ["runtime/engines"]
+  },
+  "linux_packages": {
+    "run": true,
+    "deb": {
+      "enabled": true,
+      "package": "cydecompilator",
+      "maintainer": "Cyberalien",
+      "depends": "libc6 (>= 2.39), libstdc++6, libcurl4t64 | libcurl4, libgl1, libx11-6, libxrandr2, libxi6, libxcursor1, libxinerama1",
+      "section": "devel"
+    }
+  },
+  "signing": {
+    "mode": "github"
+  }
+}

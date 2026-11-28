@@ -1,7 +1,7 @@
 # CyMCPSDK integration
 
-CyDecompilator uses **CyMCPSDK 0.7.2**, compiled from revision
-`e562c731a146d599e3404718ea8414bb5b96b66d` (compatible with `34d4bca`). The native library links Core,
+CyDecompilator uses **CyMCPSDK 0.7.5**, compiled from local source revision
+`35d2d4fd85982d3d0ba278594e85fa37f325b4f2`, including its bounded MCP discovery corrections. The native library links Core,
 Platform, Http, MCP and AI. Local is unnecessary: optional analysis engines retain
 their existing installers, and local model services are connected through AI.
 ChatUI is a C++ ImGui/CyUI component; this application's `imgui_bundle` Python
@@ -28,6 +28,13 @@ hash-verified, pinned source archive even while the sibling SDK checkout is bein
 modified. Distribution builds always use this pinned archive; no sibling changes
 are committed or incorporated implicitly. Source hashes, MIT notices,
 module selection and the archive digest are in `app/native/cymcpsdk-source.json`.
+HTTP clients now use libcurl. Windows builds compile hash-pinned curl 8.23.0
+from source with a static CRT and Schannel (system TLS), preferring the sibling
+SDK's cached source archive and otherwise downloading from curl.se. The pin is
+`app/native/curl-source.json`; the build receipt records it and the distribution
+includes `native/vendor/curl-LICENSE.txt`. No additional runtime DLL is needed.
+`--curl-root` accepts an explicitly selected host libcurl development prefix;
+Linux/macOS use their installed libcurl development package.
 The build receipt includes the native binary and host-source hashes. MSVC `/EHsc`
 is mandatory for cancellation cleanup; Release uses `/O2` and a static CRT.
 
@@ -79,7 +86,10 @@ The panel shows the active MCP address and offers a copy button.
 | Protected / `protected_access` | Required | Host permissions and confirmations |
 
 The SDK `LocalHttpServer::UnauthenticatedLoopback` constructor handles profiles
-without tokens; token profiles use its authentication callback. All bind only to
+without tokens; token profiles use its authentication callback. A separate
+`LocalMcpEndpoint` handler applies the active MCP profile independently: forcing
+authentication on `/v1` does not close `/mcp` in Free or Local controlled.
+All bind only to
 `127.0.0.1`. Host/Origin checks and argument schemas remain active in every profile.
 Free and Local controlled callers share the `unauthenticated-local` identity.
 Protected tokens come from `create-client` and are supplied through `CYMCP_TOKEN`
@@ -184,6 +194,19 @@ provider; direct edits/builds/test operations do not. The distributed
 reconstruction, recovery, validation and cleanup.
 
 ## MCP and a running instance
+
+The existing HTTP listener publishes `GET /.well-known/cymcp` without a token
+in every profile. Its complete public payload is `protocol: "mcp"`,
+`name: "CyDecompilator"`, `version: "0.7.5"` (the MCP server/SDK version),
+`path: "/mcp"` and `requiresToken` from the active access profile. It contains
+no credentials, tool catalogue, business arguments or filesystem paths. It is
+not cached; Host/Origin checks still apply. Protected profiles advertise identity
+while refusing unauthenticated MCP calls. Disabling the HTTP listener disables
+the announcement too.
+
+The SDK's `probe_local_mcp` verifies this endpoint without listing or calling
+tools. Port enumeration and scanning remain CyMCPHub's responsibility; the
+application does not implement a scanner or start another discovery server.
 
 ```powershell
 CyDecompilatorCLI.exe --data-dir D:/CyDecJobs mcp --full
@@ -307,6 +330,35 @@ resource pagination is handled by the SDK client. Discovery/read caches can be
 explicitly refreshed; mutation results are not cached or replayed.
 
 ## Validation and limits
+
+The 0.7.5 update was compiled on Windows x64 from the clean local SDK checkout
+and again from the bundled, hash-verified source archive. The native imports are
+Windows system DLLs only. The access-profile tests read the complete public
+announcement without a token (also with an invalid Bearer header), invoke the
+SDK's actual `probe_local_mcp`, verify that discovery creates no business jobs,
+connect without credentials in Free, preserve controlled/token restrictions and
+keep `/v1` authenticated when its transport explicitly requires it. They also
+exercise real shader project creation, edits and deletion, argument validation,
+Host/Origin refusal, and the native desktop executable. An optional Hub test
+(`CYDEC_TEST_MCP_HUB=<CyMCPHubMcp.exe>`) verifies automatic Local TCP detection
+as `verified` in Free and `authentication_required` in Protected, with the
+application name and server version in both cases. No manual connector is added.
+The stdio acceptance scenario exposes all 103 declared operations and decompiles,
+renames and rereads an actual SPIR-V shader. Chat/provider verification uses
+loopback fixtures; the earlier live provider results below were not repeated
+with cloud accounts for this update. No GitHub workflow was used.
+
+Windows validation results: 31 targeted tests passed; 28 additional transport,
+chat and packaging checks passed against the bundled-source build. The complete
+application suite finished with 383 passed, one skipped and one pre-existing
+Unreal reference-snapshot failure: `test_reference_snapshots_match_existing_module_sources`.
+The catalog expects a different SHA-256 for
+`modules/unreal-reconstruction/docs/COMBAT_PRESENTATION.md`. That document,
+the catalog, the test and `cydec/unreal.py` are all unchanged from Git HEAD;
+this pure file-hash mismatch is independent of the SDK update and was preserved.
+Local logs and the final binary receipt are under `runtime/build/` and
+`runtime/native/CyMCPSDK/build.json`. Linux/macOS and live cloud-provider
+accounts remain unverified for this update.
 
 Local validation includes the compiled bridge, old and new CLI/MCP calls, actual
 shader analysis, permissions/refusals, durable jobs, source/project/Git/build

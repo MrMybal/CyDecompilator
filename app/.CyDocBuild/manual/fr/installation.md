@@ -5,7 +5,9 @@ description: Conserver une installation complète et vérifier les prérequis de
 section: Bien démarrer
 parent: start
 order: 1
-sourceRevision: 3
+sourceRevision: 5
+previous: start
+next: engines#pick-an-engine
 ---
 
 ## Conserver l’installation complète {#keep-the-complete-installation-together}
@@ -13,8 +15,8 @@ sourceRevision: 3
 Windows x64 propose deux paquets complets, comprenant Python et les bibliothèques nécessaires. Aucun Python système n’est requis.
 
 - **Installateur :** exécutez le fichier EXE de configuration, choisissez sa langue et sa destination, puis lancez depuis le menu Démarrer. L’emplacement par défaut est accessible au compte courant sans droits administrateur. Le raccourci sur le bureau est optionnel.
-- **ZIP portable :** extrayez toute l’archive dans un dossier accessible en écriture, puis lancez **CyDecompilator.exe**. Conservez **app/** et **runtime/** à côté de l’exécutable.
-- **ZIP de mise à jour applicative :** cette petite archive s’adresse à une installation compatible existante ; conservez ses dossiers **runtime/** et **data/**. L’outil de mise à jour sélectionne cette archive plutôt que le paquet portable complet.
+- **ZIP portable** — Extrayez toute l’archive dans un dossier accessible en écriture, puis lancez **CyDecompilator.exe**. Conservez **app/**, **runtime/** et **_cyinstall/** à côté de l’exécutable.
+- **Mises à jour** — Utilisez [Rechercher des mises à jour](doc:settings#configuration-and-updates) depuis l’installation ou la copie portable. Pour quitter l’ancien updater, commencez par installer un paquet complet.
 
 Linux x64 reste expérimental et utilise **CyDecompilator.sh** avec un runtime créé sous Linux. Les paquets Windows ne fonctionnent pas sous Linux. Les moteurs d’analyse et chaînes de compilation optionnels s’installent séparément depuis la page Moteurs.
 

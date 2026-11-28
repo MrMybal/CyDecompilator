@@ -4,7 +4,7 @@ title: Assistance IA et parcours autonomes
 description: Configurer un assistant et donner un objectif précis et vérifiable à un parcours autonome.
 section: IA et automatisation
 order: 13
-sourceRevision: 3
+sourceRevision: 4
 ---
 
 Ouvrez les [réglages de l’assistant IA](doc:ai) pour configurer un CLI connecté ou un fournisseur HTTP pris en charge, le modèle et les limites. Un CLI utilise son compte existant ; un fournisseur HTTP peut nécessiter sa clé et sa facturation. Les clés appartiennent au mécanisme d’identifiants du logiciel, jamais aux sources, scénarios JSON, captures ou paramètres métier. Un fournisseur local nécessite aussi son service et son modèle actifs.
@@ -21,7 +21,7 @@ Ouvrez les [réglages de l’assistant IA](doc:ai) pour configurer un CLI connec
 Le panneau de l’espace de travail et la [page IA](doc:ai) proposent ces modes. Sélectionnez projet/fonction avant une action ciblée. Une conversion produit des sources modifiables avec un état de compilation séparé ; elle ne modifie pas à elle seule l’exécutable.
 
 ```diagram
-{"type": "flow", "title": "Une tâche autonome exige des preuves", "nodes": [{"id": "step-0", "label": "1. Définir la tâche", "x": 20, "y": 20, "width": 320}, {"id": "step-1", "label": "2. Examiner les preuves", "x": 370, "y": 20, "width": 320}, {"id": "step-2", "label": "3. Borner le travail", "x": 720, "y": 20, "width": 320}, {"id": "step-3", "label": "4. Sauvegarder et modifier", "x": 720, "y": 135, "width": 320}, {"id": "step-4", "label": "5. Compiler et vérifier", "x": 370, "y": 135, "width": 320}, {"id": "step-5", "label": "6. Rapporter ou reprendre", "x": 20, "y": 135, "width": 320}], "edges": [{"from": "step-0", "to": "step-1"}, {"from": "step-1", "to": "step-2"}, {"from": "step-2", "to": "step-3"}, {"from": "step-3", "to": "step-4"}, {"from": "step-4", "to": "step-5"}]}
+{"type":"flow","title":"Une tâche autonome exige des preuves","description":"Suivez les points de contrôle de l’agent pour voir ce qu’il a examiné, modifié et vérifié.","nodes":[{"id":"step-0","label":"1. Définir la tâche","x":20,"y":20,"width":320},{"id":"step-1","label":"2. Examiner les preuves","x":370,"y":20,"width":320},{"id":"step-2","label":"3. Borner le travail","x":720,"y":20,"width":320},{"id":"step-3","label":"4. Sauvegarder et modifier","x":720,"y":135,"width":320},{"id":"step-4","label":"5. Compiler et vérifier","x":370,"y":135,"width":320},{"id":"step-5","label":"6. Rapporter ou reprendre","x":20,"y":135,"width":320}],"edges":[{"from":"step-0","to":"step-1"},{"from":"step-1","to":"step-2"},{"from":"step-2","to":"step-3"},{"from":"step-3","to":"step-4"},{"from":"step-4","to":"step-5"}]}
 ```
 
 1. **Définir la tâche** — Préciser périmètre et résultat.

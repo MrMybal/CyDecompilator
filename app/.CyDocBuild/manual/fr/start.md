@@ -4,35 +4,33 @@ title: Bienvenue dans CyDecompilator
 description: Choisir un parcours, examiner une première entrée et parcourir ce manuel.
 section: Bien démarrer
 order: 0
-sourceRevision: 2
+sourceRevision: 3
+previous:
+next: installation
 ---
 
 CyDecompilator inspecte des applications compilées, récupère du code et aide à créer, modifier et tester les projets sources pris en charge. Ce manuel est inclus dans l’application : sa consultation ne nécessite ni Internet, ni moteur d’analyse installé, ni compte IA, ni projet ouvert.
 
 ## Se repérer {#find-your-way}
 
-Appuyez sur **F1** depuis une page pour ouvrir son guide. Sélectionnez **Documentation** dans la barre latérale ou la palette Ctrl+Maj+P pour ouvrir le lecteur CyDoc installé dans le navigateur, avec une URL de fichier local. Le champ de recherche globale en haut ou **Ctrl+K** parcourt le texte de tous les chapitres ; le sommaire permet de rejoindre une section, et les commandes **Précédent** / **Suivant** du navigateur de revenir sur les pages consultées. Utilisez la commande d’agrandissement de l’image pour l’étendre dans la fenêtre du lecteur : molette pour zoomer, glisser pour déplacer et double-clic pour réinitialiser. Échap réduit la vue agrandie. Les blocs de code disposent d’un bouton Copier. Les liens documentaires ouvrent un autre chapitre ; les liens web externes s’ouvrent séparément et ne sont pas nécessaires à la consultation locale.
-
-L’anglais est la langue par défaut. Le manuel suit le choix anglais/français de l’interface jusqu’à la sélection de sa propre langue. Les autres langues d’interface utilisent le manuel anglais. Les deux traductions couvrent les mêmes chapitres, illustrations et parcours.
+- Ouvrez **Documentation** depuis la barre latérale ou la palette **Ctrl+Maj+P**. **F1** ouvre le guide de la page active.
+- Cherchez un terme avec **Ctrl+K** ou le champ en haut du lecteur. Les résultats peuvent mener directement à une section. Utilisez le fil d’Ariane ou le sommaire pour vous repérer, et le **Mode lecture** pour masquer l’arbre sur ordinateur.
+- Utilisez **Mon espace** pour retrouver les favoris et les notes de ce navigateur. Le sélecteur propose les éditions complètes en anglais et en français.
+- Agrandissez une capture ou un schéma dans le lecteur, puis fermez la vue avec **Échap**. Les schémas proposent aussi une description textuelle.
 
 ## Obtenir un premier résultat {#first-useful-result}
 
-1. Consultez l’[installation](doc:installation), puis ouvrez [Moteurs](doc:engines) pour vérifier l’outil nécessaire.
-2. Ouvrez l’[espace de travail](doc:workspace). Sélectionnez un fichier avec **Ctrl+O**, ou collez son chemin et validez avec Entrée.
-3. Choisissez un moteur, attendez l’analyse, puis sélectionnez une fonction. Examinez ensemble les sources récupérées et le désassemblage.
-4. Utilisez l’[IDE de projet](doc:projects) pour modifier les sources, l’[investigation](doc:investigation) pour les preuves, ou l’[IA](doc:ai) pour un parcours assisté.
-5. Enregistrez les notes utiles et les modifications des sources. Conservez l’entrée originale et examinez les erreurs et les inconnues signalées.
+Objectif : afficher le code récupéré et les instructions d’un même fichier. Après l’[installation](doc:installation), choisissez un petit fichier dont vous connaissez le format. Le shader DXBC de la capture utilise le moteur intégré.
 
-```diagram
-{"type": "flow", "title": "De l’entrée à la compréhension", "nodes": [{"id": "step-0", "label": "1. Conserver l’entrée", "x": 20, "y": 20, "width": 320}, {"id": "step-1", "label": "2. Examiner le format", "x": 370, "y": 20, "width": 320}, {"id": "step-2", "label": "3. Choisir un moteur", "x": 720, "y": 20, "width": 320}, {"id": "step-3", "label": "4. Analyser", "x": 720, "y": 135, "width": 320}, {"id": "step-4", "label": "5. Examiner le code", "x": 370, "y": 135, "width": 320}, {"id": "step-5", "label": "6. Conserver les conclusions", "x": 20, "y": 135, "width": 320}], "edges": [{"from": "step-0", "to": "step-1"}, {"from": "step-1", "to": "step-2"}, {"from": "step-2", "to": "step-3"}, {"from": "step-3", "to": "step-4"}, {"from": "step-4", "to": "step-5"}]}
+```steps
+{"items":[{"title":"Ouvrir un fichier","body":"Dans l’[espace de travail](doc:workspace#open-and-analyze), ouvrez le fichier avec **Ctrl+O** ou collez son chemin.","result":"Le format et l’architecture détectés s’affichent."},{"title":"Lancer l’analyse","body":"Choisissez le [moteur adapté](doc:engines#pick-an-engine) et attendez la fin de la tâche.","result":"Pour un fichier pris en charge, la liste des fonctions se remplit.","troubleshooting":"Consultez le [diagnostic par symptôme](doc:troubleshooting#locate-the-failure)."},{"title":"Examiner une fonction","body":"Sélectionnez une fonction et comparez les onglets de code récupéré et de désassemblage.","result":"Vous pouvez relier les instructions au code affiché et noter ce qui reste incertain."}]}
 ```
 
-1. **Conserver l’entrée** — Séparer les octets originaux.
-2. **Examiner le format** — Confirmer architecture et contenu.
-3. **Choisir un moteur** — Vérifier ses prérequis.
-4. **Analyser** — Lire progression et diagnostics.
-5. **Examiner le code** — Comparer fonctions et instructions.
-6. **Conserver les conclusions** — Garder preuves et inconnues.
+```diagram
+{"type":"flow","title":"De l’entrée à la compréhension","description":"Une analyse commence par la conservation de l’entrée et se termine par des conclusions et des questions ouvertes.","nodes":[{"id":"step-0","label":"1. Conserver l’entrée","x":20,"y":20,"width":320},{"id":"step-1","label":"2. Examiner le format","x":370,"y":20,"width":320},{"id":"step-2","label":"3. Choisir un moteur","x":720,"y":20,"width":320},{"id":"step-3","label":"4. Analyser","x":720,"y":135,"width":320},{"id":"step-4","label":"5. Examiner le code","x":370,"y":135,"width":320},{"id":"step-5","label":"6. Conserver les conclusions","x":20,"y":135,"width":320}],"edges":[{"from":"step-0","to":"step-1"},{"from":"step-1","to":"step-2"},{"from":"step-2","to":"step-3"},{"from":"step-3","to":"step-4"},{"from":"step-4","to":"step-5"}]}
+```
+
+
 
 
 ```image
