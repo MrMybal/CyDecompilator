@@ -12,8 +12,8 @@
     </td>
     <td width="300" align="right" valign="top">
       <p><sub>Application license</sub><br><a href="LICENSE"><strong>GPL-3.0-only</strong></a></p>
-      <p><sub>Version</sub><br><a href="CHANGELOG.en.md"><strong>1.5.5</strong></a><br><strong>IN DEVELOPMENT</strong></p>
-      <p><a href="https://github.com/MrMybal/CyDecompilator/releases/download/v1.5.5/CyDecompilator-1.5.5-win-x64-setup.exe"><strong>Download installer</strong></a><br><sub>Windows x64 · Python included</sub><br><a href="https://github.com/MrMybal/CyDecompilator/releases/download/v1.5.5/CyDecompilator-1.5.5-win-x64-portable.zip">Portable ZIP</a></p>
+      <p><sub>Version</sub><br><a href="CHANGELOG.en.md"><strong>1.5.6</strong></a><br><strong>IN DEVELOPMENT</strong></p>
+      <p><a href="https://github.com/MrMybal/CyDecompilator/releases/download/v1.5.6/CyDecompilator-1.5.6-win-x64-setup.exe"><strong>Download installer</strong></a><br><sub>Windows x64 · Python included</sub><br><a href="https://github.com/MrMybal/CyDecompilator/releases/download/v1.5.6/CyDecompilator-1.5.6-win-x64-portable.zip">Portable ZIP</a></p>
     </td>
   </tr>
 </table>
@@ -22,9 +22,9 @@
 
 A desktop workspace for reverse engineers and developers: understand compiled applications, edit recovered sources and test changes. Inspect native binaries, .NET, Java, Android, Python bytecode, JavaScript/Electron and shaders, with optional AI assistance and MCP automation.
 
-> **IN DEVELOPMENT · 1.5.5**
+> **IN DEVELOPMENT · 1.5.6**
 >
-> Version 1.5.5 integrates CyMCPSDK 0.7.5 and defaults local MCP to Free: address-only access to every exposed operation. Other access profiles remain selectable. Upgrading from 1.5.2 requires the complete installer or portable package because the runtime ABI changed. See the [SDK guide](app/Docs/CyMCPSDK.md).
+> Version 1.5.6 integrates CyMCPSDK 0.7.5 and defaults local MCP to Free: address-only access to every exposed operation. Other access profiles remain selectable. Upgrading from 1.5.2 requires the complete installer or portable package because the runtime ABI changed. See the [SDK guide](app/Docs/CyMCPSDK.md).
 >
 > Windows x64 is supported; Linux x64 is experimental. The installer and portable ZIP include Python and the required runtime libraries. Read the [version notes and documented limitations](CHANGELOG.en.md).
 
@@ -402,7 +402,7 @@ Linux x64 remains experimental and needs its own Linux-created runtime; these Wi
 
 ### Installer
 
-1. [Download the Windows installer](https://github.com/MrMybal/CyDecompilator/releases/download/v1.5.5/CyDecompilator-1.5.5-win-x64-setup.exe).
+1. [Download the Windows installer](https://github.com/MrMybal/CyDecompilator/releases/download/v1.5.6/CyDecompilator-1.5.6-win-x64-setup.exe).
 2. Run setup, choose English or French and the installation folder. The default current-user installation needs no administrator rights; a desktop shortcut is optional.
 3. Start **CyDecompilator** from the Start menu. Uninstall preserves projects, settings and downloaded engines created after installation.
 
@@ -412,11 +412,11 @@ Changing the default does not relocate an existing installation. Keep using its 
 
 ### Portable
 
-1. [Download the complete portable ZIP](https://github.com/MrMybal/CyDecompilator/releases/download/v1.5.5/CyDecompilator-1.5.5-win-x64-portable.zip).
+1. [Download the complete portable ZIP](https://github.com/MrMybal/CyDecompilator/releases/download/v1.5.6/CyDecompilator-1.5.6-win-x64-portable.zip).
 2. Extract the whole archive to a writable folder. Keep `app/` and `runtime/` beside `CyDecompilator.exe`.
 3. Start `CyDecompilator.exe`. User data stays in `data/` within the portable folder. Close the application before moving the folder.
 
-Optional engines and C/C++/.NET/Java/Node build tools are installed separately from **Engines** or through their official installers. Consult the [release notes and SHA-256 files](https://github.com/MrMybal/CyDecompilator/releases/tag/v1.5.5).
+Optional engines and C/C++/.NET/Java/Node build tools are installed separately from **Engines** or through their official installers. Consult the [release notes and SHA-256 files](https://github.com/MrMybal/CyDecompilator/releases/tag/v1.5.6).
 
 ### Updates and local files
 

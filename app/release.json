@@ -1,5 +1,5 @@
 {
   "runtimeAbi": "python311-cymcp070-imgui192-cydec02",
-  "version": "1.5.5",
+  "version": "1.5.6",
   "notes": "Declares the bundled runtime ABI. CyInstaller updates distribute the complete application payload."
 }

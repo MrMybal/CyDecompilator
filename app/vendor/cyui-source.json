@@ -4,11 +4,11 @@
   "repository": "https://github.com/MrMybal/CyUI",
   "revision": "1e9ed1f5fb6981fb54644184766c44a3cb93691e",
   "source": "python/cyui.py",
-  "sha256": "ae0801e23255216f43c8fd1d3d5f1cd88ee24eaeb4a5159123105c5480b737f3",
+  "sha256": "7e8e1930f9d2558196f580a29b4e013aedc2ea1c9cdaacca3d65b974aa8fa881",
   "license": "MIT",
   "licenseUrl": "https://github.com/MrMybal/CyUI/blob/1e9ed1f5fb6981fb54644184766c44a3cb93691e/LICENSE",
   "files": {
-    "vendor/cyui.py": "ae0801e23255216f43c8fd1d3d5f1cd88ee24eaeb4a5159123105c5480b737f3",
+    "vendor/cyui.py": "7e8e1930f9d2558196f580a29b4e013aedc2ea1c9cdaacca3d65b974aa8fa881",
     "vendor/CYUI_LICENSE.txt": "87f55d45ebf235409f60234ef4fad2d211738bc2a1e2375e2103372eb33f6405",
     "cyui_modules/__init__.py": "a386f04d8b3a3400d9f66827777d5bff81660ad431f6af072172105be5ad2112",
     "cyui_modules/common.py": "e6337adf8b035153a8306a061db1b240a0d128b62a9d7c4d77909d224c92a1f9",
@@ -47,5 +47,13 @@
   "dependencies": [
     "Canvas"
   ],
-  "nativeEditorAdapter": "imgui_bundle.imgui_color_text_edit"
+  "nativeEditorAdapter": "imgui_bundle.imgui_color_text_edit",
+  "upstreamSha256": "ae0801e23255216f43c8fd1d3d5f1cd88ee24eaeb4a5159123105c5480b737f3",
+  "localPatches": [
+    {
+      "file": "vendor/patches/cyui-font-reference-size.patch",
+      "sha256": "2390494b99f04bf2df87ced63733819103104f021c80a9c6c327bfa7ce3129ee",
+      "reason": "Give the default font an explicit reference size before merging fallbacks; find bundled Roboto subdirectory fonts on Linux."
+    }
+  ]
 }

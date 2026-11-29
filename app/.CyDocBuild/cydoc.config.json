@@ -1,12 +1,23 @@
 {
   "name": "CyDecompilator",
-  "version": "1.5.5",
+  "version": "1.5.6",
   "defaultLocale": "en",
-  "locales": [{"code":"en","label":"English"},{"code":"fr","label":"Français"}],
+  "locales": [
+    {
+      "code": "en",
+      "label": "English"
+    },
+    {
+      "code": "fr",
+      "label": "FranÃ§ais"
+    }
+  ],
   "homePage": "start",
   "logo": "assets/app-logo.png",
   "content": ".work/content",
   "assets": "assets",
   "out": "../Documentation",
-  "modules": ["image"]
+  "modules": [
+    "image"
+  ]
 }

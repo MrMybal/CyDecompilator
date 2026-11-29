@@ -1,8 +1,8 @@
 # Modular CyUI integration
 
 The desktop uses the Python port of CyUI 1.3.0, pinned to
-`1e9ed1f5fb6981fb54644184766c44a3cb93691e`. Selected sources are shipped unchanged,
-with SHA-256 hashes in `vendor/cyui-source.json` and the upstream MIT notice in
+`1e9ed1f5fb6981fb54644184766c44a3cb93691e`. Selected sources and their recorded local
+font-loading patch have SHA-256 hashes in `vendor/cyui-source.json`, with the upstream MIT notice in
 `vendor/CYUI_LICENSE.txt`. The application does not need a sibling repository or
 an installed `cyui` package to run.
 
@@ -10,6 +10,12 @@ an installed `cyui` package to run.
 [MIT license at the pinned revision](https://github.com/MrMybal/CyUI/blob/1e9ed1f5fb6981fb54644184766c44a3cb93691e/LICENSE).
 The repository is currently private, so GitHub access is required for those links.
 The bundled MIT notice remains available in every application archive.
+
+The 1.5.6 patch in `vendor/patches/cyui-font-reference-size.patch` gives a default
+font an explicit reference size before merging script fallbacks and recognizes
+the bundled `Roboto/` subdirectory. This fixes Linux startup without changing the
+native ImGui/Python runtime. Metadata retains the original upstream hash separately
+from the patched-file hash; the public CyUI API and selected modules stay the same.
 
 The previous bundled version was 1.2.0 at
 `ff023e646c6a3038b3dfbfd53f6d2b4a2f5955e3`. Its files matched their recorded hashes;

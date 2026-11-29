@@ -5,6 +5,12 @@
 CyDecompilator is **in development**. Windows x64 is supported; Linux x64 is experimental.
 Full Windows packages include their runtime; the smaller application-only update requires a compatible existing runtime. The version number does not establish reconstruction or console compatibility.
 
+## 1.5.6 — 29 November 2026
+
+- Fix Linux startup when the expected interface fonts are unavailable: give the fallback font an explicit reference size before merging and find bundled Roboto faces in their subdirectory.
+- Preserve the CyDecompilator folder name and custom installation destinations; document controlled reinstallation with a separate data backup in both languages.
+- Package Windows/Linux installers and portables locally from the validated 1.5.5 runtimes. Native binaries, ABI, identity and trust policy remain unchanged; the local Python CyUI fix has recorded provenance and hashes.
+
 ## 1.5.5 — 29 November 2026
 
 - Adopt CyInstaller 0.1.0 for updates in GitHub mode with SHA-256 verification.

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "name": "CyDecompilator",
   "logo": "assets/app-logo.png",
-  "version": "1.5.5",
+  "version": "1.5.6",
   "defaultLocale": "en",
   "locales": [
     {
@@ -11,7 +11,7 @@
     },
     {
       "code": "fr",
-      "label": "Français"
+      "label": "FranÃ§ais"
     }
   ],
   "aliases": {

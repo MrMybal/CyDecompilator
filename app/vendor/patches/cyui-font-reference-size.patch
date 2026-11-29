@@ -1,0 +1,31 @@
+diff --git a/app/vendor/cyui.py b/app/vendor/cyui.py
+index 3ac1d16..c9d8cf3 100644
+--- a/app/vendor/cyui.py
++++ b/app/vendor/cyui.py
+@@ -415,7 +415,10 @@ def _add_font(candidates, size):
+             font = io.fonts.add_font_from_file_ttf(path, size, config)
+             if font is not None:
+                 return font
+-    return io.fonts.add_font_default()
++    # A merged fallback has an explicit reference size. Its destination must
++    # have one too (the default vector font otherwise uses an implicit size).
++    config.size_pixels = size
++    return io.fonts.add_font_default(config)
+ 
+ 
+ def _merge_icons(size, wanted):
+@@ -452,10 +455,12 @@ def load_fonts(size=0.0, fallback_folder=None, icons=True):
+     _state.icons = False
+     _state.fonts = [
+         _add_font([_windows_font('segoeui.ttf'), inside('Inter-Regular.ttf'),
+-                   inside('Roboto-Regular.ttf'), inside('Roboto-Medium.ttf')], size)]
++                   inside('Roboto-Regular.ttf'), inside('Roboto/Roboto-Regular.ttf'),
++                   inside('Roboto-Medium.ttf')], size)]
+     _merge_icons(size, icons)
+     _state.fonts.append(_add_font([_windows_font('seguisb.ttf'), inside('Inter-SemiBold.ttf'),
+-                                   inside('Roboto-Bold.ttf'), inside('Roboto-Medium.ttf')], size))
++                                   inside('Roboto-Bold.ttf'), inside('Roboto/Roboto-Bold.ttf'),
++                                   inside('Roboto-Medium.ttf')], size))
+     _merge_icons(size, icons)
+     code_font = os.path.join(os.path.dirname(__file__), 'cyui_modules', 'fonts', 'JetBrainsMono-Regular.ttf')
+     _state.fonts.append(_add_font([code_font, inside('JetBrainsMono-Regular.ttf'),

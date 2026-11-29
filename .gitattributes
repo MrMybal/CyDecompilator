@@ -11,8 +11,9 @@
 *.spv binary
 *.png binary
 *.ico binary
-# Preserve the upstream CyUI port byte-for-byte (its SHA256 is recorded with the source).
+# Preserve CyUI bytes; upstream provenance and reviewed local patches are recorded.
 app/vendor/cyui.py -text whitespace=cr-at-eol
+app/vendor/patches/*.patch text eol=lf -whitespace
 app/cyui_modules/*.py -text
 app/vendor/CYUI_LICENSE.txt -text
 app/vendor/cyui_modules/fonts/* -text

@@ -5,6 +5,12 @@
 CyDecompilator est **en développement**. Windows x64 est pris en charge ; Linux x64 est expérimental.
 Les paquets Windows complets incluent leur runtime ; la petite mise à jour applicative demande un runtime compatible existant. Le numéro de version ne garantit ni reconstruction complète ni compatibilité console.
 
+## 1.5.6 — 29 novembre 2026
+
+- Correction du démarrage Linux lorsque les polices d’interface attendues sont absentes : taille de référence explicite pour la police de secours avant fusion et détection des polices Roboto fournies dans leur sous-dossier.
+- Conservation du nom CyDecompilator et du choix de destination dans les installateurs ; procédure bilingue de réinstallation avec sauvegarde des données.
+- Paquets Windows/Linux et portables générés localement à partir des runtimes validés de la 1.5.5. Binaires natifs, ABI, identifiant et politique de confiance conservés ; correctif Python CyUI tracé par empreinte.
+
 ## 1.5.5 — 29 novembre 2026
 
 - Adoption de CyInstaller 0.1.0 pour les mises à jour en mode GitHub avec vérification SHA-256.
