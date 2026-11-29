@@ -5,7 +5,7 @@ description: Conserver une installation complète et vérifier les prérequis de
 section: Bien démarrer
 parent: start
 order: 1
-sourceRevision: 5
+sourceRevision: 6
 previous: start
 next: engines#pick-an-engine
 ---
@@ -28,6 +28,26 @@ Linux x64 reste expérimental et utilise **CyDecompilator.sh** avec un runtime c
 | data/ | Projets, réglages, historique, tâches et rapports |
 
 Ne déplacez pas un environnement virtuel Python en supposant qu’il fonctionnera encore : ses lanceurs peuvent contenir des chemins absolus. Pour une installation de développement neuve, créez-le à son emplacement définitif, puis installez les dépendances de l’application et compilez le SDK natif CyMCPSDK depuis ses sources locales ou fournies. La procédure développeur figure dans **app/README.md**. L’exécution Linux et chaque moteur ont leurs propres limites de validation ; les résultats Windows ne prouvent pas la compatibilité Linux.
+
+## Choisir le dossier d’installation {#choose-the-installation-folder}
+
+Le setup Windows propose **%LOCALAPPDATA%/Programs/CyDecompilator** pour le compte courant. Le **.run** Linux propose **~/.local/opt/CyDecompilator**. Les deux permettent de choisir une autre destination, sous réserve de ses permissions. Le dossier final porte le nom **CyDecompilator** ; adopter CyInstaller n’ajoute pas de suffixe d’installateur. Les raccourcis et l’entrée de désinstallation conservent le nom de l’application. Le **.deb** Linux utilise l’emplacement géré par le paquet, **/opt/cy.tool.decompilator** ; choisissez le **.run** ou un ZIP portable pour un emplacement personnalisé.
+
+Le setup refuse une cible non vide sans installation gérée reconnue avant tout nettoyage ancien. Si un autre installateur possède la destination, fermez ses processus, sauvegardez ses données hors des deux dossiers de programme, lancez son désinstalleur enregistré en conservant les données, puis vérifiez que la cible est disponible avant de lancer le setup. Conservez la sauvegarde jusqu’à validation de la nouvelle installation et des données restaurées.
+
+## Changer le dossier d’installation {#change-the-installation-folder}
+
+Une valeur par défaut corrigée concerne seulement les nouvelles installations. Une copie déjà gérée, y compris dans un dossier suffixé, continue de se mettre à jour à son emplacement enregistré. Ne renommez pas son dossier installé et ne modifiez pas ses reçus ou chemins de registre.
+
+Pour changer l’emplacement d’une installation :
+
+1. Fermez CyDecompilator et son updater. Sauvegardez **data/**, **runtime/engines/**, **runtime/downloads/** et les autres fichiers créés par l’utilisateur hors des racines ancienne et nouvelle. Gardez les projets externes à leurs emplacements habituels. Vérifiez que la sauvegarde est lisible.
+2. Lancez le désinstalleur enregistré de cette copie, en conservant configuration et données. Ne supprimez pas manuellement une destination occupée ni les données conservées.
+3. Lancez le setup complet de confiance, avec la même identité applicative, la même politique de confiance et le même périmètre personnel. Choisissez une destination normale ou personnalisée disponible.
+4. Avant le premier lancement, copiez les données applicatives et moteurs sauvegardés dans leurs dossiers correspondants. Résolvez explicitement les conflits éventuels. Restaurez uniquement fichiers et données applicatifs ; laissez le setup créer **_cyinstall/** et ses enregistrements système.
+5. Lancez CyDecompilator, vérifiez projets, préférences et moteurs, puis ouvrez sa fenêtre de mise à jour. Conservez la sauvegarde jusqu’à la réussite de ces vérifications.
+
+Pour une copie portable, fermez-la et déplacez le dossier complet avec **_cyinstall/**, **data/** et son runtime. Ce déplacement portable pris en charge est distinct de la réinstallation en mode installé.
 
 ## Vérifier les prérequis selon l’objectif {#check-prerequisites-by-task}
 

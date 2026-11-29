@@ -406,6 +406,10 @@ Linux x64 remains experimental and needs its own Linux-created runtime; these Wi
 2. Run setup, choose English or French and the installation folder. The default current-user installation needs no administrator rights; a desktop shortcut is optional.
 3. Start **CyDecompilator** from the Start menu. Uninstall preserves projects, settings and downloaded engines created after installation.
 
+The proposed Windows folder is `%LOCALAPPDATA%\Programs\CyDecompilator`; Linux `.run` installs default to `~/.local/opt/CyDecompilator`. You may choose another writable destination. The final folder uses the application name, without an installer suffix. The `.deb` uses its package-managed `/opt/cy.tool.decompilator` location.
+
+Changing the default does not relocate an existing installation. Keep using its local updater, or follow the [controlled reinstall procedure](app/Documentation/Documentation.html#/en/installation/change-the-installation-folder) to change folders while preserving data. Setup refuses an unrelated nonempty destination; prepare that destination before running setup.
+
 ### Portable
 
 1. [Download the complete portable ZIP](https://github.com/MrMybal/CyDecompilator/releases/download/v1.5.5/CyDecompilator-1.5.5-win-x64-portable.zip).

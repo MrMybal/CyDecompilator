@@ -5,7 +5,7 @@ description: Keep a complete installation and check the runtime and task prerequ
 section: Get started
 parent: start
 order: 1
-revision: 5
+revision: 6
 previous: start
 next: engines#pick-an-engine
 ---
@@ -28,6 +28,26 @@ Linux x64 remains experimental and uses **CyDecompilator.sh** with a Linux-creat
 | data/ | Projects, settings, history, jobs and reports |
 
 Do not move an existing Python virtual environment and assume it will still work: its launcher paths can be absolute. For a new development installation, create it in its final directory, then install the application requirements and compile the pinned native CyMCPSDK with app/scripts/build_mcp_sdk.py. The developer setup is recorded in **app/README.md**. Linux execution and individual engines have platform-specific validation limits; Windows results do not establish Linux compatibility.
+
+## Choose the installation folder {#choose-the-installation-folder}
+
+Windows setup proposes **%LOCALAPPDATA%/Programs/CyDecompilator** for the current user. The Linux **.run** proposes **~/.local/opt/CyDecompilator**. Both let you choose another destination, subject to its permissions. Keep the final folder named **CyDecompilator**; adopting CyInstaller does not add an installer suffix. Shortcuts and the uninstall entry keep the same application name. The Linux **.deb** uses the package-managed **/opt/cy.tool.decompilator** location; choose **.run** or a portable ZIP for a custom location.
+
+Setup refuses an unrelated nonempty target before any legacy cleanup. If an older installer owns the destination, close its processes, back up its data outside both program folders, run its registered uninstaller with data preservation, and verify the target is available before starting setup. Keep the backup until the new installation and restored data have been checked.
+
+## Change the installation folder {#change-the-installation-folder}
+
+A corrected default only affects new installations. An existing managed copy, including one installed in a suffixed folder, continues updating in its registered location. Do not rename its installed folder or edit receipts or registry paths.
+
+To change an installed location:
+
+1. Close CyDecompilator and its updater. Back up **data/**, **runtime/engines/**, **runtime/downloads/** and any other user-created files outside the old and new installation roots. Keep external projects in their existing locations. Verify that the backup can be read.
+2. Run that copy's registered uninstaller, preserving configuration and data. Do not manually remove an occupied destination or the retained data.
+3. Run the complete trusted setup with the same application identity, trust policy and current-user scope. Select an available canonical or custom destination.
+4. Before first launch, copy the backed-up application data and optional engines into their corresponding folders. Resolve any conflicts explicitly. Restore only application files and data; let setup create **_cyinstall/** and its system registrations.
+5. Start CyDecompilator, check projects, preferences and engines, then open its update window. Keep the backup until these checks succeed.
+
+For a portable copy, close it and move the complete directory with **_cyinstall/**, **data/** and its runtime. Its supported portable move behavior is separate from installed-mode reinstallation.
 
 ## Check prerequisites by task {#check-prerequisites-by-task}
 

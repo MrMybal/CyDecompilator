@@ -1106,12 +1106,16 @@
       "anchors": {
         "en": [
           "keep-the-complete-installation-together",
+          "choose-the-installation-folder",
+          "change-the-installation-folder",
           "check-prerequisites-by-task",
           "confirm-the-installation",
           "when-launch-fails"
         ],
         "fr": [
           "keep-the-complete-installation-together",
+          "choose-the-installation-folder",
+          "change-the-installation-folder",
           "check-prerequisites-by-task",
           "confirm-the-installation",
           "when-launch-fails"

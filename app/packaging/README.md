@@ -1,5 +1,48 @@
 # Windows distribution
 
+## Repackage an existing CyInstaller release
+
+Read upstream [AGENTS.md](https://github.com/MrMybal/CyInstaller/blob/main/AGENTS.md)
+and the [integration guide](https://github.com/MrMybal/CyInstaller/blob/main/Documentation/DocData/guides/CYINSTALLER-INTEGRATION.fr.md).
+Keep `app.name: CyDecompilator`, `app.id: cy.tool.decompilator`, the current-user
+scope and GitHub trust policy. `install.allow_custom_dir` stays `true`.
+`install.default_dir` is omitted to retain `{programs}/{app.name}`: Windows
+`%LOCALAPPDATA%/Programs/CyDecompilator`, Linux `~/.local/opt/CyDecompilator`.
+The `.deb` remains package-managed under `/opt/cy.tool.decompilator`. Do not impose
+Program Files or invent an installer suffix.
+
+Keep a complete copy of the published release and compare every asset with its
+GitHub digest. Regenerate the manual with `app/scripts/build_documentation.py`.
+Run `app/scripts/repackage_release.py` with these arguments:
+
+- `--release-dir`: the complete verified original release directory;
+- `--payload-sha256`: its published application payload digest;
+- `--platform`: `win-x64` on Windows or `linux-x64` in an existing WSL;
+- `--out`: a fresh platform output directory outside the original release.
+
+The script uses the original hash-pinned engines and release payloads, refreshes
+only README files and the generated manual, and verifies that every other file
+remains identical. It keeps the application version and never compiles the app.
+It rejects changes to trust, scope, data layout or identity. Reports stay beside
+the platform output directories, outside the published assets.
+
+Combine both platform outputs in a fresh publication directory, regenerate
+`update.json` with `cyinstall release-manifest`, then regenerate `SHA256SUMS.txt`
+over every other asset, including both manifests. Preserve the signing policy:
+this application uses GitHub mode without detached signatures. Validate default
+and custom destinations, occupied-directory refusal, startup, update and uninstall
+with retained user data in isolated engine sandboxes. Test `.deb` lifecycle in an
+isolated Linux root. Replace the existing release assets after validation, upload
+the update manifest and checksums last, and verify the remote digests. Keep one
+complete release. Commit/push with `[skip ci]`; do not dispatch GitHub Actions.
+
+An existing installation stays at its registered location. Changing folders uses
+the bilingual manual's controlled uninstall/reinstall procedure with an external
+backup and unchanged identity/trust/scope. Do not rename installed folders, edit
+receipts/registry paths or bypass an occupied target with a suffix.
+
+## Build a new application payload
+
 The complete Windows x64 installer and portable ZIP share one freshly built payload.
 Python 3.11.18 comes from the pinned python-build-standalone Windows distribution;
 the required runtime wheels are locked by version and SHA-256. CyMCPSDK 0.7.5 is compiled from the pinned local or bundled source archive; the selected native modules and notices are included under `app/native/`. Windows builds also compile pinned libcurl with Schannel and a static CRT (see `native/curl-source.json`). No former Python SDK wheel is installed.
