@@ -56,8 +56,26 @@ les valeurs SSA de la fonction, dans le graphe des instructions et fonctions app
 Limites : 2 000 instructions, 1 500 opérations, types sur trois niveaux, 128 champs par
 composite ; graphe des 20 000 premières fonctions et de la fonction sélectionnée. Les
 types restent les résultats de Ghidra. Les alias mémoire, appels indirects et valeurs
-entre fonctions ne sont pas résolus. Pas d’intégration Hopper/IDA ni de nouveau
-débogueur natif. Le graphe limite les relations à 100 000 ; les limites sont signalées.
+entre fonctions ne sont pas résolus. Le graphe limite les relations à 100 000.
+
+### Débogage natif Windows x64
+
+Sélectionner une fonction dans **Espace de travail**, puis **Déboguer la fonction sélectionnée**.
+Dans **Investigation → Débogueur natif**, confirmer le chemin de l’EXE et ses arguments.
+DbgEng lance le programme avec un point d’arrêt sur la fonction. Sans sélection, le point d’entrée
+PE sert de premier point d’arrêt. L’empreinte SHA-256 du fichier doit correspondre au projet.
+
+**Pile et code** relie les cadres du module principal à l’analyse par leur RVA. Avec Ghidra,
+elle affiche les lignes de pseudo-C associées aux instructions quand elles sont disponibles.
+**Mémoire** accepte les adresses d’exécution ou les RVA du module principal. On peut lire jusqu’à
+256 octets et poser jusqu’à quatre points d’arrêt mémoire sur des zones alignées de 1, 2, 4 ou
+8 octets. L’arrêt peut se produire après l’instruction d’accès. Les références et types proposés
+par Ghidra complètent les valeurs observées à la reprise et à la pause.
+
+`native_debug_start` possède le processus jusqu’à sa sortie ou à l’annulation de la tâche.
+`native_debug_status`, `native_debug_control` et `native_debug_location` utilisent la session
+et l’identifiant d’arrêt courants. L’historique présente les 200 derniers arrêts en mémoire
+et la tâche conserve le journal des événements.
 
 ## Comparaison des versions
 

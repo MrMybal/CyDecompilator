@@ -108,6 +108,28 @@ def debug_control(project_id, session_id, action, context, stop_id=0, frame_id=0
                             frame_id, thread_id, reference, rows)
 
 
+def native_debug_start(project_id, context, engine='', function='', executable='', arguments=(), timeout=1800, owner=None):
+    from . import native_debugger
+    return native_debugger.launch(store.get(project_id), context, engine, function, executable, arguments, timeout, owner)
+
+
+def native_debug_status(project_id, owner=None):
+    from . import native_debugger
+    return native_debugger.status(store.get(project_id), owner)
+
+
+def native_debug_control(project_id, session_id, action, context, stop_id=0, function='',
+                         address='', size=4, access='write', breakpoint_id=-1, relative=False, owner=None):
+    from . import native_debugger
+    return native_debugger.control(store.get(project_id), session_id, action, context, stop_id, function,
+                                   address, size, access, breakpoint_id, relative, owner)
+
+
+def native_debug_location(project_id, session_id, stop_id, frame, context, owner=None):
+    from . import native_debugger
+    return native_debugger.location(store.get(project_id), session_id, stop_id, frame, context, owner)
+
+
 def workspace_info(project_id):
     from . import workspace
     return workspace.state(store.get(project_id))

@@ -67,11 +67,13 @@ LIMIT_MESSAGES = {
 
 class InvestigationUI:
     def __init__(self, app, make_editor, set_language, palette, render):
+        from native_debug_ui import NativeDebugUI
         self.app = app
         self.make_editor, self.set_language, self.palette, self.render = make_editor, set_language, palette, render
         self.sessions, self.application_path, self.dialog = {}, '', None
         self.force_mode = ''
         self.force_results = ''
+        self.native_debug = NativeDebugUI(app)
 
     def state(self):
         pid = self.app.project['projectId']
@@ -154,7 +156,10 @@ class InvestigationUI:
                 self.app.jobs.cancel('investigation-' + pid)
         requested, self.force_mode = self.force_mode, ''
         if imgui.begin_tab_bar('###investigation-modes'):
-            for key, caption, draw in (('evidence', 'Feature evidence', self.evidence), ('behavior', 'Version behavior', self.behavior)):
+            modes = [('evidence', 'Feature evidence', self.evidence), ('behavior', 'Version behavior', self.behavior)]
+            if self.native_debug.available():
+                modes.append(('native-debug', 'Native debugger', self.native_debug.draw))
+            for key, caption, draw in modes:
                 opened, _ = imgui.begin_tab_item(label(caption), None,
                     imgui.TabItemFlags_.set_selected if requested == key else 0)
                 if opened:

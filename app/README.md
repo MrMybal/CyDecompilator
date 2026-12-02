@@ -274,7 +274,7 @@ with a relative jump; existing other section contents and addresses are verified
 leaf mode is retained. Free section-header space is required; CFG, new TLS, unresolved symbols,
 unsupported relocations/metadata and original entry loader relocations are refused. Keep the
 ABI unchanged. The new section is writable only when the compiler emits writable data.
-Live-process injection and native debugger integration are not implemented.
+For interactive debugging of a matching Windows x64 executable, use Investigation → Native debugger.
 
 `workspace_csharp` offers `complete`, `definition`, `diagnostics`, `symbols`, `references`, `rename`
 and `format` using the installed
@@ -308,7 +308,7 @@ Debugger panel or Engines tab (official Samsung release, published SHA256 when a
 The local .NET SDK 8+ and the target application's .NET Core runtime are required. Multi-project
 solutions require a startup project; multi-target/custom builds can select a relative built DLL.
 Outputs must remain inside the source workspace and cannot be the original application. The
-output requires a runtimeconfig and portable PDB; Framework/library/native debugging is not exposed.
+output requires a runtimeconfig and portable PDB. The managed debugger supports runnable .NET Core projects.
 
 The launch Runtime job owns the adapter and application until termination. `debug_status` provides
 its ephemeral sessionId/stopId, console and state; separate `debug_control` jobs inspect the stack,

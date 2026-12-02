@@ -175,7 +175,8 @@ See [Investigation.md](Investigation.md) for setup and limits.
 | Patched .NET copy symbols and source debugger | `managed_patch_prepare symbols=true`, `debug_start receiptId` | Tested: changed body breakpoint/local variables, async MoveNext breakpoint, original Main unchanged, PDB/copy/source checks; visual QA `project-ide-debug-copy.png` |
 | Native appended replacements with calls/data/ASLR/unwind | `patch_prepare extended=true` | Tested: x64 Debug/Release execution, original function/IAT calls, pointer relocation under ASLR, Windows unwind lookup, x86 Unicorn execution, tampered copy refusal; visual QA `project-ide-native-link.png` |
 | Desktop/resource/dependency reconstruction | `workspace_create`, build/run, managed patch/run | Tested: reproducible WPF BAML and WinForms applications, embedded resources and local assembly with compact names; `test_desktop_roundtrip.py` |
-| Native debugger, .NET Framework attach and hot reload | — | Planned |
+| .NET Framework attach and hot reload | — | Planned |
+| Windows x64 native debugger | `native_debug_start/status/control/location`, Investigation | Tested with an owned native fixture. Function breakpoint, stack, registers, watched bytes, step, exit code and SHA-256 mismatch rejection. A live Ghidra test resolved the paused instruction and candidate references to the watched data. |
 
 ## Components
 

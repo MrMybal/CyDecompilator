@@ -5,10 +5,10 @@ description: Start a .NET debug session, manage breakpoints and inspect paused v
 section: Edit and rebuild
 parent: projects
 order: 10
-revision: 2
+revision: 3
 ---
 
-The integrated debugger uses NetCoreDbg for supported .NET projects and modified managed copies. It is not a general native/Java/Python debugger. Debugging requires a runnable compatible output, matching source files and usable symbols, usually portable PDBs.
+The source debugger uses NetCoreDbg for supported .NET projects and modified managed copies. It requires a runnable compatible output, matching source files and usable symbols, usually portable PDBs. For an original Windows x64 executable, see [native debugging](doc:investigation#native-debugger).
 
 ## Start a session {#start-a-session}
 

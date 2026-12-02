@@ -527,3 +527,39 @@ Open the local CyInstaller window to review and apply an update.	Ouvrir la fenê
 The update window was opened.	La fenêtre de mise à jour a été ouverte.
 Start CyInstaller to restore the previous version.	Lancer CyInstaller pour restaurer la version précédente.
 The rollback process was started.	Le processus de restauration a été lancé.
+Launch the verified original Windows x64 PE under DbgEng. Pause at the selected analyzed function or PE entry point. The launch job owns the process until it exits or the job is cancelled.	Lancer l’exécutable Windows x64 d’origine vérifié sous DbgEng. Mettre en pause à la fonction analysée sélectionnée ou au point d’entrée PE. La tâche de lancement contrôle le processus jusqu’à sa fermeture ou à son annulation.
+Analyzed native engine.	Moteur utilisé pour l’analyse native.
+Analyzed function at which to pause. Empty selects the PE entry point.	Fonction analysée où arrêter l’exécution. Une valeur vide sélectionne le point d’entrée PE.
+Absolute path to the exact analyzed image. Empty uses the original path.	Chemin absolu vers l’exécutable analysé. Une valeur vide utilise le chemin d’origine.
+Maximum debugger lifetime in seconds.	Durée maximale du débogage en secondes.
+Session ID.	Identifiant de session.
+Final state.	État final.
+Target exit code.	Code de sortie de la cible.
+Recent observed pauses.	Arrêts observés récemment.
+Job-local debugger event journal.	Journal des événements du débogueur dans le dossier de la tâche.
+Read the current state, pause generation, module addresses, stack frames, registers and recent pauses.	Consulter l’état courant, l’identifiant d’arrêt, les adresses des modules, la pile, les registres et les arrêts récents.
+Debugger state.	État du débogueur.
+Pause generation.	Identifiant d’arrêt.
+Paused thread stack frames.	Cadres de la pile du thread en pause.
+Loaded modules.	Modules chargés.
+Machine registers.	Registres du processeur.
+Observed memory watch hit.	Déclenchement observé d’un point d’arrêt mémoire.
+Pause, resume or step the owned executable. At a current pause, read memory, set a breakpoint at an analyzed function, or watch an aligned memory address for writes or accesses.	Mettre en pause, reprendre ou exécuter une instruction du programme lancé. Pendant la pause, lire la mémoire, poser un point d’arrêt sur une fonction analysée ou surveiller les écritures et les accès à une adresse alignée.
+ID from native_debug_status.	Identifiant renvoyé par native_debug_status.
+Pause generation from native_debug_status.	Identifiant d’arrêt renvoyé par native_debug_status.
+Analyzed function for a code breakpoint.	Fonction analysée où poser un point d’arrêt.
+Hexadecimal runtime address or main module RVA.	Adresse hexadécimale d’exécution ou RVA du module principal.
+Treat the memory address as a main module RVA.	Interpréter l’adresse mémoire comme une RVA du module principal.
+Bytes to read or watch.	Nombre d’octets à lire ou à surveiller.
+Memory watch mode.	Mode de surveillance mémoire.
+Breakpoint ID to remove.	Identifiant du point d’arrêt à retirer.
+Created breakpoint.	Point d’arrêt créé.
+Bytes and numeric interpretations.	Octets lus et interprétations numériques.
+Resolve a paused stack frame through the verified module RVA to the original analysis. Return the instruction and available pseudo-C mappings. Memory reference candidates are marked separately.	Associer un cadre de la pile à l’analyse d’origine par la RVA du module vérifié. Renvoyer l’instruction, les liens disponibles vers le pseudo-C et les références candidates à la mémoire.
+Zero-based position in frames.	Position du cadre dans frames, à partir de zéro.
+Runtime and static addresses.	Adresses d’exécution et d’analyse.
+Instruction at the static address.	Instruction à l’adresse d’analyse.
+Available pseudo-C.	Pseudo-C disponible.
+One-based exact-address markup lines.	Numéros des lignes liées à l’adresse exacte, à partir de un.
+One-based lines that reference the watched data.	Numéros des lignes référençant la donnée surveillée, à partir de un.
+Static data type.	Type de donnée de l’analyse statique.

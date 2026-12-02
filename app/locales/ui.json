@@ -11702,5 +11702,189 @@
  "Copy local MCP address": {
   "en": "Copy local MCP address",
   "fr": "Copier l’adresse MCP locale"
+ },
+ "Starting...": {
+  "en": "Starting...",
+  "fr": "Démarrage…"
+ },
+ "Paused": {
+  "en": "Paused",
+  "fr": "En pause"
+ },
+ "Terminated": {
+  "en": "Terminated",
+  "fr": "Terminé"
+ },
+ "Memory watch": {
+  "en": "Memory watch",
+  "fr": "Surveillance mémoire"
+ },
+ "Step into": {
+  "en": "Step into",
+  "fr": "Entrer dans l’appel"
+ },
+ "Step over": {
+  "en": "Step over",
+  "fr": "Passer l’appel"
+ },
+ "Exception": {
+  "en": "Exception",
+  "fr": "Exception"
+ },
+ "Target executable": {
+  "en": "Target executable",
+  "fr": "Exécutable cible"
+ },
+ "Arguments": {
+  "en": "Arguments",
+  "fr": "Arguments"
+ },
+ "First breakpoint": {
+  "en": "First breakpoint",
+  "fr": "Premier point d’arrêt"
+ },
+ "Launch native debugger": {
+  "en": "Launch native debugger",
+  "fr": "Lancer le débogueur natif"
+ },
+ "Exit code": {
+  "en": "Exit code",
+  "fr": "Code de sortie"
+ },
+ "Continue": {
+  "en": "Continue",
+  "fr": "Continuer"
+ },
+ "Stop": {
+  "en": "Stop",
+  "fr": "Arrêter"
+ },
+ "Stack and code": {
+  "en": "Stack and code",
+  "fr": "Pile et code"
+ },
+ "Registers": {
+  "en": "Registers",
+  "fr": "Registres"
+ },
+ "Modules": {
+  "en": "Modules",
+  "fr": "Modules"
+ },
+ "Pause history": {
+  "en": "Pause history",
+  "fr": "Historique des arrêts"
+ },
+ "Console": {
+  "en": "Console",
+  "fr": "Console"
+ },
+ "Unavailable": {
+  "en": "Unavailable",
+  "fr": "Indisponible"
+ },
+ "Pause execution to inspect the native stack.": {
+  "en": "Pause execution to inspect the native stack.",
+  "fr": "Mettez l’exécution en pause pour examiner la pile native."
+ },
+ "Possible access instruction": {
+  "en": "Possible access instruction",
+  "fr": "Instruction d’accès possible"
+ },
+ "Static data type": {
+  "en": "Static data type",
+  "fr": "Type de donnée de l’analyse statique"
+ },
+ "Open decompiled function": {
+  "en": "Open decompiled function",
+  "fr": "Ouvrir la fonction décompilée"
+ },
+ "Instruction lines": {
+  "en": "Instruction lines",
+  "fr": "Lignes liées à l’instruction"
+ },
+ "References to watched memory": {
+  "en": "References to watched memory",
+  "fr": "Références à la mémoire surveillée"
+ },
+ "Code preview truncated.": {
+  "en": "Code preview truncated.",
+  "fr": "L’aperçu du code a été tronqué."
+ },
+ "Hexadecimal address": {
+  "en": "Hexadecimal address",
+  "fr": "Adresse hexadécimale"
+ },
+ "Main module RVA": {
+  "en": "Main module RVA",
+  "fr": "RVA du module principal"
+ },
+ "Bytes": {
+  "en": "Bytes",
+  "fr": "Octets"
+ },
+ "Read memory": {
+  "en": "Read memory",
+  "fr": "Lire la mémoire"
+ },
+ "Watch writes": {
+  "en": "Watch writes",
+  "fr": "Surveiller les écritures"
+ },
+ "Watch reads or writes": {
+  "en": "Watch reads or writes",
+  "fr": "Surveiller les lectures ou écritures"
+ },
+ "Break at selected function": {
+  "en": "Break at selected function",
+  "fr": "Arrêter à la fonction sélectionnée"
+ },
+ "Unsigned integer": {
+  "en": "Unsigned integer",
+  "fr": "Entier non signé"
+ },
+ "Signed integer": {
+  "en": "Signed integer",
+  "fr": "Entier signé"
+ },
+ "Floating point": {
+  "en": "Floating point",
+  "fr": "Nombre flottant"
+ },
+ "Native debugger": {
+  "en": "Native debugger",
+  "fr": "Débogueur natif"
+ },
+ "Debug selected function": {
+  "en": "Debug selected function",
+  "fr": "Déboguer la fonction sélectionnée"
+ },
+ "Enter a hexadecimal address.": {
+  "en": "Enter a hexadecimal address.",
+  "fr": "Saisissez une adresse hexadécimale."
+ },
+ "Native debugging requires an analyzed Windows x64 executable.": {
+  "en": "Native debugging requires an analyzed Windows x64 executable.",
+  "fr": "Le débogage natif requiert un exécutable Windows x64 analysé."
+ },
+ "The selected executable differs from the analyzed binary.": {
+  "en": "The selected executable differs from the analyzed binary.",
+  "fr": "L’exécutable sélectionné diffère du binaire analysé."
+ },
+ "Choose the absolute path of the analyzed executable.": {
+  "en": "Choose the absolute path of the analyzed executable.",
+  "fr": "Indiquez le chemin absolu de l’exécutable analysé."
+ },
+ "The native debugger pause changed. Refresh the session.": {
+  "en": "The native debugger pause changed. Refresh the session.",
+  "fr": "L’arrêt du débogueur natif a changé. Actualisez la session."
+ },
+ "Read between 1 and 256 bytes.": {
+  "en": "Read between 1 and 256 bytes.",
+  "fr": "Lisez entre 1 et 256 octets."
+ },
+ "Choose an aligned 1, 2, 4 or 8 byte memory watch.": {
+  "en": "Choose an aligned 1, 2, 4 or 8 byte memory watch.",
+  "fr": "Choisissez une surveillance de 1, 2, 4 ou 8 octets à une adresse alignée."
  }
 }

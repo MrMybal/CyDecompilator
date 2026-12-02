@@ -1053,6 +1053,11 @@ class App:
             imgui.open_popup('###rename')
         imgui.same_line()
         cyui.help_marker(tr('Double-click a name to open it. Right-click for actions.'))
+        if self.investigation.native_debug.available():
+            imgui.same_line()
+            if imgui.small_button(label('Debug selected function')):
+                self.investigation.force_mode = 'native-debug'
+                self.force_tab = 'investigation'
         if self.jobs.busy('code'):
             self.jobs.progress_widget('code')
         self.rename_popup()

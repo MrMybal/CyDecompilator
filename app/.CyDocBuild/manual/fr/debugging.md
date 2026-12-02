@@ -5,10 +5,10 @@ description: Démarrer le débogage .NET, gérer les points d’arrêt et examin
 section: Modifier et reconstruire
 parent: projects
 order: 10
-sourceRevision: 2
+sourceRevision: 3
 ---
 
-Le débogueur intégré utilise NetCoreDbg pour les projets .NET compatibles et les copies managées modifiées. Ce n’est pas un débogueur général natif/Java/Python. Il nécessite une sortie exécutable compatible, les sources correspondantes et des symboles utilisables, généralement des PDB portables.
+Le débogueur de sources utilise NetCoreDbg pour les projets .NET compatibles et les copies managées modifiées. Il nécessite une sortie exécutable compatible, les sources correspondantes et des symboles utilisables, généralement des PDB portables. Pour un exécutable Windows x64 d’origine, consultez le [débogage natif](doc:investigation#native-debugger).
 
 ## Démarrer une session {#start-a-session}
 

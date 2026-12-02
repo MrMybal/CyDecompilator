@@ -34,6 +34,10 @@ def engine_context(context, options=None):
                          workdir=workdir, options=options, emit=context.emit)
 
 
+def job_owner(context):
+    return context.runtime._jobs[context.job_id]['clientId']
+
+
 def ai_options(parameters):
     return {key: parameters[key] for key in ('provider', 'model') if parameters.get(key)}
 
@@ -212,6 +216,15 @@ def create_runtime(data_dir, **options):
         'debug_control': lambda c, p: service.debug_control(p['projectId'], p['sessionId'], p['action'], engine_context(c),
                     p.get('stopId', 0), p.get('frameId', 0), p.get('threadId', 0),
                     p.get('variablesReference', 0), p.get('breakpoints')),
+        'native_debug_start': lambda c, p: service.native_debug_start(p['projectId'], engine_context(c), p.get('engine', ''),
+                    p.get('function', ''), p.get('executable', ''), p.get('arguments', []), p.get('timeout', 1800), job_owner(c)),
+        'native_debug_status': lambda c, p: service.native_debug_status(p['projectId'], job_owner(c)),
+        'native_debug_control': lambda c, p: service.native_debug_control(p['projectId'], p['sessionId'],
+                    p['action'], engine_context(c), p.get('stopId', 0), p.get('function', ''), p.get('address', ''),
+                    p.get('size', 4), p.get('access', 'write'), p.get('breakpointId', -1), p.get('relative', False),
+                    job_owner(c)),
+        'native_debug_location': lambda c, p: service.native_debug_location(p['projectId'], p['sessionId'],
+                    p['stopId'], p.get('frame', 0), engine_context(c), job_owner(c)),
         'workspace_create': lambda c, p: service.workspace_create(p['projectId'], p.get('destination', ''),
                                                                 p.get('functions', []), engine_context(c),p.get('nativeTarget','library'),p.get('entryFunction','')),
         'workspace_dependencies':lambda c,p:service.workspace_dependencies(p['projectId'],engine_context(c)),

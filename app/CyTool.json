@@ -2124,6 +2124,348 @@
       "supportsProgress": true
     },
     {
+      "id": "native_debug_start",
+      "name": "Debug analyzed native executable",
+      "description": "Launch the verified original Windows x64 PE under DbgEng. Pause at the selected analyzed function or PE entry point. The launch job owns the process until it exits or the job is cancelled.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "description": "Project id returned by open_file or list_projects."
+          },
+          "engine": {
+            "type": "string",
+            "description": "Analyzed native engine.",
+            "enum": [
+              "",
+              "ghidra",
+              "cdec",
+              "native"
+            ],
+            "default": ""
+          },
+          "function": {
+            "type": "string",
+            "description": "Analyzed function at which to pause. Empty selects the PE entry point.",
+            "default": ""
+          },
+          "executable": {
+            "type": "string",
+            "description": "Absolute path to the exact analyzed image. Empty uses the original path.",
+            "default": ""
+          },
+          "arguments": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "default": [],
+            "description": "Application arguments."
+          },
+          "timeout": {
+            "type": "integer",
+            "description": "Maximum debugger lifetime in seconds.",
+            "default": 1800,
+            "minimum": 30,
+            "maximum": 86400
+          }
+        },
+        "required": [
+          "projectId"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "sessionId": {
+            "type": "string",
+            "description": "Session ID."
+          },
+          "status": {
+            "type": "string",
+            "description": "Final state."
+          },
+          "exitCode": {
+            "type": "integer",
+            "description": "Target exit code."
+          },
+          "history": {
+            "type": "array",
+            "description": "Recent observed pauses."
+          },
+          "eventLog": {
+            "type": "string",
+            "description": "Job-local debugger event journal."
+          }
+        },
+        "additionalProperties": true
+      },
+      "resourceRequirements": {
+        "ramBytes": 67108864
+      },
+      "supportedBackends": [],
+      "permissions": [
+        "processSpawn",
+        "filesystemExternal"
+      ],
+      "exclusiveGroups": [],
+      "canRunAsync": true,
+      "canCancel": true,
+      "supportsProgress": true
+    },
+    {
+      "id": "native_debug_status",
+      "name": "Native debugger status",
+      "description": "Read the current state, pause generation, module addresses, stack frames, registers and recent pauses.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "description": "Project id returned by open_file or list_projects."
+          }
+        },
+        "required": [
+          "projectId"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "sessionId": {
+            "type": "string",
+            "description": "Session ID."
+          },
+          "status": {
+            "type": "string",
+            "description": "Debugger state."
+          },
+          "stopId": {
+            "type": "integer",
+            "description": "Pause generation."
+          },
+          "frames": {
+            "type": "array",
+            "description": "Paused thread stack frames."
+          },
+          "modules": {
+            "type": "array",
+            "description": "Loaded modules."
+          },
+          "registers": {
+            "type": "object",
+            "description": "Machine registers."
+          },
+          "watchHit": {
+            "type": "object",
+            "description": "Observed memory watch hit."
+          }
+        },
+        "additionalProperties": true
+      },
+      "resourceRequirements": {
+        "ramBytes": 67108864
+      },
+      "supportedBackends": [],
+      "permissions": [],
+      "exclusiveGroups": [],
+      "canRunAsync": true,
+      "canCancel": true,
+      "supportsProgress": true
+    },
+    {
+      "id": "native_debug_control",
+      "name": "Control native debugger",
+      "description": "Pause, resume or step the owned executable. At a current pause, read memory, set a breakpoint at an analyzed function, or watch an aligned memory address for writes or accesses.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "description": "Project id returned by open_file or list_projects."
+          },
+          "sessionId": {
+            "type": "string",
+            "description": "ID from native_debug_status."
+          },
+          "action": {
+            "type": "string",
+            "description": "Command.",
+            "enum": [
+              "continue",
+              "pause",
+              "next",
+              "stepIn",
+              "stop",
+              "breakpoint",
+              "watchMemory",
+              "readMemory",
+              "removeBreakpoint"
+            ]
+          },
+          "stopId": {
+            "type": "integer",
+            "description": "Pause generation from native_debug_status.",
+            "default": 0,
+            "minimum": 0
+          },
+          "function": {
+            "type": "string",
+            "description": "Analyzed function for a code breakpoint.",
+            "default": ""
+          },
+          "address": {
+            "type": "string",
+            "description": "Hexadecimal runtime address or main module RVA.",
+            "default": ""
+          },
+          "relative": {
+            "type": "boolean",
+            "description": "Treat the memory address as a main module RVA.",
+            "default": false
+          },
+          "size": {
+            "type": "integer",
+            "description": "Bytes to read or watch.",
+            "default": 4,
+            "minimum": 1,
+            "maximum": 256
+          },
+          "access": {
+            "type": "string",
+            "description": "Memory watch mode.",
+            "enum": [
+              "write",
+              "access"
+            ],
+            "default": "write"
+          },
+          "breakpointId": {
+            "type": "integer",
+            "description": "Breakpoint ID to remove.",
+            "default": -1,
+            "minimum": -1
+          }
+        },
+        "required": [
+          "projectId",
+          "sessionId",
+          "action"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "description": "Debugger state."
+          },
+          "breakpointId": {
+            "type": "integer",
+            "description": "Created breakpoint."
+          },
+          "memory": {
+            "type": "object",
+            "description": "Bytes and numeric interpretations."
+          }
+        },
+        "additionalProperties": true
+      },
+      "resourceRequirements": {
+        "ramBytes": 67108864
+      },
+      "supportedBackends": [],
+      "permissions": [
+        "processSpawn"
+      ],
+      "exclusiveGroups": [],
+      "canRunAsync": true,
+      "canCancel": true,
+      "supportsProgress": true
+    },
+    {
+      "id": "native_debug_location",
+      "name": "Link native pause to decompiled code",
+      "description": "Resolve a paused stack frame through the verified module RVA to the original analysis. Return the instruction and available pseudo-C mappings. Memory reference candidates are marked separately.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "description": "Project id returned by open_file or list_projects."
+          },
+          "sessionId": {
+            "type": "string",
+            "description": "ID from native_debug_status."
+          },
+          "stopId": {
+            "type": "integer",
+            "description": "Current pause generation.",
+            "default": 0,
+            "minimum": 0
+          },
+          "frame": {
+            "type": "integer",
+            "description": "Zero-based position in frames.",
+            "default": 0,
+            "minimum": 0,
+            "maximum": 47
+          }
+        },
+        "required": [
+          "projectId",
+          "sessionId",
+          "stopId"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "location": {
+            "type": "object",
+            "description": "Runtime and static addresses."
+          },
+          "instruction": {
+            "type": "object",
+            "description": "Instruction at the static address."
+          },
+          "code": {
+            "type": "string",
+            "description": "Available pseudo-C."
+          },
+          "instructionLines": {
+            "type": "array",
+            "description": "One-based exact-address markup lines."
+          },
+          "memoryReferenceLines": {
+            "type": "array",
+            "description": "One-based lines that reference the watched data."
+          },
+          "staticType": {
+            "type": "object",
+            "description": "Static data type."
+          }
+        },
+        "additionalProperties": true
+      },
+      "resourceRequirements": {
+        "ramBytes": 67108864
+      },
+      "supportedBackends": [],
+      "permissions": [
+        "processSpawn"
+      ],
+      "exclusiveGroups": [],
+      "canRunAsync": true,
+      "canCancel": true,
+      "supportsProgress": true
+    },
+    {
       "id": "workspace_info",
       "name": "Source workspace",
       "description": "Source workspace, editable files and last build.",
