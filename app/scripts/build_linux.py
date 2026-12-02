@@ -14,7 +14,7 @@ from build_windows import APP, ROOT, digest, git, run, source_files
 
 
 PYTHON_SHA256 = '17c4978a36c496dc53c08899ef8dad1ad2734f6325f08d6033a1e66419e0af26'
-CYINSTALLER_SHA256 = '139e5720dc2ce44e4664db1a3dc7f549908bbeb104bcd263be435118ae92edd6'
+CYINSTALLER_SHA256 = 'f68ec7cd9e1cbe5eead57ee4b7e6cebd81aba864c403c5a79cb21b5685a24043'
 
 
 def runtime_member(member, destination):

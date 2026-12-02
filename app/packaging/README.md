@@ -59,7 +59,8 @@ runtime/python/Scripts/python.exe app/scripts/build_windows.py --iscc "C:/Tools/
 The normal build requires committed inputs. Stage new packaging sources and use
 `--allow-working-tree` only to validate a local candidate before committing.
 `--cyinstaller-engine <cyinstall-win-x64.zip>` selects CyInstaller packaging using
-the pinned v0.1.0 Windows x64 archive. The builder validates its published SHA-256
+the pinned [v0.1.1 Windows x64 archive](https://github.com/MrMybal/CyInstaller/releases/tag/v0.1.1).
+The builder validates its published SHA-256
 before extracting the executables, then passes the complete Windows application tree
 to CyInstaller. Candidates from a working tree stay under
 `runtime/build/windows-packaging/cyinstaller-candidate/`.

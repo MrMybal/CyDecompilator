@@ -22,7 +22,8 @@ CONFIG = APP / 'packaging/windows-runtime.json'
 LOCK = APP / 'packaging/windows-requirements.lock'
 WORK = ROOT / 'runtime/build/windows-packaging'
 DIST = ROOT / 'dist'
-CYINSTALLER_WIN_X64_SHA256 = 'd7101dea81fcc572ceb12033638ec3a2367d02dc5f28fe80424b25193e2ae43d'
+CYINSTALLER_VERSION = '0.1.1'
+CYINSTALLER_WIN_X64_SHA256 = '632306d210d023e36e6b81cf85e4d48d5c07d821b6f6d12c479eb441c2316f77'
 
 
 def digest(path):
@@ -201,8 +202,8 @@ def compile_installer(stage,version,iscc):
 
 def build_cyinstaller_release(stage, version, archive, output_root):
     if digest(archive) != CYINSTALLER_WIN_X64_SHA256:
-        raise ValueError('CyInstaller v0.1.0 Windows x64 archive SHA-256 mismatch')
-    engine = WORK / 'cyinstaller-0.1.0'
+        raise ValueError(f'CyInstaller v{CYINSTALLER_VERSION} Windows x64 archive SHA-256 mismatch')
+    engine = WORK / f'cyinstaller-{CYINSTALLER_VERSION}'
     reset_owned(engine, WORK)
     with zipfile.ZipFile(archive) as package:
         for name in ('cyinstall.exe', 'cyinstall-ui.exe'):
