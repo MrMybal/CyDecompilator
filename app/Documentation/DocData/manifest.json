@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "name": "CyDecompilator",
   "logo": "assets/app-logo.png",
-  "version": "1.5.6",
+  "version": "1.5.7",
   "defaultLocale": "en",
   "locales": [
     {

@@ -5,6 +5,13 @@
 CyDecompilator is **in development**. Windows x64 is supported; Linux x64 is experimental.
 Full Windows packages include their runtime; the smaller application-only update requires a compatible existing runtime. The version number does not establish reconstruction or console compatibility.
 
+## 1.5.7 — 2 December 2026
+
+- Native debugger for Windows x64 executables, available while investigating a decompiled function.
+- Breakpoints and memory watches with before-and-after write values, registers, and the call stack.
+- Links from runtime addresses to functions, pseudocode, and candidate types from static analysis. The debugger locates the same function when its load address changes.
+- CLI and MCP commands to start, control, and inspect a debugging session.
+
 ## 1.5.6 — 29 November 2026
 
 - Fix Linux startup when the expected interface fonts are unavailable: give the fallback font an explicit reference size before merging and find bundled Roboto faces in their subdirectory.

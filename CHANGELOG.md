@@ -5,6 +5,13 @@
 CyDecompilator est **en développement**. Windows x64 est pris en charge ; Linux x64 est expérimental.
 Les paquets Windows complets incluent leur runtime ; la petite mise à jour applicative demande un runtime compatible existant. Le numéro de version ne garantit ni reconstruction complète ni compatibilité console.
 
+## 1.5.7 — 2 décembre 2026
+
+- Débogueur natif pour les exécutables Windows x64, accessible depuis l’investigation d’une fonction décompilée.
+- Points d’arrêt et surveillance de la mémoire, avec valeurs avant et après écriture, registres et pile d’appels.
+- Correspondances entre adresses d’exécution, fonctions, pseudo-code et types candidats issus de l’analyse statique. Le débogueur retrouve la même fonction malgré le déplacement de l’adresse de chargement.
+- Commandes CLI et MCP pour démarrer, piloter et interroger une session de débogage.
+
 ## 1.5.6 — 29 novembre 2026
 
 - Correction du démarrage Linux lorsque les polices d’interface attendues sont absentes : taille de référence explicite pour la police de secours avant fusion et détection des polices Roboto fournies dans leur sous-dossier.
