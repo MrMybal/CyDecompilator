@@ -1,0 +1,14 @@
+title = "CyDecompilator source checks"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "generic-api-key"
+
+[[rules.allowlists]]
+description = "Generated SHA-256 file digests in verified source/build manifests"
+condition = "AND"
+paths = ['''(?:^|/)app/(?:native/(?:cymcpsdk-source|quickjs-source)\.json|\.CyDocBuild/build-info\.json)$''']
+regexTarget = "secret"
+regexes = ['''^[a-f0-9]{64}$''']

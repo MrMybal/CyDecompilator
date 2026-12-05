@@ -83,3 +83,18 @@ may intentionally disallow process spawning, downloads or external AI calls.
 ## CyMCPSDK transport compatibility
 
 Native SDK builds retain the asynchronous op_ tools and controls described above. With compact discovery, use cy_tools_search, load the full schema with cy_tools_describe, then cy_tools_call. Native direct tools return their result; op_ aliases return a job to poll. Use cy_read_result for durable chunked output and never rerun a mutation after resource expiration. A running GUI may expose authenticated loopback /mcp; the matching CLI --connect URL ends in /v1. Full stdio discovery remains available with mcp --full.
+
+
+## Deferred discovery (SDK 0.8.0)
+
+With `mcp --compact` or `mcp --auto`, search categories and function summaries
+using `cy_tools_search` (view:"categories", category/query), then load selected
+schemas with `cy_tools_describe`. Compact names have a category prefix, such as
+project.open_file, project.op_open_file and runtime.cy_get_job. Full discovery and
+CLI keep the names above. Native grep on cy_tools_call retains results once;
+continue with cy_resources_grep on resource.uri and the identical options/cursor.
+Optional cy_tools_execute runs JavaScript inside the application; every tools.call
+retains original permissions, project guards and cancellation. Return only useful
+results. An earlier mutation is not rolled back after a later script failure.
+Optional view:"documentation" discovers links; explicitly read the advertised
+readable resources. An index link is never an implicit download or file grant.

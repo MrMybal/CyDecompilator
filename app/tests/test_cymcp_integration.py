@@ -62,7 +62,10 @@ def provider(project_id):
                 if 'remote-edit' in text or 'remote-error' in text:
                     if 'remote-error' in text:args['projectId']='missing'
                     operation='remote_call';args={'server':'application-b','tool':'set_notes','arguments':args}
-                function={'name':'cy_tools_call' if compact else operation,'arguments':json.dumps({'name':operation,'arguments':args} if compact else args)}
+                from cydec.mcp.discovery import gateway_name
+                function={'name':'cy_tools_call' if compact else operation,'arguments':json.dumps({'name':gateway_name(operation),'arguments':args} if compact else args)}
+                if 'code-chain' in text and 'cy_tools_execute' in names:
+                    function={'name':'cy_tools_execute','arguments':json.dumps({'input':{'projectId':project_id},'code':"await tools.call('project.project_info',{projectId:input.projectId});await tools.call('project.set_notes',{projectId:input.projectId,text:'SDK business mutation verified'});return {updated:true};"})}
                 deltas=[{'tool_calls':[{'index':0,'id':'tool-1','type':'function','function':function}]}];finish='tool_calls'
             else:deltas=[{'content':'Streamed '},{'content':'SDK answer.'}];finish='stop'
             self.send_response(200);self.send_header('Content-Type','text/event-stream');self.end_headers()
@@ -119,7 +122,7 @@ def test_live_instance_cli_and_mcp_share_rights(instance,tmp_path):
     server=make_server(runtime,0);thread=threading.Thread(target=server.serve_forever,daemon=True);thread.start()
     try:
         url='http://127.0.0.1:'+str(server.server_port)+'/v1';client=HTTPClient(url,token)
-        assert client.call('SDKInfo')['version']=='0.7.5'
+        assert client.call('SDKInfo')['version']=='0.8.0'
         params=tmp_path/'read.json';params.write_text('{}','utf-8')
         env={**os.environ,'CYMCP_TOKEN':token}
         proc=subprocess.run([sys.executable,str(APP/'tool.py'),'--connect',url,'invoke','list_projects','--params-file',str(params)],env=env,capture_output=True,text=True,encoding='utf-8',timeout=15)

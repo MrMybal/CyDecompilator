@@ -1,13 +1,17 @@
 # CyMCPSDK integration
 
-CyDecompilator uses **CyMCPSDK 0.7.5**, compiled from local source revision
-`35d2d4fd85982d3d0ba278594e85fa37f325b4f2`, including its bounded MCP discovery corrections. The native library links Core,
-Platform, Http, MCP and AI. Local is unnecessary: optional analysis engines retain
+CyDecompilator uses **CyMCPSDK 0.8.0**, compiled from local source revision
+`721df76c33e49d7d7b05bb55dc388e2b2207184b`, including its bounded MCP discovery corrections. The native library links Core,
+Platform, Http, MCP and AI, plus optional CodeMode and Insight. Local is unnecessary: optional analysis engines retain
 their existing installers, and local model services are connected through AI.
 ChatUI is a C++ ImGui/CyUI component; this application's `imgui_bundle` Python
 context uses its existing CyUI transcript/composer with the native Conversation
 service. No second ImGui context, Three.js, model weights or web server is needed
 to read the bundled documentation.
+
+See [0.8.0 configuration, examples and validation](SDK080.md) for categorized
+discovery, native result grep, optional embedded Code Mode, lazy documentation
+and shared CyInsight sessions.
 
 ## Build and distribution
 
@@ -49,7 +53,7 @@ The Windows distribution builder compiles and copies `app/native/bin/cydec_mcp.d
 beside the application sources, then installs the separately locked Python wheels
 into a fresh relocatable runtime. It never copies a development venv or `data/`.
 The former Python SDK wheel is removed. The application-update ABI is now
-`python311-cymcp070-imgui192-cydec02`: an older installation needs a complete
+`python311-cymcp080-imgui192-cydec02`: an older installation needs a complete
 package rather than applying code with an incompatible native runtime.
 
 ## Registry and application lifecycle
@@ -197,7 +201,7 @@ reconstruction, recovery, validation and cleanup.
 
 The existing HTTP listener publishes `GET /.well-known/cymcp` without a token
 in every profile. Its complete public payload is `protocol: "mcp"`,
-`name: "CyDecompilator"`, `version: "0.7.5"` (the MCP server/SDK version),
+`name: "CyDecompilator"`, `version: "0.8.0"` (the MCP server/SDK version),
 `path: "/mcp"` and `requiresToken` from the active access profile. It contains
 no credentials, tool catalogue, business arguments or filesystem paths. It is
 not cached; Host/Origin checks still apply. Protected profiles advertise identity
@@ -329,7 +333,7 @@ optionally starts/drains native notifications on supported transports. Tool and
 resource pagination is handled by the SDK client. Discovery/read caches can be
 explicitly refreshed; mutation results are not cached or replayed.
 
-## Validation and limits
+## Historical validation and limits (0.7.5)
 
 The 0.7.5 update was compiled on Windows x64 from the clean local SDK checkout
 and again from the bundled, hash-verified source archive. The native imports are

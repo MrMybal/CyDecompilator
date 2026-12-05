@@ -2,8 +2,8 @@
 
 # CyDecompilator — developer guide
 
-AI-assisted multi-engine decompiler using native CyMCPSDK 0.7.5 with durable Python jobs (Python 3.11, Dear ImGui).
-Native SDK integration: [CyMCPSDK](Docs/CyMCPSDK.md).
+AI-assisted multi-engine decompiler using native CyMCPSDK 0.8.0 with durable Python jobs (Python 3.11, Dear ImGui).
+Native SDK integration: [CyMCPSDK](Docs/CyMCPSDK.md), [0.8.0 options and examples](Docs/SDK080.md).
 
 An external AI can operate the application through the SDK CLI, without an embedded
 model or MCP client: `CyDecompilatorCLI.exe --auto invoke <operation> --params-file input.json`.

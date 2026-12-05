@@ -12,7 +12,7 @@ from . import paths
 from .paths import TOOL_ID, read_json, write_json
 
 # Bumped whenever the application stops being loadable by the runtime already installed here.
-RUNTIME_ABI = 'python311-cymcp070-imgui192-cydec02'
+RUNTIME_ABI = 'python311-cymcp080-imgui192-cydec02'
 DEFAULT_REPOSITORY = 'MrMybal/CyDecompilator'
 
 

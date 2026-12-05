@@ -111,6 +111,11 @@ class Runtime:
             for name,(method,schema) in CONTROL_SCHEMAS.items():
                 self.native.call('register',operation={'name':name,'description':method+' on this application instance. Job results are durable; expired transient references never repeat operations.','inputSchema':schema,'outputSchema':{'type':'object'},'readOnly':name not in {'cy_cancel_job','cy_finish_task','cy_begin_task','cy_import_file','cy_export_job','cy_release_resources','cy_keep_task_alive'}})
             self.native.call('resource',uri='cydec://operations',name='Operation catalogue',description='Stable application operations and their schemas.',text=json.dumps(self.descriptor['operations']),mimeType='application/json')
+            if self.options['documentation']:
+                from .native import ROOT
+                for uri,filename,mime in [('ai','DocAI.md','text/markdown'),('manual','DocData/manifest.json','application/json')]:
+                    self.native.call('resourceFile',uri='cydec://documentation/'+uri,name='CyDecompilator '+uri,
+                                     path=str(ROOT/'app/Documentation'/filename),mimeType=mime)
             self._started=True
             self._scheduler=threading.Thread(target=self._schedule,name='CyDecompilatorJobs',daemon=True);self._scheduler.start()
         return self

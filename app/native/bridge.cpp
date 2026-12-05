@@ -4,7 +4,15 @@
 #include <cymcp/changes.hpp>
 #include <cymcp/performance.hpp>
 #include <cymcp/search.hpp>
+#include <cymcp/insight.hpp>
+#ifdef CYMCP_HAS_CODE_MODE
+#include <cymcp/code_mode.hpp>
+#endif
+#if CYMCP_INSIGHT_ENABLED
+#include <CyInsightLib/CyInsight.hpp>
+#endif
 #include <cstring>
+#include <fstream>
 #include <limits>
 #include <unordered_map>
 #ifdef _WIN32
@@ -16,6 +24,34 @@
 #endif
 using namespace cymcp;
 using Host = const char* (*)(const char*);
+// Every bridge in this process joins the same application-owned capture. No
+// session is created in DllMain or owned by a static DLL destructor.
+struct ApplicationTrace {
+    std::string file;
+#if CYMCP_INSIGHT_ENABLED
+    cyi::Session session;
+    explicit ApplicationTrace(const std::string& path):file(path) {
+        cyi::Config config;config.file=path;
+        std::string error;
+        if(!session.Start(config,error))throw Error("TraceFailed","Cannot start application trace");
+    }
+    ~ApplicationTrace(){session.Stop();}
+#endif
+};
+static std::shared_ptr<ApplicationTrace> application_trace(const std::string& file) {
+    if(file.empty())return {};
+#if CYMCP_INSIGHT_ENABLED
+    static std::mutex lock;static std::weak_ptr<ApplicationTrace> current;
+    std::lock_guard guard(lock);
+    if(auto trace=current.lock()) {
+        if(trace->file!=file)throw Error("Conflict","The application already owns a different trace session");
+        return trace;
+    }
+    auto trace=std::make_shared<ApplicationTrace>(file);current=trace;return trace;
+#else
+    throw Error("Unsupported","Rebuild with CYMCP_ENABLE_INSIGHT=ON to capture a trace");
+#endif
+}
 #if defined(_WIN32) && defined(CYDEC_NATIVE_DIAGNOSTICS)
 static LONG WINAPI native_trace(EXCEPTION_POINTERS* exception) {
     const char* target=std::getenv("CYDEC_NATIVE_TRACE_FILE");
@@ -37,13 +73,17 @@ static LONG WINAPI native_trace(EXCEPTION_POINTERS* exception) {
 }
 #endif
 struct Bridge {
+    // Declared first, destroyed after all SDK objects and their workers.
+    std::shared_ptr<ApplicationTrace> trace;
     Host host;
     Json options;
     std::shared_ptr<Registry> registry;
+    std::shared_ptr<Registry> discovered;
+    std::map<std::string,std::string> discovery_names;
     std::shared_ptr<ResourceRegistry> resources;
     std::shared_ptr<ChangeFeed> changes;
     std::shared_ptr<PerformanceMonitor> performance;
-    std::unique_ptr<ToolGateway> gateway;
+    std::shared_ptr<const Registry> gateway_tools;
     std::unique_ptr<McpServer> full, compact;
     ProviderRegistry providers;
     std::mutex mutex;
@@ -52,6 +92,30 @@ struct Bridge {
     std::map<std::string,std::shared_ptr<McpClient>> remotes;
     std::unique_ptr<LocalHttpServer> http;
     std::unique_ptr<FileSearch> file_search;
+
+    ToolGatewayOptions gateway_options() const {
+        ToolGatewayOptions go;go.inline_bytes=options.value("inlineBytes",16384);
+        if(options.value("documentation",false))for(const auto& entry:options.at("documentationEntries")) {
+            DocumentationLink link;link.id=entry.at("id");link.title=entry.at("title");link.uri=entry.at("uri");
+            link.kind=entry.value("kind",std::string("app"));link.format=entry.value("format",std::string("link"));
+            link.mime_type=entry.value("mime_type",std::string());link.description=entry.value("description",std::string());
+            link.language=entry.value("language",std::string());link.version=entry.value("version",std::string());
+            go.documentation.push_back(std::move(link));
+        }
+        return go;
+    }
+    std::shared_ptr<const Registry> expose(std::shared_ptr<const Registry> selected) const {
+        const auto go=gateway_options();
+        if(options.value("codeMode",false)) {
+#ifdef CYMCP_HAS_CODE_MODE
+            CodeModeOptions co;co.gateway=go;
+            return CodeModeGateway(std::move(selected),co,resources).tools();
+#else
+            throw Error("Unsupported","Rebuild with CYMCP_BUILD_CODE_MODE=ON to enable Code Mode");
+#endif
+        }
+        return ToolGateway(std::move(selected),go,resources).tools();
+    }
 
     LocalAccessSettings access_settings() const {
         const auto profile=options.value("accessProfile",std::string("free"));
@@ -81,12 +145,15 @@ struct Bridge {
         return response.value("result",Json::object());
     }
     explicit Bridge(Host callback,Json settings):host(callback),options(std::move(settings)) {
+        trace=application_trace(options.value("insightTrace",std::string()));
+        CYMCP_INSIGHT_SCOPE("CyDecompilator/Initialize");
         changes=std::make_shared<ChangeFeed>();
         auto policy=Policy([this](const CallContext& c,const std::string& name,const Json& a){
             return this->callback("authorize",{{"name",name},{"arguments",a}},c).value("allowed",false)?Decision::allow:Decision::deny;
         });
         const auto access=access_settings();
         registry=std::make_shared<Registry>(access.control_operations ? policy : Policy::allow_all());
+        discovered=std::make_shared<Registry>(Policy::allow_all()); // Forwarders invoke the original policy.
         ResourceOptions ro;
         ro.chunk_bytes=options.value("chunkBytes",32768);
         ro.max_stored_bytes=options.value("memoryBytes",16*1024*1024);
@@ -103,12 +170,11 @@ struct Bridge {
             performance=std::make_shared<PerformanceMonitor>(po);
             registry->set_performance_monitor(performance);
         }
-        ToolGatewayOptions go;go.resources=ro;go.inline_bytes=options.value("inlineBytes",16384);
-        gateway=std::make_unique<ToolGateway>(registry,go,resources);
+        gateway_tools=expose(discovered);
         McpServerOptions mo;mo.page_size=options.value("cataloguePageSize",512);mo.resources=resources;mo.changes=options.value("notifications",true)?changes:nullptr;
         mo.performance=performance;mo.cache_ttl=std::chrono::milliseconds(options.value("cacheTtlMs",30000));
         full=std::make_unique<McpServer>(*registry,"CyDecompilator",mo);
-        compact=std::make_unique<McpServer>(*gateway->tools(),"CyDecompilator",mo);
+        compact=std::make_unique<McpServer>(*gateway_tools,"CyDecompilator",mo);
     }
     CallContext context(const Json& p) {
         CallContext c;c.principal=p.value("principal",std::string("local"));
@@ -134,21 +200,38 @@ struct Bridge {
                     Operation op;op.name=spec.at("name");op.description=spec.at("description");
                     op.input_schema=spec.at("inputSchema");op.output_schema=spec.value("outputSchema",Json::object());
                     op.read_only=spec.value("annotations",Json::object()).value("readOnlyHint",false);
-                    op.handler=[this,n=op.name](const Json& a,const CallContext& c){return registry->invoke(n,a,c);};
+                    auto original=op.name;op.name=discovery_names.at(original);
+                    op.handler=[this,n=original](const Json& a,const CallContext& c){return registry->invoke(n,a,c);};
                     selected->add(std::move(op));
                 }
-                if(options.value("compactDiscovery",true)) {
-                    ToolGatewayOptions go;go.inline_bytes=options.value("inlineBytes",16384);
-                    cfg.tools=ToolGateway(selected,go,resources).tools();
-                } else cfg.tools=selected;
-            } else cfg.tools=registry;
+                if(options.value("compactDiscovery",true) || options.value("codeMode",false) || options.value("documentation",false)) cfg.tools=expose(selected);
+                else {
+                    // Direct provider attachment preserves the historical flat names.
+                    auto direct=std::make_shared<Registry>(Policy::allow_all());
+                    for(const auto& name:p.at("allowedTools")) {
+                        auto spec=registry->describe(name.get<std::string>());Operation op;
+                        op.name=spec.at("name");op.description=spec.at("description");op.input_schema=spec.at("inputSchema");
+                        op.output_schema=spec.value("outputSchema",Json::object());op.read_only=spec.at("annotations").value("readOnlyHint",false);
+                        op.handler=[this,n=op.name](const Json& a,const CallContext& c){return registry->invoke(n,a,c);};direct->add(std::move(op));
+                    }
+                    cfg.tools=direct;
+                }
+            } else cfg.tools=options.value("compactDiscovery",true) || options.value("codeMode",false) || options.value("documentation",false)?gateway_tools:registry;
         }
         cfg.approvals=Policy::deny_all(); // Provider shell/file permissions never inherit host business permissions.
         return cfg;
     }
     Json dispatch(const Json& p) {
+        CYMCP_INSIGHT_SCOPE("CyDecompilator/Dispatch");
         std::string command=p.at("command");
-        if(command=="info")return {{"version",version},{"revision",CYDEC_SDK_REVISION},{"modules",{"Core","Platform","Http","MCP","AI"}},{"chatUI",false}};
+        if(command=="info") {
+            Json modules={"Core","Platform","Http","MCP","AI"};
+#ifdef CYMCP_HAS_CODE_MODE
+            modules.push_back("CodeMode");
+#endif
+            return {{"version",version},{"revision",CYDEC_SDK_REVISION},{"modules",modules},{"chatUI",false},
+                    {"codeMode",options.value("codeMode",false)},{"insight",bool(CYMCP_INSIGHT_ENABLED)}};
+        }
         if(command=="probeLocalMcp") {
             const auto found=probe_local_mcp(p.at("url"),{},std::chrono::milliseconds(p.value("timeoutMs",800)));
             return {{"status",found.status==LocalMcpStatus::active ? "active" :
@@ -162,7 +245,11 @@ struct Bridge {
             o.name=s.at("name");o.description=s.at("description");o.input_schema=s.at("inputSchema");
             o.output_schema=s.value("outputSchema",Json{{"type","object"}});o.read_only=s.value("readOnly",false);
             o.handler=[this,name=o.name](const Json& a,const CallContext& c){return callback("invoke",{{"name",name},{"arguments",a}},c);};
-            registry->add(std::move(o));return {{"registered",true}};
+            auto original=o.name;auto alias=s.value("gatewayName",std::string("project.")+original);
+            Operation entry=o;entry.name=alias;
+            entry.handler=[this,original](const Json& a,const CallContext& c){return registry->invoke(original,a,c);};
+            registry->add(std::move(o));discovered->add(std::move(entry));discovery_names[original]=alias;
+            return {{"registered",true}};
         }
         if(command=="describe")return p.contains("name")?registry->describe(p.at("name")):registry->describe();
         if(command=="httpStop") {if(http){http->stop();http.reset();}return Json::object();}
@@ -202,6 +289,19 @@ struct Bridge {
         if(command=="app")return dispatch_app(*registry,p.at("request"),c);
         if(command=="invoke")return registry->invoke(p.at("name"),p.value("arguments",Json::object()),c);
         if(command=="mcp")return (p.value("compact",false)?compact:full)->handle(p.at("request"),c);
+        if(command=="resourceFile") {
+            // Host-only registration: metadata now, bounded bytes only on an authorized read.
+            auto path=std::filesystem::u8path(p.at("path").get<std::string>());
+            Resource r;r.uri=p.at("uri");r.name=p.value("name",r.uri);r.mime_type=p.at("mimeType");
+            r.size=std::filesystem::file_size(path);r.cache_ttl=std::chrono::milliseconds(0);
+            r.read=[path](std::size_t off,std::size_t len,const CallContext& c){
+                c.cancellation.check();std::ifstream input(path,std::ios::binary);
+                if(!input)throw Error("ResourceUnavailable","Cannot open bundled documentation");
+                input.seekg(static_cast<std::streamoff>(off));std::string bytes(len,'\0');
+                input.read(bytes.data(),static_cast<std::streamsize>(len));bytes.resize(static_cast<std::size_t>(input.gcount()));return bytes;
+            };
+            resources->replace(std::move(r));return {{"registered",true}};
+        }
         if(command=="resource") {
             Resource r;r.uri=p.at("uri");r.name=p.value("name",r.uri);r.description=p.value("description",std::string());
             r.mime_type=p.value("mimeType",std::string("text/plain"));
@@ -293,12 +393,16 @@ struct Bridge {
         throw Error("UnknownMethod","Unknown native bridge command");
     }
 };
+static thread_local std::string create_error;
+API const char* cydec_create_error() noexcept {return create_error.c_str();}
 API void* cydec_create(Host callback,const char* config) noexcept {
     #if defined(_WIN32) && defined(CYDEC_NATIVE_DIAGNOSTICS)
     static std::once_flag trace_once;
     std::call_once(trace_once,[]{if(std::getenv("CYDEC_NATIVE_TRACE_FILE"))AddVectoredExceptionHandler(1,native_trace);});
     #endif
-    try {return new Bridge(callback,parse_json(config));}catch(...){return nullptr;}
+    try {create_error.clear();return new Bridge(callback,parse_json(config));}
+    catch(const std::exception& e){create_error=redact_error_message(e.what());return nullptr;}
+    catch(...){create_error="Cannot initialize CyMCPSDK";return nullptr;}
 }
 API void cydec_destroy(void* handle) noexcept {delete static_cast<Bridge*>(handle);}
 API char* cydec_call(void* handle,const char* request) noexcept {

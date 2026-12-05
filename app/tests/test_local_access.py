@@ -89,7 +89,7 @@ def test_native_http_access_matrix_and_argument_validation(profile,tmp_path,monk
 
 
 def _discovery(native,url,required):
-    expected={'protocol':'mcp','name':'CyDecompilator','version':'0.7.5','path':'/mcp','requiresToken':required}
+    expected={'protocol':'mcp','name':'CyDecompilator','version':'0.8.0','path':'/mcp','requiresToken':required}
     # Public identity is equally available with no credential and with an invalid one.
     for headers in ({},{'Authorization':'Bearer invalid-token'}):
         request=urllib.request.Request(url+'/.well-known/cymcp',headers=headers)
@@ -98,7 +98,7 @@ def _discovery(native,url,required):
             assert json.load(response)==expected
     found=native.call('probeLocalMcp',url=url+'/mcp',timeoutMs=3000)
     assert found['status']==('authentication_required' if required else 'active'),found
-    assert found['name']=='CyDecompilator' and found['version']=='0.7.5'
+    assert found['name']=='CyDecompilator' and found['version']=='0.8.0'
     assert found['advertised'] is required
 
 
@@ -142,7 +142,7 @@ def test_cymcphub_port_discovery(profile,tmp_path,monkeypatch):
             detected=[row for row in inventory['servers'] if row.get('connection',{}).get('url')==endpoint]
             assert detected,'CyMCPHub did not detect the live application port'
             assert any(row.get('source')=='Local TCP' and row.get('serverName')=='CyDecompilator'
-                and row.get('serverVersion')=='0.7.5' and row['status']==('verified' if profile=='free' else 'authentication_required')
+                and row.get('serverVersion')=='0.8.0' and row['status']==('verified' if profile=='free' else 'authentication_required')
                 for row in detected),detected
 
 
@@ -177,7 +177,7 @@ def test_native_desktop_address_only_and_protected(profile,tmp_path,monkeypatch)
                     result=native.call('remoteCall',id='desktop',name=name,arguments=arguments)
                     assert not result.get('isError'),result
                     return json.loads(result['content'][0]['text'])
-                assert call('cy_sdk_info',{})['revision']=='35d2d4fd85982d3d0ba278594e85fa37f325b4f2'
+                assert call('cy_sdk_info',{})['revision']=='721df76c33e49d7d7b05bb55dc388e2b2207184b'
                 _discovery(native,endpoint.removesuffix('/mcp'),bool(token))
                 if not token:
                     opened=call('open_file',{'path':str(source),'engine':'shader'});project=opened['projectId']

@@ -1,4 +1,5 @@
 pytest
+pytest-xdist>=3.8,<4
 mcp==1.30.0
 PyYAML>=6.0,<7
 unicorn==2.1.4

@@ -5,7 +5,7 @@ description: Connecter un client MCP ou CLI et suivre le protocole des opératio
 section: IA et automatisation
 parent: ai
 order: 14
-sourceRevision: 7
+sourceRevision: 9
 ---
 
 Interface, CLI et MCP exposent les mêmes opérations métier Runtime. Ouvrez les [opérations avancées](doc:automation) pour consulter contrats installés, formulaires de paramètres, permissions et sorties. Ce catalogue actif fait référence pour votre version ; ne figez pas un nombre d’opérations dans un guide ou un prompt IA.
@@ -62,7 +62,7 @@ Consultez l’[IA](doc:ai), les [projets](doc:projects) et les [observations](do
 
 **Free est le profil MCP local par défaut.** Lancer **CyDecompilator.exe --mcp-port=8766**, puis connecter le client MCP à **http://127.0.0.1:8766/mcp**. L’adresse seule donne accès à toutes les opérations exposées, modifications comprises, sans jeton ni confirmation supplémentaire. La validation des arguments reste active. Le point d’accès utilise les mêmes tâches, projets et moteur que la fenêtre ouverte. Le port 0 choisit un port local disponible ; copier l’adresse active dans **Réglages de l’assistant IA → Options CyMCPSDK et outils externes**.
 
-Le serveur HTTP existant publie **/.well-known/cymcp** sans jeton, y compris dans les profils protégés. Avec CyMCPSDK 0.7.5, cette annonce publique contient uniquement le nom de l’application, la version du serveur MCP, le chemin **/mcp** et la nécessité d’un jeton pour le profil actif. CyMCPHub scanne les ports locaux et vérifie cette identité ; les opérations MCP protégées exigent toujours une authentification.
+Le serveur HTTP existant publie **/.well-known/cymcp** sans jeton, y compris dans les profils protégés. Avec CyMCPSDK 0.8.0, cette annonce publique contient uniquement le nom de l’application, la version du serveur MCP, le chemin **/mcp** et la nécessité d’un jeton pour le profil actif. CyMCPHub scanne les ports locaux et vérifie cette identité ; les opérations MCP protégées exigent toujours une authentification.
 
 Choisir un profil dans ce panneau, enregistrer et redémarrer. Les configurations sans profil migrent vers Free ; les choix explicites sont conservés.
 
@@ -94,3 +94,35 @@ Ouvrir **Réglages de l’assistant IA → Options CyMCPSDK et outils externes**
 Seuls les serveurs configurés par l’utilisateur et les noms d’outils explicitement autorisés sont accessibles au chat intégré. La configuration contient un exécutable et ses arguments structurés, ou une URL HTTPS (HTTP seulement sur loopback), et une liste **allowedTools**. Les secrets restent dans le coffre sous **mcp:identifiant-serveur**, jamais dans le JSON. **remote_tools** renvoie les schémas approuvés ; **remote_call** appelle le véritable outil distant et conserve ses erreurs métier. **remote_resources** lit les URI explicitement approuvées ou les ressources référencées par un outil autorisé, et peut activer/lire les notifications d’un transport compatible. Le SDK suit la pagination et invalide les lectures compatibles via les notifications. Une ressource absente ou expirée n’autorise jamais à rejouer l’action initiale.
 
 Les profils contrôlés et les identités CLI indépendantes exigent **--confirm** pour les actions destructives et appliquent les permissions déclarées. Les accès HTTP Free et Jeton seul ne demandent pas ces confirmations. L’assistant intégré exclut réglages de compte, mises à jour applicatives et actions destructives. Consulter le schéma installé avant toute opération inconnue.
+
+
+## Catégories, grep conservé et JavaScript optionnel {#sdk-080}
+
+En mode compact, découvrir les catégories avec `cy_tools_search({view:"categories"})`,
+puis chercher avec `category` et `query`. Les noms comprennent leur catégorie,
+par exemple `project.open_file` et `workspace.workspace_read`. Charger le schéma
+de la fonction choisie avec `cy_tools_describe` avant `cy_tools_call`. Les noms
+en découverte complète et CLI direct restent inchangés. Reprendre les curseurs
+de découverte avec les mêmes options de recherche.
+
+`cy_tools_call` accepte `grep:{text,ignore_case,limit,context_lines}`. La commande
+s'exécute une fois et conserve son résultat complet privé. Continuer avec
+`cy_resources_grep` sur le `resource.uri` reçu, avec les mêmes options et
+`nextCursor`. Ce filtre natif ne nécessite aucun exécutable ripgrep. Une référence
+expirée n'autorise aucun rejeu ; lire le résultat durable de la tâche.
+
+Dans le JSON des options SDK, `codeMode:true` active `cy_tools_execute` si le
+binaire inclut le module facultatif. L'application exécute JavaScript dans son
+propre processus. Les scripts peuvent enchaîner `await tools.call(name,args)` et
+retourner uniquement le résultat utile. Politiques d'accès et annulation restent
+appliquées à chaque appel. Les actions antérieures réussies restent effectuées
+si le script échoue ensuite.
+
+`documentation:true` active `view:"documentation"`. L'index initial relie le
+guide IA, le manuel CyDoc complet et sa ressource textuelle lisible. Lire le guide
+sur `cydec://documentation/ai` ou le texte du manuel sur
+`cydec://documentation/manual` avec `cy_resources_read`, puis suivre les liens
+de morceaux retournés. Découvrir l'index n'ouvre ni ne télécharge les documents.
+Un tableau `documentationEntries` personnalisé remplace les liens et peut déclarer
+CyDoc, Markdown, HTML, PDF, OpenAPI ou des formats personnalisés. Les deux options
+sont activées par défaut en 1.5.8 ; enregistrer et redémarrer après modification. Passer une option à false pour la désactiver.

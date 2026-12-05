@@ -5,7 +5,7 @@ description: Connect an MCP client or CLI and follow the operation/job protocol.
 section: AI and automation
 parent: ai
 order: 14
-revision: 7
+revision: 9
 ---
 
 The GUI, CLI and MCP expose the same Runtime business operations. Open [Advanced operations](doc:automation) to browse the installed operation contracts, parameter forms, declared permissions and outputs. This live catalogue is the reference for the exact installed version; do not rely on a fixed operation count in a guide or an AI prompt.
@@ -62,7 +62,7 @@ See [AI](doc:ai), [projects](doc:projects) and [observations](doc:observations) 
 
 **Free is the default local MCP profile.** Start **CyDecompilator.exe --mcp-port=8766** and connect your MCP client to **http://127.0.0.1:8766/mcp**. The address alone grants access to all exposed operations, including changes, without a token or additional confirmation. Argument validation remains active. The endpoint uses the same runtime, jobs and projects as the open window. Port 0 selects an available local port; copy the active address from **AI assistant settings → CyMCPSDK options and external tools**.
 
-The existing HTTP listener publishes **/.well-known/cymcp** without a token, including in protected profiles. With CyMCPSDK 0.7.5, this public announcement contains only the application name, MCP server version, **/mcp** path and whether the active profile requires a token. CyMCPHub scans local ports and verifies this identity; protected MCP operations still require authentication.
+The existing HTTP listener publishes **/.well-known/cymcp** without a token, including in protected profiles. With CyMCPSDK 0.8.0, this public announcement contains only the application name, MCP server version, **/mcp** path and whether the active profile requires a token. CyMCPHub scans local ports and verifies this identity; protected MCP operations still require authentication.
 
 Choose a profile in that panel, save and restart. Existing configurations without a profile migrate to Free; explicit choices are preserved.
 
@@ -94,3 +94,32 @@ Open **AI assistant settings → CyMCPSDK options and external tools**. Compact 
 Only user-configured servers and explicitly approved tool names are available to the integrated chat. A server configuration contains an executable plus structured arguments, or an HTTPS URL (HTTP only on loopback), and an **allowedTools** array. Keep credentials in the vault under **mcp:server-id**, not JSON. **remote_tools** returns approved schemas; **remote_call** invokes the real remote tool and preserves business errors. **remote_resources** reads explicitly approved URIs or resources referenced by an approved tool, and can watch/drain notifications on supported transports. The SDK follows pagination and invalidates compatible cached reads from change notifications. A missing/expired resource never authorizes repeating the original action.
 
 Controlled profiles and independent standalone CLI identities require **--confirm** for destructive actions and enforce declared permissions. Free and Token only HTTP access do not add those confirmations. The integrated assistant excludes account settings, application updates and destructive actions. Consult the installed schema before each unfamiliar operation.
+
+
+## Categories, retained grep and optional JavaScript {#sdk-080}
+
+In compact mode, discover categories with `cy_tools_search({view:"categories"})`,
+then search with `category` and `query`. Names include their category, for example
+`project.open_file` and `workspace.workspace_read`. Load the selected function's
+schema with `cy_tools_describe` before `cy_tools_call`. Full discovery and direct
+CLI names stay unchanged. Follow discovery cursors with identical search options.
+
+`cy_tools_call` accepts `grep:{text,ignore_case,limit,context_lines}`. The command
+runs once and retains its full result privately. Continue with `cy_resources_grep`
+on the returned `resource.uri`, copying the same options and `nextCursor`. This
+native result filter requires no ripgrep executable. An expired result does not
+authorize replay; use the durable job result.
+
+In the SDK options JSON, `codeMode:true` enables `cy_tools_execute` when the
+binary includes the optional module. The application executes JavaScript in its
+own process. Scripts can chain `await tools.call(name,args)` and return only the
+useful result. Ordinary access policies and cancellation apply to every call.
+Successful earlier actions remain completed after a later script error.
+
+`documentation:true` enables `view:"documentation"`. The default index links the
+AI guide, the full CyDoc manual and its readable text resource. Read the guide at
+`cydec://documentation/ai` or the manual text at `cydec://documentation/manual`
+using `cy_resources_read`; follow the returned chunk links. Index discovery does
+not open or download documents. A custom `documentationEntries` array replaces
+the links and can declare CyDoc, Markdown, HTML, PDF, OpenAPI or custom formats.
+Both settings are enabled by default in 1.5.8. Save and restart after changing them; set either to false to disable it.

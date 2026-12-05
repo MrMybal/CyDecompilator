@@ -7,13 +7,16 @@ from .native import DEFAULTS
 
 ACCESS_PROFILES={'free':(False,False),'local_controlled':(False,True),
                  'token_only':(True,False),'protected_access':(True,True)}
+# Application defaults; low-level Native consumers and schema validation remain
+# usable without the optional interpreter. Explicit host choices still win.
+APPLICATION_DEFAULTS={**DEFAULTS,'codeMode':True,'documentation':True}
 
 def validate_options(value):
     if not isinstance(value,dict) or set(value)-set(DEFAULTS):raise CyToolError('InvalidParameters','Unknown SDK option.')
-    result={**DEFAULTS,**value}
+    result={**APPLICATION_DEFAULTS,**value}
     if not isinstance(result['accessProfile'],str) or result['accessProfile'] not in ACCESS_PROFILES:
         raise CyToolError('InvalidParameters','Unknown local access profile.')
-    for key in ('compactDiscovery','cache','notifications','diskSpool','telemetry','ripgrep'):
+    for key in ('compactDiscovery','cache','notifications','diskSpool','telemetry','ripgrep','codeMode','documentation'):
         if type(result[key])is not bool:raise CyToolError('InvalidParameters',key+' must be boolean.')
     bounds={'cacheTtlMs':(0,300000),'diskBytes':(1024*1024,1024**3),'memoryBytes':(1024*1024,256*1024**2),'retentionSeconds':(1,86400),'chunkBytes':(1024,65536),'inlineBytes':(1024,1024**2),'contextBytes':(0,64*1024**2),'recentTurns':(1,1000)}
     for key,(minimum,maximum) in bounds.items():
@@ -22,6 +25,16 @@ def validate_options(value):
     if result['ripgrep'] and (not Path(result['workspaceRoot']).is_absolute() or not Path(result['workspaceRoot']).is_dir()):raise CyToolError('InvalidParameters','Ripgrep requires an explicit existing absolute workspace root.')
     spool=result['spoolRoot']
     if not isinstance(spool,str) or spool and (not Path(spool).is_absolute() or Path(spool).is_symlink() or Path(spool).exists() and not Path(spool).is_dir()):raise CyToolError('InvalidParameters','spoolRoot must be empty or an explicit absolute directory.')
+    trace=result['insightTrace']
+    if not isinstance(trace,str) or trace and (not Path(trace).is_absolute() or not Path(trace).parent.is_dir() or Path(trace).is_symlink() or Path(trace).is_dir()):raise CyToolError('InvalidParameters','insightTrace must be empty or an absolute capture filename in an existing directory.')
+    entries=result['documentationEntries']
+    fields={'id','title','uri','kind','format','mime_type','description','language','version'}
+    if not isinstance(entries,list) or len(entries)>1024:raise CyToolError('InvalidParameters','documentationEntries must be an array of at most 1024 links.')
+    for entry in entries:
+        if not isinstance(entry,dict) or set(entry)-fields or not {'id','title','uri'}<=set(entry) or not all(isinstance(v,str) for v in entry.values()):raise CyToolError('InvalidParameters','Invalid documentation link metadata.')
+        # SDK validation remains authoritative for URI syntax and field bounds.
+        url=urlsplit(entry['uri'])
+        if url.username or url.password:raise CyToolError('InvalidParameters','Documentation links must not contain credentials.')
     return result
 
 def load_options(path):

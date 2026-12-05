@@ -5,6 +5,15 @@
 CyDecompilator is **in development**. Windows x64 is supported; Linux x64 is experimental.
 Full Windows packages include their runtime; the smaller application-only update requires a compatible existing runtime. The version number does not establish reconstruction or console compatibility.
 
+## 1.5.8 — 5 December 2026
+
+- Upgrade to CyMCPSDK 0.8.0 with deferred discovery, categories and schemas loaded on selection.
+- Embedded Code Mode enabled by default: JavaScript API chains inside the application, without Node.js or helper processes.
+- Documentation index enabled by default; the AI guide and manual are read only on demand.
+- Native result grep with context, pagination and retained-result reads without command replay.
+- Optional CyInsight instrumentation with a shared session and verified capture privacy.
+- Windows and Linux binaries rebuilt locally. The runtime ABI changes: use complete packages to update.
+
 ## 1.5.7 — 2 December 2026
 
 - Native debugger for Windows x64 executables, available while investigating a decompiled function.

@@ -12,8 +12,8 @@
     </td>
     <td width="300" align="right" valign="top">
       <p><sub>Licence de l’application</sub><br><a href="LICENSE"><strong>GPL-3.0-only</strong></a></p>
-      <p><sub>Version</sub><br><a href="CHANGELOG.md"><strong>1.5.7</strong></a><br><strong>EN DÉVELOPPEMENT</strong></p>
-      <p><a href="https://github.com/MrMybal/CyDecompilator/releases/download/v1.5.7/CyDecompilator-1.5.7-win-x64-setup.exe"><strong>Télécharger l’installateur</strong></a><br><sub>Windows x64 · Python inclus</sub><br><a href="https://github.com/MrMybal/CyDecompilator/releases/download/v1.5.7/CyDecompilator-1.5.7-win-x64-portable.zip">ZIP portable</a></p>
+      <p><sub>Version</sub><br><a href="CHANGELOG.md"><strong>1.5.8</strong></a><br><strong>EN DÉVELOPPEMENT</strong></p>
+      <p><a href="https://github.com/MrMybal/CyDecompilator/releases/download/v1.5.8/CyDecompilator-1.5.8-win-x64-setup.exe"><strong>Télécharger l’installateur</strong></a><br><sub>Windows x64 · Python inclus</sub><br><a href="https://github.com/MrMybal/CyDecompilator/releases/download/v1.5.8/CyDecompilator-1.5.8-win-x64-portable.zip">ZIP portable</a></p>
     </td>
   </tr>
 </table>
@@ -22,9 +22,9 @@
 
 Un espace de travail pour les développeurs et spécialistes de la rétro-ingénierie : comprendre une application compilée, modifier ses sources récupérées et tester les changements. Analyser les binaires natifs, .NET, Java, Android, le bytecode Python, JavaScript/Electron et les shaders, avec assistance IA et automatisation MCP optionnelles.
 
-> **EN DÉVELOPPEMENT · 1.5.7**
+> **EN DÉVELOPPEMENT · 1.5.8**
 >
-> La version 1.5.7 intègre CyMCPSDK 0.7.5 et utilise Free par défaut pour le MCP local : l’adresse seule donne accès à toutes les opérations exposées. Les autres profils restent sélectionnables. Depuis la 1.5.2, utiliser l’installateur ou le portable complet : l’ABI du runtime a changé. Voir le [guide SDK](app/Docs/CyMCPSDK.md).
+> La version 1.5.8 intègre CyMCPSDK 0.8.0 et utilise Free par défaut pour le MCP local : l’adresse seule donne accès à toutes les opérations exposées. Les autres profils restent sélectionnables. Code Mode embarqué et découverte documentaire sont activés par défaut ; le contenu des documents est lu uniquement à la demande. Depuis la 1.5.7 ou une version antérieure, utiliser l’installateur ou le portable complet : l’ABI du runtime a changé. Voir le [guide SDK](app/Docs/CyMCPSDK.md).
 >
 > Windows x64 est pris en charge ; Linux x64 est expérimental. L’installateur et le ZIP portable incluent Python et les bibliothèques nécessaires. Consulter les [notes de version et limites documentées](CHANGELOG.md).
 
@@ -409,7 +409,7 @@ Linux x64 reste expérimental et demande son propre runtime créé sous Linux ; 
 
 ### Installateur
 
-1. [Télécharger l’installateur Windows](https://github.com/MrMybal/CyDecompilator/releases/download/v1.5.7/CyDecompilator-1.5.7-win-x64-setup.exe).
+1. [Télécharger l’installateur Windows](https://github.com/MrMybal/CyDecompilator/releases/download/v1.5.8/CyDecompilator-1.5.8-win-x64-setup.exe).
 2. Lancer la configuration, choisir anglais ou français et le dossier d’installation. Le mode par défaut pour le compte courant ne demande pas de droits administrateur ; le raccourci sur le bureau est optionnel.
 3. Démarrer **CyDecompilator** depuis le menu Démarrer. La désinstallation conserve les projets, réglages et moteurs créés après installation.
 
@@ -419,11 +419,11 @@ Changer la valeur par défaut ne déplace pas une installation existante. Contin
 
 ### Portable
 
-1. [Télécharger le ZIP portable complet](https://github.com/MrMybal/CyDecompilator/releases/download/v1.5.7/CyDecompilator-1.5.7-win-x64-portable.zip).
+1. [Télécharger le ZIP portable complet](https://github.com/MrMybal/CyDecompilator/releases/download/v1.5.8/CyDecompilator-1.5.8-win-x64-portable.zip).
 2. Extraire toute l’archive dans un dossier accessible en écriture. Conserver `app/` et `runtime/` à côté de `CyDecompilator.exe`.
 3. Lancer `CyDecompilator.exe`. Les données restent dans `data/` au sein du dossier portable. Fermer le logiciel avant de déplacer ce dossier.
 
-Les moteurs et outils de compilation C/C++/.NET/Java/Node optionnels s’installent séparément depuis **Moteurs** ou leurs installateurs officiels. Consulter les [notes et fichiers SHA-256](https://github.com/MrMybal/CyDecompilator/releases/tag/v1.5.7).
+Les moteurs et outils de compilation C/C++/.NET/Java/Node optionnels s’installent séparément depuis **Moteurs** ou leurs installateurs officiels. Consulter les [notes et fichiers SHA-256](https://github.com/MrMybal/CyDecompilator/releases/tag/v1.5.8).
 
 ### Mises à jour et fichiers locaux
 
@@ -484,7 +484,7 @@ La lecture du manuel exporté ne demande aucun de ces outils. Voir le [guide dé
 
 | Bibliothèque · sources | Licence · texte | Utilisation / périmètre |
 | --- | --- | --- |
-| [CyMCPSDK 0.7.5](https://github.com/MrMybal/CyMCPSDK) | [MIT](app/native/vendor/CyMCPSDK-MIT.txt) | Registre natif, client/serveur MCP et service Conversation compilés ; [intégration et révision](app/Docs/CyMCPSDK.md). |
+| [CyMCPSDK 0.8.0](https://github.com/MrMybal/CyMCPSDK) | [MIT](app/native/vendor/CyMCPSDK-MIT.txt) | Registre natif, client/serveur MCP et service Conversation compilés ; [intégration et révision](app/Docs/CyMCPSDK.md). |
 | [CyUI 1.3.0](https://github.com/MrMybal/CyUI) | [MIT](app/vendor/CYUI_LICENSE.txt) | Modules Python sélectionnés et inclus ; dépôt privé, [provenance épinglée](app/vendor/cyui-source.json). |
 | [Dear ImGui / imgui-bundle 1.92.900](https://github.com/pthom/imgui_bundle) | [MIT + notices des composants](https://github.com/pthom/imgui_bundle/blob/main/LICENSE) | Runtime de l’interface et de l’éditeur natifs ; conserver les notices des composants et polices, dont Inconsolata SIL OFL 1.1. |
 | [Capstone 5.0.9](https://github.com/capstone-engine/capstone) | [BSD-3-Clause](https://www.capstone-engine.org/License.html) | Désassemblage et représentation intermédiaire pour le moteur C à l’exécution. |
